@@ -325,7 +325,7 @@ nav#tabbar button.active{color:var(--accent)}
       <div class="toolbar">
         <input type="search" id="serviceSearch" placeholder="ابحث باسم الخدمة…">
         <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-service" type="button">+ خدمة جديدة</button>
-        <button class="btn-sm btn-ghost" data-action="seed-services" type="button">إضافة الخدمات الافتراضية</button>
+        <button class="btn-sm btn-ghost" data-action="seed-services" type="button">إضافة خدمات ماجيك بابلز وأسعارها</button>
       </div>
       <div id="servicesList"></div>
     </div>
@@ -422,11 +422,25 @@ const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* ---------- constants & state ---------- */
 const STATUS = { new:'جديد', in_progress:'قيد التنفيذ', done:'مكتمل', cancelled:'ملغي' };
-const SERVICES = ['غسيل خارجي','غسيل شامل','تلميع','تنظيف داخلي','غسيل VIP'];
+const SERVICES = ['الغسيل العادي','الغسيل فوق العادي','الغسيل VIP'];
+const DEFAULT_SERVICES = [
+  { name_ar:'الغسيل العادي', name_en:'Regular Wash',
+    description_ar:'غسيل خارجي بشامبو ملمع، تنظيف داخلية بالمكنسة، تلميع التواير والرنقات، مسح الداخلية من الأتربة، تنظيف فتحات التكييف، تكييس الأرضية، علبة كلينكس وتعطير السيارة.',
+    description_en:'Exterior wash with polishing shampoo, interior vacuuming, tyre & rim shine, interior dust wipe-down, A/C vent cleaning, floor bagging, tissue box and car fragrance.',
+    prices:{ 'صالون':6, 'جيب':7 } },
+  { name_ar:'الغسيل فوق العادي', name_en:'Special Wash',
+    description_ar:'غسيل خارجي بشامبو ملمع وواكس، تنظيف داخلية بالمكنسة، تلميع التواير والرنقات، مسح الداخلية وفتحات التكييف والطبلون والأبواب، إزالة البقع من الديكورات، تكييس الأرضية، علبة كلينكس وتعطير السيارة.',
+    description_en:'Exterior wash with polishing shampoo & wax, interior vacuuming, tyre & rim shine, dashboard/door/A/C-vent wipe-down, trim stain removal, floor bagging, tissue box and fragrance.',
+    prices:{ 'صالون':10, 'جيب':12 } },
+  { name_ar:'الغسيل VIP', name_en:'VIP Wash',
+    description_ar:'غسيل خارجي بشامبو ملمع، تنظيف داخلية بالمكنسة، تفريك الأبواب والطبلون وتلميعها، تفريك الكشنات والسقف وإزالة البقع، تفريك الأرضية وإزالة البقع، تفريك وتلميع الربلات الداخلية والخارجية، تلميع التواير والرنقات، مسح الداخلية وفتحات التكييف، تكييس الأرضية، علبة كلينكس وتعطير السيارة.',
+    description_en:'Exterior wash with polishing shampoo, interior vacuuming, door & dashboard scrubbing and polishing, seat & ceiling scrubbing with stain removal, floor scrubbing, interior/exterior rubber scrubbing & polishing, tyre & rim shine, interior & A/C-vent wipe-down, floor bagging, tissue box and fragrance.',
+    prices:{ 'صالون':20, 'جيب':25 } }
+];
 const METHODS = ['نقدي','كي نت','رابط دفع','تحويل'];
 const BOOKING_STATUS = { pending:'قيد الانتظار', confirmed:'مؤكد', completed:'مكتمل', cancelled:'ملغي' };
 const INVOICE_STATUS = { unpaid:'غير مدفوعة', paid:'مدفوعة', cancelled:'ملغاة' };
-const VEHICLE_TYPES = ['صغيرة','متوسطة','كبيرة','دفع رباعي'];
+const VEHICLE_TYPES = ['صالون','جيب'];
 const EXPENSE_CATS = ['مواد تنظيف','رواتب','إيجار','كهرباء وماء','صيانة','تسويق','أخرى'];
 const GOVERNORATES = ['العاصمة','حولي','الفروانية','الأحمدي','الجهراء','مبارك الكبير'];
 const ASSIGN_STATUS = { assigned:'مُسند', in_progress:'قيد التنفيذ', completed:'مكتمل', cancelled:'ملغي' };
@@ -556,13 +570,19 @@ function serviceOptions(current){
   return SERVICES.map(s => ({ value:s, label:s }));
 }
 function priceForService(serviceNameAr, vehicleId){
-  const svc = state.services.find(s => s.name_ar === serviceNameAr || s.id === serviceNameAr);
-  if(!svc) return null;
   const veh = state.vehicles.find(v => v.id === vehicleId);
-  const prices = state.servicePrices.filter(p => p.service_id === svc.id && p.active !== false);
-  if(!prices.length) return null;
-  const match = veh && veh.vehicle_type ? prices.find(p => p.vehicle_type === veh.vehicle_type) : null;
-  return Number((match || prices[0]).price) || null;
+  const vehType = veh && VEHICLE_TYPES.includes(veh.vehicle_type) ? veh.vehicle_type : 'صالون';
+  const svc = state.services.find(s => s.name_ar === serviceNameAr || s.id === serviceNameAr);
+  if(svc){
+    const prices = state.servicePrices.filter(p => p.service_id === svc.id && p.active !== false);
+    if(prices.length){
+      const match = prices.find(p => p.vehicle_type === vehType)
+        || prices.find(p => p.vehicle_type === 'صالون') || prices[0];
+      return Number(match.price) || null;
+    }
+  }
+  const def = DEFAULT_SERVICES.find(d => d.name_ar === serviceNameAr);
+  return def ? def.prices[vehType] : null;
 }
 function addressLabel(a){
   if(!a) return '';
@@ -940,6 +960,11 @@ function customerForm(customer){
     { name:'plate_number', label:'رقم لوحة السيارة (اختياري)', value:veh.plate_number || '' },
     { name:'brand', label:'ماركة السيارة (اختياري)', value:veh.brand || '', placeholder:'مثال: تويوتا' },
     { name:'model', label:'موديل السيارة (اختياري)', value:veh.model || '' },
+    { name:'vehicle_type', label:'نوع السيارة', type:'select',
+      value:veh.vehicle_type || VEHICLE_TYPES[0],
+      options:(VEHICLE_TYPES.includes(veh.vehicle_type) || !veh.vehicle_type
+        ? VEHICLE_TYPES : VEHICLE_TYPES.concat(veh.vehicle_type))
+        .map(t => ({ value:t, label:t })) },
     { name:'notes', label:'ملاحظات', type:'textarea', value:c.notes || '' }
   ], customer ? 'حفظ التعديلات' : 'إضافة العميل', async v => {
     if(!v.full_name) throw new Error('اسم العميل مطلوب.');
@@ -966,7 +991,8 @@ function customerForm(customer){
     if(v.plate_number || v.brand || v.model){
       const vehPayload = {
         customer_id: customerId, plate_number: strOrNull(v.plate_number),
-        brand: strOrNull(v.brand), model: strOrNull(v.model)
+        brand: strOrNull(v.brand), model: strOrNull(v.model),
+        vehicle_type: v.vehicle_type || VEHICLE_TYPES[0]
       };
       const res = veh.id
         ? await db.from('vehicles').update(vehPayload).eq('id', veh.id)
@@ -1416,7 +1442,7 @@ function bookingForm(booking, presetScheduledAt){
     { name:'scheduled_at', label:'موعد الحجز', type:'datetime-local', value:toLocalInput(b.scheduled_at), required:true },
     { name:'total_amount', label:'الإجمالي قبل الخصم (د.ك) — يُحسب من البنود إن وُجدت', type:'number', step:'0.001', min:'0', value:b.total_amount ?? '' },
     { name:'discount', label:'الخصم (د.ك)', type:'number', step:'0.001', min:'0', value:b.discount ?? 0 },
-    { name:'notes', label:'ملاحظات (العنوان، نوع الخدمة…)', type:'textarea', value:b.notes || '', placeholder:'مثال: السالمية، قطعة ٥ — غسيل شامل' },
+    { name:'notes', label:'ملاحظات (العنوان، نوع الخدمة…)', type:'textarea', value:b.notes || '', placeholder:'مثال: السالمية، قطعة ٥ — الغسيل العادي' },
     { name:'status', label:'الحالة', type:'select', value:b.status || 'pending',
       options:Object.keys(BOOKING_STATUS).map(k => ({ value:k, label:BOOKING_STATUS[k] })) },
     ...itemFields
@@ -1523,7 +1549,7 @@ function bookingToOrderForm(booking){
   const workerOpts = [{value:'',label:'— بدون إسناد —'}].concat(
     state.workers.filter(w => w.is_active).map(w => ({ value:w.id, label:w.name || 'عامل' })));
   openForm('تحويل الحجز لطلب غسيل', [
-    { name:'wash_type', label:'نوع الخدمة', type:'select', value:'غسيل شامل', options:serviceOptions('غسيل شامل') },
+    { name:'wash_type', label:'نوع الخدمة', type:'select', value:SERVICES[0], options:serviceOptions(SERVICES[0]) },
     { name:'custom_service', label:'أو خدمة مخصصة', value:'', placeholder:'اتركها فارغة لاستخدام الاختيار أعلاه' },
     { name:'worker_id', label:'العامل المسؤول', type:'select', value:'', options:workerOpts },
     { name:'price', label:'السعر (د.ك)', type:'number', step:'0.001', min:'0', value:bookingNet(booking), required:true }
@@ -1698,7 +1724,7 @@ function renderServices(){
       '</div></div>';
   }).join('')
     : emptyBox(state.services.length ? 'لا توجد خدمات مطابقة للبحث.'
-      : 'لا توجد خدمات بعد. اضغط «إضافة الخدمات الافتراضية» للبدء بسرعة أو أضف خدمة جديدة.');
+      : 'لا توجد خدمات بعد. اضغط «إضافة خدمات ماجيك بابلز وأسعارها» لإدخال الخدمات الثلاث بأسعارها الرسمية، أو أضف خدمة جديدة.');
 }
 function serviceForm(service){
   const s = service || {};
@@ -1722,8 +1748,10 @@ function priceForm(price, serviceId){
   const svcOpts = state.services.map(s => ({ value:s.id, label:s.name_ar || 'خدمة' }));
   openForm(price ? 'تعديل السعر' : 'سعر جديد', [
     { name:'service_id', label:'الخدمة', type:'select', value:p.service_id || serviceId || '', options:svcOpts, required:true },
-    { name:'vehicle_type', label:'نوع السيارة', type:'select', value:p.vehicle_type || VEHICLE_TYPES[1],
-      options:VEHICLE_TYPES.map(t => ({ value:t, label:t })) },
+    { name:'vehicle_type', label:'نوع السيارة', type:'select', value:p.vehicle_type || VEHICLE_TYPES[0],
+      options:(VEHICLE_TYPES.includes(p.vehicle_type) || !p.vehicle_type
+        ? VEHICLE_TYPES : VEHICLE_TYPES.concat(p.vehicle_type))
+        .map(t => ({ value:t, label:t })) },
     { name:'price', label:'السعر (د.ك) (مطلوب)', type:'number', step:'0.001', min:'0', value:p.price ?? '', required:true },
     { name:'currency', label:'العملة', value:p.currency || 'KWD' },
     { name:'active', label:'سعر مفعّل', type:'checkbox', value:price ? p.active !== false : true }
@@ -1738,12 +1766,28 @@ function priceForm(price, serviceId){
 }
 async function seedServices(){
   if(state.services.length){ toast('توجد خدمات بالفعل، لن تتم إضافة الافتراضية حتى لا تتكرر.', 'err'); return; }
-  if(!confirm('إضافة الخدمات الافتراضية الخمس؟ يمكنك تعديل أسعارها بعد ذلك.')) return;
-  const rows = SERVICES.map(name => ({ name_ar:name, active:true }));
-  const { error } = await db.from('services').insert(rows);
+  if(!confirm('إضافة خدمات ماجيك بابلز الثلاث بأسعارها الرسمية (صالون/جيب)؟ يمكنك تعديلها بعد ذلك.')) return;
+  const rows = DEFAULT_SERVICES.map(d => ({
+    name_ar:d.name_ar, name_en:d.name_en,
+    description_ar:d.description_ar, description_en:d.description_en, active:true
+  }));
+  const { data, error } = await db.from('services').insert(rows).select('id,name_ar');
   if(error){ toast(friendlyError(error), 'err'); return; }
-  toast('تمت إضافة الخدمات الافتراضية. أضف أسعارها من زر «إضافة سعر».', 'ok');
-  logAudit('إضافة الخدمات الافتراضية', 'services', null);
+  const priceRows = [];
+  (data || []).forEach(row => {
+    const def = DEFAULT_SERVICES.find(d => d.name_ar === row.name_ar);
+    if(!def) return;
+    VEHICLE_TYPES.forEach(t => priceRows.push({
+      service_id:row.id, vehicle_type:t, price:def.prices[t], currency:'KWD', active:true
+    }));
+  });
+  let warn = '';
+  if(priceRows.length){
+    const res = await db.from('service_prices').insert(priceRows);
+    if(res.error) warn = ' لكن تعذّر إضافة الأسعار: ' + friendlyError(res.error);
+  }
+  toast('تمت إضافة خدمات ماجيك بابلز الثلاث وأسعارها الستة.' + warn, warn ? 'err' : 'ok');
+  logAudit('إضافة خدمات ماجيك بابلز وأسعارها', 'services', null);
   await loadAll();
 }
 

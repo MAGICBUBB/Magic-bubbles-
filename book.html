@@ -201,6 +201,11 @@ nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:
   box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);transition:.3s;
   max-width:480px;text-align:center;line-height:1.55}
 #toast.show div{opacity:1;transform:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.contact-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 6px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}
+.contact-btn .ic{font-size:24px}
+.contact-btn.wa{background:#25d366;color:#fff;border-color:#25d366}
+.wa-cta{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin-top:10px}
 footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;padding:26px 10px 6px}
 .spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);
   border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
@@ -254,6 +259,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;paddi
 
     <h2 data-i18n="whyUs">لماذا Magic Bubbles؟</h2>
     <div class="card" id="whyCard"></div>
+    <h2 data-i18n="contactTitle">تواصل معنا</h2>
+    <div class="contact-grid">
+      <a class="contact-btn wa" href="https://wa.me/96594478299" target="_blank" rel="noopener"><span class="ic">💬</span><span data-i18n="whatsappBtn">واتساب</span><span dir="ltr">94478299</span></a>
+      <a class="contact-btn" href="tel:+96594478299"><span class="ic">📞</span><span data-i18n="callBtn">اتصال</span><span dir="ltr">94478299</span></a>
+      <a class="contact-btn" href="https://instagram.com/magic_bubb" target="_blank" rel="noopener"><span class="ic">📸</span><span data-i18n="instagramBtn">إنستغرام</span><span dir="ltr">@magic_bubb</span></a>
+    </div>
     <footer>
       <div data-i18n="payNote">الدفع عند الاستلام أو رابط دفع بعد التأكيد</div>
       <div>Magic Bubbles © <span id="year"></span></div>
@@ -316,6 +327,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;paddi
       </div>
       <div class="field"><label data-i18n="building">مبنى / منزل</label><input id="pfBuilding"></div>
       <h3 data-i18n="myCar">سيارتي</h3>
+      <div class="field"><label data-i18n="vehicleType">نوع السيارة</label>
+        <select id="pfVehicle"><option value="صالون" data-i18n="vehSedan">صالون</option><option value="جيب" data-i18n="vehSuv">جيب</option></select></div>
       <div class="grid2">
         <div class="field"><label data-i18n="plate">رقم اللوحة</label><input id="pfPlate"></div>
         <div class="field"><label data-i18n="brand">الماركة</label><input id="pfBrand"></div>
@@ -367,6 +380,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;paddi
         </div>
         <div class="field"><label data-i18n="building">مبنى / منزل</label><input id="coBuilding"></div>
         <h3 data-i18n="carTitle">بيانات السيارة</h3>
+        <div class="field"><label data-i18n="vehicleType">نوع السيارة</label>
+          <select id="coVehicle"><option value="صالون" data-i18n="vehSedan">صالون</option><option value="جيب" data-i18n="vehSuv">جيب</option></select></div>
         <div class="grid2">
           <div class="field"><label data-i18n="plate">رقم اللوحة</label><input id="coPlate"></div>
           <div class="field"><label data-i18n="brand">الماركة</label><input id="coBrand"></div>
@@ -450,7 +465,7 @@ const I18N = {
 ar:{location:'الموقع',chooseArea:'اختر منطقتك',findService:'ابحث عن خدمة',
 chooseService:'اختر خدمتك',whyUs:'لماذا Magic Bubbles؟',
 payNote:'الدفع عند الاستلام أو رابط دفع بعد التأكيد',
-promo1Title:'غسيل سيارات فاخر',promo1Text:'نأتي إليك أينما كنت في الكويت — غسيل وتلميع بعناية فائقة.',
+promo1Title:'غسيل سيارات فاخر',promo1Text:'خدمة متنقلة لغسيل وتلميع السيارات — نأتي إليك أينما كنت في الكويت.',
 promo1Btn:'احجز الآن',promo2Title:'اشتراكات شهرية',promo2Text:'باقات غسيل شهرية توفّر عليك وتخلي سيارتك دائماً نظيفة.',
 promo2Btn:'اكتشف الباقات',
 catCar:'غسيل سيارات',catCarHint:'احجز موعدك الآن',catHome:'تنظيف منازل',catBoat:'غسيل قوارب',
@@ -459,7 +474,7 @@ soonText:'هذه الخدمة قادمة قريباً إلى Magic Bubbles. حا
 bookCarWash:'احجز غسيل سيارة',closeBtn:'إغلاق',cancelBtn:'إلغاء',
 why1:'🚗 غسيل متنقل يصلك إلى باب منزلك',why2:'🫧 مواد آمنة على الطلاء والجلد',
 why3:'📅 حجز سريع وتأكيد من فريقنا',why4:'💳 الدفع عند الاستلام أو رابط دفع',
-carWashServices:'خدمات غسيل السيارات',servicesSub:'اختر نوع سيارتك ثم أضف الخدمات إلى السلة.',
+carWashServices:'خدمات غسيل السيارات',servicesSub:'اختر نوع سيارتك (صالون أو جيب) ثم أضف الخدمة إلى السلة.',
 addBtn:'أضف',priceTbc:'يُحدد عند التأكيد',kwd:'د.ك',loading:'جارٍ تحميل الخدمات…',
 toCart:'إتمام الحجز من السلة',toCartEmpty:'اختر خدمة للمتابعة',
 subsTitle:'الاشتراكات الشهرية',subsSub:'وفّر مع باقات الغسيل الشهري. اطلب الاشتراك وسيؤكده فريقنا معك.',
@@ -499,25 +514,23 @@ successSub:'حجزك الآن قيد التأكيد، وسيتواصل معك ف
 viewMyBookings:'عرض حجوزاتي',backHome:'عودة إلى الرئيسية',
 bookingNo:'رقم الطلب',
 errTitle:'تعذّر إرسال الحجز إلكترونياً',
-errText:'حدثت مشكلة أثناء إرسال طلبك. انسخ ملخص الحجز وأرسله إلى فريقنا، أو حاول مرة أخرى.',
+errText:'حدثت مشكلة أثناء إرسال طلبك. أرسل ملخص الحجز عبر واتساب إلى فريقنا، أو انسخه، أو حاول مرة أخرى.',
 copySummary:'📋 نسخ ملخص الحجز',copied:'تم نسخ الملخص ✅',copyFail:'تعذّر النسخ، حدّد النص يدوياً',
 retryBtn:'حاول الإرسال مرة أخرى',
 chooseLocation:'اختر موقعك',saveLocation:'حفظ الموقع',areaPh:'مثال: السالمية',
 locationSaved:'تم حفظ موقعك ✅',bellToast:'🔔 سنعلمك هنا عند تأكيد حجزك من فريقنا.',
 addedToast:'أُضيفت إلى السلة 🛒',
 navHome:'الرئيسية',navSubs:'الاشتراكات',navCart:'السلة',navRewards:'المكافآت',navProfile:'حسابي',
-vehSmall:'صغيرة',vehMedium:'متوسطة',vehLarge:'كبيرة',vehSuv:'دفع رباعي',
+vehSedan:'صالون',vehSuv:'جيب',vehicleType:'نوع السيارة',contactTitle:'تواصل معنا',whatsappBtn:'واتساب',callBtn:'اتصال',instagramBtn:'إنستغرام',sendWhatsapp:'💬 إرسال الحجز عبر واتساب',
 govCapital:'العاصمة',govHawalli:'حولي',govFarwaniya:'الفروانية',govAhmadi:'الأحمدي',
 govJahra:'الجهراء',govMubarak:'مبارك الكبير',
-svcExt:'غسيل خارجي',svcExtD:'غسيل خارجي كامل مع تجفيف وتلميع الإطارات.',
-svcFull:'غسيل شامل',svcFullD:'غسيل خارجي وداخلي شامل للسيارة بالكامل.',
-svcInt:'تنظيف داخلي',svcIntD:'تنظيف عميق للمقاعد والسجاد والأسطح الداخلية.',
-svcPolish:'تلميع',svcPolishD:'تلميع الطلاء وإعادة اللمعان الأصلي.',
-svcVip:'غسيل VIP',svcVipD:'عناية فاخرة شاملة من الداخل والخارج بأفضل المواد.'},
+svcRegular:'الغسيل العادي',svcRegularD:'غسيل خارجي بشامبو ملمع، تنظيف داخلية بالمكنسة، تلميع التواير والرنقات، مسح الداخلية من الأتربة، تنظيف فتحات التكييف، تكييس الأرضية، علبة كلينكس وتعطير السيارة.',
+svcSpecial:'الغسيل فوق العادي',svcSpecialD:'غسيل خارجي بشامبو ملمع وواكس، تنظيف داخلية بالمكنسة، تلميع التواير والرنقات، مسح الداخلية وفتحات التكييف والطبلون والأبواب، إزالة البقع من الديكورات، تكييس الأرضية، علبة كلينكس وتعطير السيارة.',
+svcVip:'الغسيل VIP',svcVipD:'غسيل خارجي بشامبو ملمع، تنظيف داخلية بالمكنسة، تفريك الأبواب والطبلون وتلميعها، تفريك الكشنات والسقف وإزالة البقع، تفريك الأرضية وإزالة البقع، تفريك وتلميع الربلات الداخلية والخارجية، تلميع التواير والرنقات، مسح الداخلية وفتحات التكييف، تكييس الأرضية، علبة كلينكس وتعطير السيارة.'},
 en:{location:'LOCATION',chooseArea:'Select location',findService:'Find a service',
 chooseService:'Choose your service',whyUs:'Why Magic Bubbles?',
 payNote:'Pay on delivery or via payment link after confirmation',
-promo1Title:'Premium Car Wash',promo1Text:'We come to you anywhere in Kuwait — careful wash & shine.',
+promo1Title:'Premium Car Wash',promo1Text:'Mobile car wash & polishing service — we come to you anywhere in Kuwait.',
 promo1Btn:'Book now',promo2Title:'Monthly Subscriptions',promo2Text:'Monthly wash plans that save you money and keep your car spotless.',
 promo2Btn:'Explore plans',
 catCar:'Car Wash',catCarHint:'Book your slot now',catHome:'Home Cleaning',catBoat:'Boat Wash',
@@ -526,7 +539,7 @@ soonText:'This service is coming soon to Magic Bubbles. For now we offer profess
 bookCarWash:'Book a car wash',closeBtn:'Close',cancelBtn:'Cancel',
 why1:'🚗 Mobile wash at your doorstep',why2:'🫧 Paint- and leather-safe products',
 why3:'📅 Fast booking, confirmed by our team',why4:'💳 Pay on delivery or payment link',
-carWashServices:'Car Wash Services',servicesSub:'Pick your car size, then add services to your cart.',
+carWashServices:'Car Wash Services',servicesSub:'Pick your car type (Sedan or SUV), then add a service to your cart.',
 addBtn:'Add',priceTbc:'Confirmed on booking',kwd:'KWD',loading:'Loading services…',
 toCart:'Continue to cart',toCartEmpty:'Choose a service to continue',
 subsTitle:'Monthly Subscriptions',subsSub:'Save with monthly wash plans. Request a plan and our team will confirm it with you.',
@@ -566,36 +579,33 @@ successSub:'Your booking is pending confirmation. The Magic Bubbles team will co
 viewMyBookings:'View my bookings',backHome:'Back to home',
 bookingNo:'Request no.',
 errTitle:'Could not send your booking online',
-errText:'Something went wrong while sending your request. Copy the booking summary and send it to our team, or try again.',
+errText:'Something went wrong while sending your request. Send the booking summary to our team on WhatsApp, copy it, or try again.',
 copySummary:'📋 Copy booking summary',copied:'Summary copied ✅',copyFail:'Copy failed, please select the text manually',
 retryBtn:'Try sending again',
 chooseLocation:'Choose your location',saveLocation:'Save location',areaPh:'e.g. Salmiya',
 locationSaved:'Location saved ✅',bellToast:'🔔 We will notify you here once our team confirms your booking.',
 addedToast:'Added to cart 🛒',
 navHome:'Home',navSubs:'Subscriptions',navCart:'Cart',navRewards:'Rewards',navProfile:'Profile',
-vehSmall:'Small',vehMedium:'Medium',vehLarge:'Large',vehSuv:'SUV',
+vehSedan:'Sedan',vehSuv:'SUV',vehicleType:'Car type',contactTitle:'Contact us',whatsappBtn:'WhatsApp',callBtn:'Call us',instagramBtn:'Instagram',sendWhatsapp:'💬 Send booking via WhatsApp',
 govCapital:'Capital',govHawalli:'Hawalli',govFarwaniya:'Farwaniya',govAhmadi:'Ahmadi',
 govJahra:'Jahra',govMubarak:'Mubarak Al-Kabeer',
-svcExt:'Exterior Wash',svcExtD:'Full exterior wash with drying and tyre shine.',
-svcFull:'Full Wash',svcFullD:'Complete inside-and-out wash for your car.',
-svcInt:'Interior Cleaning',svcIntD:'Deep cleaning of seats, carpets and interior surfaces.',
-svcPolish:'Polishing',svcPolishD:'Paint polishing to restore the original shine.',
-svcVip:'VIP Wash',svcVipD:'Luxury full care, inside and out, with premium products.'}
+svcRegular:'Regular Wash',svcRegularD:'Exterior wash with polishing shampoo, interior vacuuming, tyre & rim shine, interior dust wipe-down, A/C vent cleaning, floor bagging, tissue box and car fragrance.',
+svcSpecial:'Special Wash',svcSpecialD:'Exterior wash with polishing shampoo & wax, interior vacuuming, tyre & rim shine, dashboard/door/A/C-vent wipe-down, trim stain removal, floor bagging, tissue box and fragrance.',
+svcVip:'VIP Wash',svcVipD:'Exterior wash with polishing shampoo, interior vacuuming, door & dashboard scrubbing and polishing, seat & ceiling scrubbing with stain removal, floor scrubbing, interior/exterior rubber scrubbing & polishing, tyre & rim shine, interior & A/C-vent wipe-down, floor bagging, tissue box and fragrance.'}
 };
 const GOVS=['govCapital','govHawalli','govFarwaniya','govAhmadi','govJahra','govMubarak'];
 const GOV_AR={govCapital:'العاصمة',govHawalli:'حولي',govFarwaniya:'الفروانية',govAhmadi:'الأحمدي',govJahra:'الجهراء',govMubarak:'مبارك الكبير'};
-const VEHICLES=[{key:'صغيرة',label:'vehSmall'},{key:'متوسطة',label:'vehMedium'},{key:'كبيرة',label:'vehLarge'},{key:'دفع رباعي',label:'vehSuv'}];
+const VEHICLES=[{key:'صالون',label:'vehSedan'},{key:'جيب',label:'vehSuv'}];
+const vehLabel=k=>t(k==='جيب'?'vehSuv':'vehSedan');
 const CATS=[{key:'car',art:'🚗',name:'catCar',hint:'catCarHint',active:true},
  {key:'home',art:'🏠',name:'catHome'},{key:'boat',art:'🚤',name:'catBoat'},
  {key:'laundry',art:'🧺',name:'catLaundry',isNew:true},{key:'tint',art:'🪟',name:'catTint'}];
 const PLANS=[{id:'plan-4',washes:4,name:'plan1',desc:'plan1d'},
  {id:'plan-8',washes:8,name:'plan2',desc:'plan2d'},{id:'plan-12',washes:12,name:'plan3',desc:'plan3d'}];
 const PRESETS=[
- {id:'preset-ext',name_ar:'غسيل خارجي',name_en:'Exterior Wash',descKey:'svcExtD',art:'🚗'},
- {id:'preset-full',name_ar:'غسيل شامل',name_en:'Full Wash',descKey:'svcFullD',art:'🫧'},
- {id:'preset-int',name_ar:'تنظيف داخلي',name_en:'Interior Cleaning',descKey:'svcIntD',art:'💺'},
- {id:'preset-polish',name_ar:'تلميع',name_en:'Polishing',descKey:'svcPolishD',art:'✨'},
- {id:'preset-vip',name_ar:'غسيل VIP',name_en:'VIP Wash',descKey:'svcVipD',art:'👑'}];
+ {id:'preset-regular',name_ar:'الغسيل العادي',name_en:'Regular Wash',descKey:'svcRegularD',art:'🚗',prices:{'صالون':6,'جيب':7}},
+ {id:'preset-special',name_ar:'الغسيل فوق العادي',name_en:'Special Wash',descKey:'svcSpecialD',art:'⭐',prices:{'صالون':10,'جيب':12}},
+ {id:'preset-vip',name_ar:'الغسيل VIP',name_en:'VIP Wash',descKey:'svcVipD',art:'👑',prices:{'صالون':20,'جيب':25}}];
 
 /* ================= state ================= */
 const LS={get(k,d){try{const v=localStorage.getItem('mb_book_'+k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -604,7 +614,7 @@ const state={
   lang:LS.get('lang','ar'), view:'home', promo:0, promoTimer:null,
   location:LS.get('location',null), profile:LS.get('profile',{}),
   cart:LS.get('cart',[]), myBookings:LS.get('myBookings',[]),
-  vehicle:LS.get('vehicle','متوسطة'), services:[], prices:[], servicesLoaded:false,
+  vehicle:['صالون','جيب'].includes(LS.get('vehicle','صالون'))?LS.get('vehicle','صالون'):'صالون', services:[], prices:[], servicesLoaded:false,
   govPick:null, co:{day:null,hour:null,step:1}, sending:false, lastBooking:null
 };
 const t=k=>(I18N[state.lang]&&I18N[state.lang][k])||I18N.ar[k]||k;
@@ -620,12 +630,13 @@ function svcName(s){return state.lang==='en'?(s.name_en||s.name_ar):(s.name_ar||
 function svcDesc(s){if(s.descKey)return t(s.descKey);
   return state.lang==='en'?(s.description_en||s.description_ar||''):(s.description_ar||s.description_en||'');}
 function svcArt(s){if(s.art)return s.art;const n=(s.name_ar||'')+(s.name_en||'');
-  if(/vip/i.test(n))return'👑';if(/تلميع|polish/i.test(n))return'✨';
+  if(/vip/i.test(n))return'👑';if(/فوق العادي|special/i.test(n))return'⭐';if(/تلميع|polish/i.test(n))return'✨';
   if(/داخلي|interior/i.test(n))return'💺';if(/شامل|full/i.test(n))return'🫧';return'🚗';}
 function priceFor(s){
+  if(s.prices){const v=Number(s.prices[state.vehicle]);return isFinite(v)?v:null;}
   const rows=state.prices.filter(p=>p.service_id===s.id);
   if(!rows.length)return null;
-  const m=rows.find(p=>p.vehicle_type===state.vehicle)||rows[0];
+  const m=rows.find(p=>p.vehicle_type===state.vehicle)||rows.find(p=>p.vehicle_type==='صالون')||rows[0];
   const v=Number(m.price);return isFinite(v)?v:null;}
 async function loadServices(){
   try{
@@ -726,7 +737,7 @@ function renderCart(){
     const name=state.lang==='en'?(i.name_en||i.name_ar):(i.name_ar||i.name_en);
     return `<div class="cart-row"><div class="info">
       <div class="name">${esc(name)}</div>
-      <div class="meta">${i.price==null?esc(t('priceTbc')):esc(money(i.price))+' '+esc(t('perService'))}</div>
+      <div class="meta">${i.price==null?esc(t('priceTbc')):esc(money(i.price))+' '+esc(t('perService'))}${i.vehicle?' • 🚙 '+esc(vehLabel(i.vehicle)):''}</div>
       <button class="remove-btn" data-action="remove-item" data-id="${esc(i.id)}">${esc(t('removeBtn'))}</button></div>
       <div class="qty-ctl"><button data-action="qty" data-id="${esc(i.id)}" data-d="-1">−</button><b>${i.qty}</b><button data-action="qty" data-id="${esc(i.id)}" data-d="1">+</button></div>
     </div>`;}).join('');
@@ -748,14 +759,16 @@ function fillProfile(){
   $('pfArea').value=p.area||'';$('pfBlock').value=p.block||'';
   $('pfStreet').value=p.street||'';$('pfBuilding').value=p.building||'';
   $('pfPlate').value=p.plate||'';$('pfBrand').value=p.brand||'';
-  $('pfModel').value=p.model||'';$('pfColor').value=p.color||'';}
+  $('pfModel').value=p.model||'';$('pfColor').value=p.color||'';
+  $('pfVehicle').value=['صالون','جيب'].includes(p.vehicle)?p.vehicle:state.vehicle;}
 function readProfile(prefix){
   return{name:$(prefix+'Name').value.trim(),phone:$(prefix+'Phone').value.trim(),
    gov:$(prefix+'Gov').value,area:$(prefix+'Area').value.trim(),
    block:$(prefix+'Block').value.trim(),street:$(prefix+'Street').value.trim(),
    building:$(prefix+'Building').value.trim(),plate:$(prefix+'Plate').value.trim(),
    brand:$(prefix+'Brand').value.trim(),model:$(prefix+'Model').value.trim(),
-   color:$(prefix+'Color').value.trim()};}
+   color:$(prefix+'Color').value.trim(),
+   vehicle:$(prefix+'Vehicle')?$(prefix+'Vehicle').value:state.vehicle};}
 function fmtWhen(iso){
   const d=new Date(iso);if(isNaN(d))return iso;
   return d.toLocaleString(state.lang==='en'?'en-GB':'ar-KW',
@@ -806,6 +819,7 @@ function startCheckout(){
   $('coStreet').value=p.street||'';$('coBuilding').value=p.building||'';
   $('coPlate').value=p.plate||'';$('coBrand').value=p.brand||'';
   $('coModel').value=p.model||'';$('coColor').value=p.color||'';
+  $('coVehicle').value=['صالون','جيب'].includes(p.vehicle)?p.vehicle:state.vehicle;
   $('bookingError').innerHTML='';
   showView('checkout');showStep(1);}
 function scheduledISO(){
@@ -815,11 +829,11 @@ function addressText(p){
   return [p.gov?t(p.gov):'',p.area,p.block?(state.lang==='en'?'Block ':'قطعة ')+p.block:'',
     p.street?(state.lang==='en'?'Street ':'شارع ')+p.street:'',p.building]
     .filter(Boolean).join(state.lang==='en'?', ':'، ');}
-function carText(p){return [p.brand,p.model,p.color,p.plate?'('+p.plate+')':''].filter(Boolean).join(' ');}
+function carText(p){return [vehLabel(p.vehicle||state.vehicle),p.brand,p.model,p.color,p.plate?'('+p.plate+')':''].filter(Boolean).join(' ');}
 function cartSummaryText(){
   return state.cart.map(i=>{
     const name=state.lang==='en'?(i.name_en||i.name_ar):(i.name_ar||i.name_en);
-    return name+(i.qty>1?' ×'+i.qty:'');}).join(state.lang==='en'?', ':'، ');}
+    return name+(i.vehicle?' ('+vehLabel(i.vehicle)+')':'')+(i.qty>1?' ×'+i.qty:'');}).join(state.lang==='en'?', ':'، ');}
 function renderReview(){
   const p=readProfile('co'),tot=cartTotal();
   const rows=[[t('revServices'),cartSummaryText()],[t('revWhen'),fmtWhen(scheduledISO())],
@@ -856,7 +870,7 @@ async function submitBooking(){
       vehicleId=crypto.randomUUID();
       await insertRow('vehicles',{id:vehicleId,customer_id:customerId,
         plate_number:p.plate,brand:p.brand||null,model:p.model||null,
-        color:p.color||null,vehicle_type:state.vehicle});}
+        color:p.color||null,vehicle_type:p.vehicle||state.vehicle});}
     let addressId=null;
     if(p.gov||p.area||p.block||p.street||p.building){
       addressId=crypto.randomUUID();
@@ -864,7 +878,7 @@ async function submitBooking(){
         governorate:GOV_AR[p.gov]||p.gov||null,area:p.area||null,block:p.block||null,
         street:p.street||null,building:p.building||null});}
     const bookingId=crypto.randomUUID();
-    const svcNote=state.cart.map(i=>i.name_ar+(i.qty>1?' ×'+i.qty:'')).join('، ');
+    const svcNote=state.cart.map(i=>i.name_ar+(i.vehicle?' ('+i.vehicle+')':'')+(i.qty>1?' ×'+i.qty:'')).join('، ');
     await insertRow('bookings',{id:bookingId,booking_number:bookingNumber,
       customer_id:customerId,vehicle_id:vehicleId,address_id:addressId,
       scheduled_at:scheduledISO(),status:'pending',
@@ -888,6 +902,7 @@ async function submitBooking(){
     $('bookingError').innerHTML=`<div class="note" style="margin-top:14px">
       <b>${esc(t('errTitle'))}</b><br>${esc(t('errText'))}
       <textarea id="summaryText" rows="7" readonly style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff">${esc(summary)}</textarea>
+      <a class="wa-cta" href="https://wa.me/96594478299?text=${encodeURIComponent(summary)}" target="_blank" rel="noopener">${esc(t('sendWhatsapp'))}</a>
       <button class="cta big-cta" style="margin-top:10px" data-action="copy-summary">${esc(t('copySummary'))}</button>
       <button class="ghost-btn" data-action="confirm-booking">${esc(t('retryBtn'))}</button></div>`;
   }finally{
@@ -949,7 +964,7 @@ document.addEventListener('click',e=>{
   else if(a==='add-service'){
     const s=state.services.find(x=>String(x.id)===el.dataset.id);if(!s)return;
     addToCart({id:String(s.id),serviceId:String(s.id).startsWith('preset-')?null:String(s.id),
-      name_ar:s.name_ar,name_en:s.name_en||s.name_ar,price:priceFor(s)});}
+      name_ar:s.name_ar,name_en:s.name_en||s.name_ar,price:priceFor(s),vehicle:state.vehicle});}
   else if(a==='add-plan'){
     const p=PLANS.find(x=>x.id===el.dataset.id);if(!p)return;
     const ex=state.cart.find(i=>i.id===p.id);
@@ -990,12 +1005,14 @@ document.querySelectorAll('.sheet-wrap').forEach(w=>
   w.addEventListener('click',e=>{if(e.target===w)closeSheets();}));
 $('profileForm').addEventListener('submit',e=>{
   e.preventDefault();state.profile=readProfile('pf');LS.set('profile',state.profile);
+  state.vehicle=state.profile.vehicle;LS.set('vehicle',state.vehicle);renderServices();
   toast(t('profileSaved'));});
 $('detailsForm').addEventListener('submit',e=>{
   e.preventDefault();
   const p=readProfile('co');
   if(!p.name){toast(t('needName'));$('coName').focus();return;}
   if(!validPhone(p.phone)){toast(t('needPhone'));$('coPhone').focus();return;}
+  state.vehicle=p.vehicle;LS.set('vehicle',state.vehicle);
   renderReview();showStep(3);});
 
 /* ================= init ================= */
