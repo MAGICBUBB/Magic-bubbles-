@@ -115,6 +115,41 @@ nav#tabbar button.active{color:var(--accent)}
 .subitem{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
 .subitem .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .unread{border-inline-start:5px solid var(--accent)}
+/* ---------- schedule / control panel (light, like reference) ---------- */
+.sched-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sched-head h2{margin:0}
+.sched-iconbtn{position:relative;background:var(--panel);border:1px solid var(--border);color:var(--text);width:46px;height:46px;border-radius:12px;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+.sched-iconbtn .badge-dot{position:absolute;top:-6px;inset-inline-end:-6px}
+.sched-banner{margin:14px 0 0;border-radius:16px 16px 0 0;padding:26px 18px 18px;background:linear-gradient(180deg,#d9dce1 0%,#a9adb6 55%,#83878f 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sched-banner .biz{font-size:24px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.sched-banner .bizsub{font-size:13px;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.sched-banner .logo-box{background:#fff;color:#e06f00;border-radius:10px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sched-settings{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:14px 0}
+@media(min-width:700px){.sched-settings{grid-template-columns:repeat(4,1fr)}}
+.sched-settings label{margin:0 0 5px}
+.sched-settings input,.sched-settings select{padding:10px}
+.sched-wrap{background:#f4f5f7;color:#22252b;border-radius:0 0 16px 16px;padding:6px 10px 14px;margin-bottom:14px}
+.sched-day{padding:12px 0 10px;border-bottom:1px solid #dde0e6}
+.sched-day:last-child{border-bottom:0}
+.sched-pills{display:flex;gap:10px}
+.sched-pill{flex:1;background:#e8ebf0;border:0;border-radius:999px;padding:11px 8px;font-size:15px;font-weight:600;text-align:center;color:#22252b;min-height:46px}
+.sched-pill.date{color:#2e9e4f}
+.sched-pill.sum.has{color:#d6455b}
+.sched-pill.sum{cursor:pointer}
+.sched-hours,.sched-cells{display:grid;grid-template-columns:repeat(24,1fr);gap:1.5px;margin-top:10px}
+.sched-hours span{text-align:center;font-size:9.5px;color:#3c4048;line-height:1.2}
+.sched-cell{border:0;border-radius:2px;height:24px;padding:0;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;background:transparent;color:#d6455b;cursor:pointer;min-width:0}
+.sched-cell.avail{background:#00a9e0;color:#fff}
+.sched-cell.full{background:#e5484d;color:#fff}
+.sched-cell.out{color:#d6455b;cursor:default}
+.sched-cell.out.booked{background:#f3c2c6;color:#8f1d2c;cursor:pointer}
+.sched-cell.past{background:#d7dae0;color:#8a8f99;cursor:default}
+.sched-cell.past.booked{background:#b9bec9;color:#4a4f59;cursor:pointer}
+.sched-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#555a64;padding:10px 2px 0}
+.sched-legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-inline-end:5px}
+.sched-sameday{background:#fff;color:#22252b;border:1px solid #dde0e6;border-radius:14px;margin:4px 0 14px;overflow:hidden}
+.sched-sameday>button{width:100%;background:#fff;color:#22252b;display:flex;align-items:center;justify-content:space-between;padding:16px;font-size:16px;font-weight:700}
+.sched-sameday .body{padding:0 16px 16px;color:#444a54;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -150,8 +185,53 @@ nav#tabbar button.active{color:var(--accent)}
     <div id="page-dashboard" class="page hidden">
       <h2 id="welcome">لوحة التحكم</h2>
       <div class="grid" id="dashStats"></div>
+      <button class="btn-sm btn-info" data-action="tab" data-tab="schedule" type="button" style="margin-top:12px;min-height:48px">📆 مواعيد اليوم المتاحة: <b id="dashAvail">—</b> — افتح الجدول</button>
       <h3>أحدث الطلبات</h3>
       <div id="dashRecent"></div>
+    </div>
+
+    <div id="page-schedule" class="page hidden">
+      <div class="sched-head">
+        <h2>واجهة التحكم</h2>
+        <div class="row" style="flex:0 0 auto">
+          <button class="sched-iconbtn" data-action="sched-refresh" type="button" aria-label="تحديث" title="تحديث">↻</button>
+          <button class="sched-iconbtn" data-action="tab" data-tab="notifications" type="button" aria-label="الإشعارات" title="الإشعارات">🔔<span id="schedNotifBadge" class="badge-dot hidden">0</span></button>
+        </div>
+      </div>
+      <div class="sched-banner">
+        <div>
+          <div class="biz">Magic Bubbles</div>
+          <div class="bizsub">نظام إدارة المغسلة — جدول الحجوزات والتوفر</div>
+        </div>
+        <div class="logo-box" aria-hidden="true">🫧</div>
+      </div>
+      <div class="sched-wrap">
+        <div id="scheduleList"></div>
+        <div class="sched-legend">
+          <span><i style="background:#00a9e0"></i>متاح (الرقم = الأماكن المتبقية)</span>
+          <span><i style="background:#e5484d"></i>ممتلئ</span>
+          <span><i style="background:#d7dae0"></i>وقت مضى</span>
+          <span>خارج أوقات العمل يظهر 0 بالأحمر</span>
+        </div>
+      </div>
+      <div class="sched-sameday">
+        <button data-action="sched-sameday" type="button" aria-expanded="false" id="schedSameDayBtn">
+          <span>الاستلام خلال يوم واحد</span><span id="schedSameDayChevron">⌄</span>
+        </button>
+        <div class="body hidden" id="schedSameDayBody"></div>
+      </div>
+      <h3>إعدادات الجدول</h3>
+      <div class="sched-settings">
+        <div><label for="schedCapacity">السعة لكل ساعة</label>
+          <input id="schedCapacity" type="number" min="1" max="20" step="1" value="1"></div>
+        <div><label for="schedStart">بداية أوقات العمل</label>
+          <select id="schedStart"></select></div>
+        <div><label for="schedEnd">نهاية أوقات العمل</label>
+          <select id="schedEnd"></select></div>
+        <div><label for="schedDays">عدد الأيام المعروضة</label>
+          <select id="schedDays"><option value="7">٧ أيام</option><option value="14">١٤ يوماً</option></select></div>
+      </div>
+      <p class="muted small">اضغط أي ساعة زرقاء متاحة لإنشاء حجز في ذلك الموعد، واضغط ساعة محجوزة أو ملخص اليوم لعرض حجوزاتها. الإعدادات تُحفظ على هذا الجهاز.</p>
     </div>
 
     <div id="page-orders" class="page hidden">
@@ -324,9 +404,9 @@ nav#tabbar button.active{color:var(--accent)}
 
 <nav id="tabbar" class="hidden">
   <button data-action="tab" data-tab="dashboard" class="active" type="button"><span class="ic">🏠</span>الرئيسية</button>
+  <button data-action="tab" data-tab="schedule" type="button"><span class="ic">📆</span>الجدول</button>
   <button data-action="tab" data-tab="orders" type="button"><span class="ic">🚘</span>الطلبات</button>
   <button data-action="tab" data-tab="bookings" type="button"><span class="ic">📅</span>الحجوزات</button>
-  <button data-action="tab" data-tab="customers" type="button"><span class="ic">👥</span>العملاء</button>
   <button data-action="more" id="moreBtn" type="button"><span class="ic">☰</span>المزيد <span id="notifBadge" class="badge-dot hidden">0</span></button>
 </nav>
 
@@ -350,7 +430,7 @@ const VEHICLE_TYPES = ['صغيرة','متوسطة','كبيرة','دفع رباع
 const EXPENSE_CATS = ['مواد تنظيف','رواتب','إيجار','كهرباء وماء','صيانة','تسويق','أخرى'];
 const GOVERNORATES = ['العاصمة','حولي','الفروانية','الأحمدي','الجهراء','مبارك الكبير'];
 const ASSIGN_STATUS = { assigned:'مُسند', in_progress:'قيد التنفيذ', completed:'مكتمل', cancelled:'ملغي' };
-const MORE_TABS = ['workers','employees','subscriptions','payments','invoices','services','expenses','partners','notifications','audit','reports'];
+const MORE_TABS = ['customers','workers','employees','subscriptions','payments','invoices','services','expenses','partners','notifications','audit','reports'];
 const state = { user:null, profile:null, customers:[], vehicles:[], workers:[], orders:[], bookings:[], invoices:[],
   subscriptions:[], payments:[], services:[], servicePrices:[], employees:[], shifts:[], bonuses:[], payroll:[],
   expenses:[], partners:[], commissions:[], addresses:[], assignments:[], notifications:[], auditLogs:[],
@@ -638,12 +718,14 @@ async function loadAll(){
   renderAll();
 }
 function renderAll(){
-  renderDashboard(); renderOrders(); renderCustomers();
+  renderDashboard(); renderSchedule(); renderOrders(); renderCustomers();
   renderBookings(); renderWorkers(); renderSubs(); renderPayments(); renderInvoices(); renderReports();
   renderServices(); renderEmployees(); renderExpenses(); renderPartners(); renderNotifications(); renderAudit();
   const unread = state.notifications.filter(n => !n.is_read).length;
   const badge = $('notifBadge');
   if(badge){ badge.textContent = unread; badge.classList.toggle('hidden', !unread); }
+  const sbadge = $('schedNotifBadge');
+  if(sbadge){ sbadge.textContent = unread; sbadge.classList.toggle('hidden', !unread); }
 }
 function switchTab(tab){
   state.currentTab = tab;
@@ -657,7 +739,7 @@ function switchTab(tab){
 }
 function openMore(){
   const items = [
-    ['workers','🧑‍🔧','العمال'], ['employees','👔','الموظفون'], ['subscriptions','📦','الاشتراكات'],
+    ['customers','👥','العملاء'], ['workers','🧑‍🔧','العمال'], ['employees','👔','الموظفون'], ['subscriptions','📦','الاشتراكات'],
     ['payments','💳','المدفوعات'], ['invoices','🧾','الفواتير'], ['services','🧽','الخدمات والأسعار'],
     ['expenses','🧾','المصروفات'], ['partners','🤝','الشركاء والعمولات'],
     ['notifications','🔔','الإشعارات'], ['audit','📜','سجل النشاط'], ['reports','📊','التقارير']
@@ -726,6 +808,8 @@ function renderDashboard(){
   ];
   $('dashStats').innerHTML = stats.map(s =>
     '<div class="card"><div class="lbl">' + esc(s[0]) + '</div><div class="num ' + s[2] + '">' + esc(s[1]) + '</div></div>').join('');
+  const availEl = $('dashAvail');
+  if(availEl) availEl.textContent = scheduleTodayAvailable();
   const recent = state.orders.slice(0,5);
   $('dashRecent').innerHTML = recent.length ? recent.map(o => orderCard(o, true)).join('')
     : emptyBox('لا توجد طلبات بعد. أضف أول طلب من تبويب الطلبات.');
@@ -1046,6 +1130,188 @@ function paymentForm(){
 }
 
 
+
+/* ---------- schedule / control panel ---------- */
+const SCHED_KEY = 'magicBubblesScheduleSettings';
+function getScheduleSettings(){
+  const def = { capacity:1, start:12, end:23, days:7 };
+  try{
+    const raw = localStorage.getItem(SCHED_KEY);
+    if(!raw) return def;
+    const v = JSON.parse(raw) || {};
+    const out = {
+      capacity: Math.min(Math.max(parseInt(v.capacity,10) || 1, 1), 20),
+      start: Math.min(Math.max(parseInt(v.start,10) || 0, 0), 23),
+      end: Math.min(Math.max(parseInt(v.end,10) || 23, 1), 24),
+      days: [7,14].includes(parseInt(v.days,10)) ? parseInt(v.days,10) : 7
+    };
+    if(out.end <= out.start) out.end = Math.min(out.start + 1, 24);
+    return out;
+  }catch(e){ return def; }
+}
+function saveScheduleSettings(v){
+  try{ localStorage.setItem(SCHED_KEY, JSON.stringify(v)); }catch(e){ /* storage unavailable */ }
+}
+function schedDateKey(d){
+  const pad = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+}
+function schedBookingsOn(dateKey){
+  return state.bookings.filter(b => {
+    if(b.status === 'cancelled' || !b.scheduled_at) return false;
+    const d = new Date(b.scheduled_at);
+    return !isNaN(d) && schedDateKey(d) === dateKey;
+  }).sort((a,b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
+}
+function schedHourBookings(dateKey, hour){
+  return schedBookingsOn(dateKey).filter(b => new Date(b.scheduled_at).getHours() === hour);
+}
+function schedRemaining(dateKey, hour, settings){
+  return settings.capacity - schedHourBookings(dateKey, hour).length;
+}
+function scheduleTodayAvailable(){
+  const settings = getScheduleSettings();
+  const now = new Date(), key = schedDateKey(now);
+  let total = 0;
+  for(let h = settings.start; h < settings.end; h++){
+    const slot = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, 0, 0);
+    if(slot <= now) continue;
+    total += Math.max(schedRemaining(key, h, settings), 0);
+  }
+  return total;
+}
+function schedHourLabel(h){
+  const pad = n => String(n).padStart(2,'0');
+  return pad(h) + ':00';
+}
+function renderSchedule(){
+  const listEl = $('scheduleList');
+  if(!listEl) return;
+  const settings = getScheduleSettings();
+  // settings controls (build hour options once)
+  const startSel = $('schedStart'), endSel = $('schedEnd');
+  if(startSel && !startSel.options.length){
+    for(let h = 0; h <= 23; h++) startSel.add(new Option(schedHourLabel(h), h));
+    for(let h = 1; h <= 24; h++) endSel.add(new Option(h === 24 ? '24:00' : schedHourLabel(h), h));
+  }
+  if($('schedCapacity')) $('schedCapacity').value = settings.capacity;
+  if(startSel) startSel.value = settings.start;
+  if(endSel) endSel.value = settings.end;
+  if($('schedDays')) $('schedDays').value = settings.days;
+
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let html = '';
+  for(let i = 0; i < settings.days; i++){
+    const day = new Date(today); day.setDate(day.getDate() + i);
+    const key = schedDateKey(day);
+    const dayBookings = schedBookingsOn(key);
+    const net = dayBookings.reduce((sum,b) => sum + bookingNet(b), 0);
+    let dateLabel;
+    try{
+      dateLabel = day.toLocaleDateString('ar-KW-u-nu-arab',
+        { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }catch(e){
+      dateLabel = day.toLocaleDateString('ar-KW',
+        { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }
+    const summary = dayBookings.length
+      ? dayBookings.length + ' طلب = ' + money(net)
+      : 'لا توجد طلبات';
+    let hoursHtml = '', cellsHtml = '';
+    for(let h = 0; h <= 23; h++){
+      hoursHtml += '<span>' + h + '</span>';
+      const booked = schedHourBookings(key, h).length;
+      const remaining = settings.capacity - booked;
+      const slot = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, 0, 0);
+      const isPast = slot <= now;
+      const inWork = h >= settings.start && h < settings.end;
+      let cls, shown;
+      if(isPast){ cls = 'past' + (booked ? ' booked' : ''); shown = inWork ? Math.max(remaining,0) : 0; }
+      else if(!inWork){ cls = 'out' + (booked ? ' booked' : ''); shown = 0; }
+      else if(remaining > 0){ cls = 'avail'; shown = remaining; }
+      else { cls = 'full'; shown = 0; }
+      cellsHtml += '<button class="sched-cell ' + cls + '" data-action="sched-hour" data-date="' + key +
+        '" data-hour="' + h + '" type="button" aria-label="' + esc(dateLabel) + ' الساعة ' + h +
+        (booked ? '، حجوزات: ' + booked : '') + '">' + shown + '</button>';
+    }
+    html += '<div class="sched-day"><div class="sched-pills">' +
+      '<div class="sched-pill date">' + esc(dateLabel) + '</div>' +
+      '<button class="sched-pill sum' + (dayBookings.length ? ' has' : '') + '" data-action="sched-day" data-date="' +
+        key + '" type="button">' + esc(summary) + '</button></div>' +
+      '<div class="sched-hours">' + hoursHtml + '</div>' +
+      '<div class="sched-cells">' + cellsHtml + '</div></div>';
+  }
+  listEl.innerHTML = html;
+
+  // same-day expandable body
+  const availToday = scheduleTodayAvailable();
+  let nextHour = null;
+  for(let h = settings.start; h < settings.end; h++){
+    const slot = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, 0, 0);
+    if(slot > now && schedRemaining(schedDateKey(now), h, settings) > 0){ nextHour = h; break; }
+  }
+  const body = $('schedSameDayBody');
+  if(body){
+    body.innerHTML = availToday > 0
+      ? 'متاح اليوم: <b>' + availToday + '</b> موعد' +
+        (nextHour !== null ? '، وأقرب موعد متاح الساعة <b>' + schedHourLabel(nextHour) + '</b>' : '') +
+        '. اضغط أي ساعة زرقاء في جدول اليوم لحجزها مباشرة، ويمكن استلام السيارة خلال نفس اليوم عند توفر المواعيد.'
+      : 'لا توجد مواعيد متاحة اليوم ضمن أوقات العمل (' + schedHourLabel(settings.start) + ' – ' +
+        (settings.end === 24 ? '24:00' : schedHourLabel(settings.end)) +
+        '). جرّب يوماً آخر من الجدول أعلاه.';
+  }
+}
+function showScheduleBookings(title, list){
+  $('modalRoot').innerHTML =
+    '<div class="modal-bg" id="modalBg"><div class="modal"><h3>' + esc(title) + '</h3>' +
+    (list.length ? list.map(bookingCard).join('') : emptyBox('لا توجد حجوزات في هذا الموعد.')) +
+    '<div style="height:12px"></div>' +
+    '<button class="btn-sm btn-ghost" id="modalClose" type="button" style="width:100%;min-height:48px">إغلاق</button>' +
+    '</div></div>';
+  const close = () => { $('modalRoot').innerHTML = ''; };
+  $('modalClose').addEventListener('click', close);
+  $('modalBg').addEventListener('click', e => { if(e.target.id === 'modalBg') close(); });
+}
+function handleScheduleHour(dateKey, hour){
+  const settings = getScheduleSettings();
+  const parts = dateKey.split('-').map(Number);
+  const slot = new Date(parts[0], parts[1]-1, parts[2], hour, 0, 0);
+  const booked = schedHourBookings(dateKey, hour);
+  const inWork = hour >= settings.start && hour < settings.end;
+  const remaining = settings.capacity - booked.length;
+  if(slot > new Date() && inWork && remaining > 0){
+    const pad = n => String(n).padStart(2,'0');
+    bookingForm(null, dateKey + 'T' + pad(hour) + ':00');
+    return;
+  }
+  if(booked.length){
+    showScheduleBookings('حجوزات الساعة ' + schedHourLabel(hour) + ' — ' + dateKey, booked);
+    return;
+  }
+  if(slot <= new Date()) toast('هذا الوقت مضى، اختر ساعة قادمة.', 'err');
+  else if(!inWork) toast('خارج أوقات العمل (' + schedHourLabel(settings.start) + ' – ' +
+    (settings.end === 24 ? '24:00' : schedHourLabel(settings.end)) + ').', 'err');
+  else toast('هذا الموعد ممتلئ.', 'err');
+}
+function onScheduleSettingsChange(){
+  const v = {
+    capacity: Math.min(Math.max(parseInt($('schedCapacity').value,10) || 1, 1), 20),
+    start: parseInt($('schedStart').value,10) || 0,
+    end: parseInt($('schedEnd').value,10) || 23,
+    days: parseInt($('schedDays').value,10) || 7
+  };
+  if(v.end <= v.start){
+    toast('نهاية أوقات العمل يجب أن تكون بعد بدايتها.', 'err');
+    renderSchedule();
+    return;
+  }
+  saveScheduleSettings(v);
+  renderSchedule();
+  renderDashboard();
+  toast('تم حفظ إعدادات الجدول.', 'ok');
+}
+
 /* ---------- bookings ---------- */
 function bookingItemsHtml(b){
   const items = state.bookingItems.filter(i => i.booking_id === b.id);
@@ -1122,8 +1388,8 @@ function renderBookings(){
     '<h3 class="group-title">' + esc(g[0]) + ' (' + g[1].length + ')</h3>' +
     g[1].map(bookingCard).join('')).join('');
 }
-function bookingForm(booking){
-  const b = booking || {};
+function bookingForm(booking, presetScheduledAt){
+  const b = booking || (presetScheduledAt ? { scheduled_at: presetScheduledAt } : {});
   const custOpts = [{value:'',label:'— اختر عميلاً —'}].concat(
     state.customers.map(c => ({ value:c.id, label:(c.full_name||'عميل') + (c.phone ? ' ('+c.phone+')' : '') })));
   const vehicleOpts = [{value:'',label:'— بدون سيارة محددة —'}].concat(
@@ -2107,6 +2373,21 @@ document.addEventListener('click', async e => {
     case 'view-invoice': { const i = find(state.invoices); if(i) invoiceView(i); break; }
     case 'add-payment': paymentForm(); break;
     case 'delete-payment': deleteRow('payments', id, 'حذف هذه الدفعة نهائياً؟', 'تم حذف الدفعة.'); break;
+    case 'sched-refresh': await loadAll(); toast('تم تحديث الجدول.', 'ok'); break;
+    case 'sched-hour': handleScheduleHour(el.dataset.date, parseInt(el.dataset.hour,10) || 0); break;
+    case 'sched-day': {
+      const list = schedBookingsOn(el.dataset.date);
+      if(list.length) showScheduleBookings('حجوزات ' + el.dataset.date, list);
+      else { switchTab('bookings'); toast('لا توجد حجوزات في هذا اليوم.'); }
+      break;
+    }
+    case 'sched-sameday': {
+      const body = $('schedSameDayBody');
+      const open = body.classList.toggle('hidden') === false;
+      el.setAttribute('aria-expanded', open ? 'true' : 'false');
+      $('schedSameDayChevron').textContent = open ? '⌃' : '⌄';
+      break;
+    }
     case 'more': openMore(); break;
     case 'more-tab': $('modalRoot').innerHTML = ''; switchTab(el.dataset.tab); break;
     case 'add-service': serviceForm(null); break;
@@ -2200,6 +2481,10 @@ document.addEventListener('click', async e => {
 $('orderStatusFilter').addEventListener('change', renderOrders);
 $('bookingStatusFilter').addEventListener('change', renderBookings);
 $('invoiceStatusFilter').addEventListener('change', renderInvoices);
+['schedCapacity','schedStart','schedEnd','schedDays'].forEach(id => {
+  const el = $(id);
+  if(el) el.addEventListener('change', onScheduleSettingsChange);
+});
 
 /* ---------- init: restore session ---------- */
 (async () => {
