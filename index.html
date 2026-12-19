@@ -56,6 +56,24 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;font-weigh
 .b-cancelled{background:rgba(255,107,107,.16);color:var(--danger)}
 .b-off{background:rgba(167,171,182,.18);color:var(--muted)}
 .b-exp{background:rgba(255,107,107,.16);color:var(--danger)}
+.b-pending{background:rgba(255,194,75,.18);color:var(--warn)}
+.b-confirmed{background:rgba(94,177,255,.18);color:var(--info)}
+.b-completed{background:rgba(62,207,142,.18);color:var(--ok)}
+.b-unpaid{background:rgba(255,194,75,.18);color:var(--warn)}
+.b-paid{background:rgba(62,207,142,.18);color:var(--ok)}
+.group-title{font-size:16px;margin:18px 0 4px;color:var(--accent)}
+.invoice-box{background:#fff;color:#111;border-radius:12px;padding:22px;margin:6px 0}
+.invoice-box .inv-head{text-align:center;border-bottom:2px solid #ff8b24;padding-bottom:12px;margin-bottom:12px}
+.invoice-box .inv-logo{font-size:24px;font-weight:800;color:#e06f00;letter-spacing:.5px}
+.invoice-box .kv{border-bottom:1px solid #e3e3e3}
+.invoice-box .muted{color:#666}
+@media print{
+  header,main,nav#tabbar,#toast,.no-print{display:none !important}
+  body{background:#fff}
+  .modal-bg{position:static;background:none;display:block}
+  .modal{background:#fff;border:0;max-width:none;max-height:none;overflow:visible;padding:0}
+  .invoice-box{margin:0;padding:10px}
+}
 .toolbar{display:flex;gap:9px;margin:10px 0 4px;flex-wrap:wrap}
 .toolbar input[type=search]{flex:2 1 180px}
 .toolbar select{flex:1 1 130px;width:auto}
@@ -67,7 +85,7 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;font-weigh
 #toast.err{border-inline-start-color:var(--danger)}
 #toast.ok{border-inline-start-color:var(--ok)}
 nav#tabbar{position:fixed;bottom:0;right:0;left:0;z-index:30;background:var(--panel2);border-top:1px solid var(--border);display:flex;overflow-x:auto;padding-bottom:env(safe-area-inset-bottom)}
-nav#tabbar button{flex:1 0 auto;min-width:72px;background:transparent;color:var(--muted);padding:9px 4px 8px;font-size:12px;font-weight:600;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+nav#tabbar button{flex:1 0 auto;min-width:64px;background:transparent;color:var(--muted);padding:9px 4px 8px;font-size:12px;font-weight:600;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
 nav#tabbar button .ic{font-size:20px;line-height:1.15}
 nav#tabbar button.active{color:var(--accent)}
 .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.68);display:flex;align-items:flex-end;justify-content:center}
@@ -144,6 +162,22 @@ nav#tabbar button.active{color:var(--accent)}
       <div id="ordersList"></div>
     </div>
 
+    <div id="page-bookings" class="page hidden">
+      <h2>📅 الحجوزات</h2>
+      <div class="toolbar">
+        <input type="search" id="bookingSearch" placeholder="ابحث باسم العميل أو الهاتف أو رقم الحجز…">
+        <select id="bookingStatusFilter">
+          <option value="">كل الحالات</option>
+          <option value="pending">قيد الانتظار</option>
+          <option value="confirmed">مؤكد</option>
+          <option value="completed">مكتمل</option>
+          <option value="cancelled">ملغي</option>
+        </select>
+        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-booking" type="button">+ حجز جديد</button>
+      </div>
+      <div id="bookingsList"></div>
+    </div>
+
     <div id="page-customers" class="page hidden">
       <h2>👥 العملاء</h2>
       <div class="toolbar">
@@ -181,6 +215,22 @@ nav#tabbar button.active{color:var(--accent)}
       <div id="paymentsList"></div>
     </div>
 
+    <div id="page-invoices" class="page hidden">
+      <h2>🧾 الفواتير</h2>
+      <div class="toolbar">
+        <input type="search" id="invoiceSearch" placeholder="ابحث باسم العميل أو رقم الفاتورة…">
+        <select id="invoiceStatusFilter">
+          <option value="">كل الحالات</option>
+          <option value="unpaid">غير مدفوعة</option>
+          <option value="paid">مدفوعة</option>
+          <option value="cancelled">ملغاة</option>
+        </select>
+        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-invoice" type="button">+ فاتورة جديدة</button>
+      </div>
+      <div id="invoiceTotals"></div>
+      <div id="invoicesList"></div>
+    </div>
+
     <div id="page-reports" class="page hidden">
       <h2>📊 التقارير</h2>
       <div class="row" style="max-width:340px">
@@ -195,10 +245,12 @@ nav#tabbar button.active{color:var(--accent)}
 <nav id="tabbar" class="hidden">
   <button data-action="tab" data-tab="dashboard" class="active" type="button"><span class="ic">🏠</span>الرئيسية</button>
   <button data-action="tab" data-tab="orders" type="button"><span class="ic">🚘</span>الطلبات</button>
+  <button data-action="tab" data-tab="bookings" type="button"><span class="ic">📅</span>الحجوزات</button>
   <button data-action="tab" data-tab="customers" type="button"><span class="ic">👥</span>العملاء</button>
   <button data-action="tab" data-tab="workers" type="button"><span class="ic">🧑‍🔧</span>الموظفون</button>
   <button data-action="tab" data-tab="subscriptions" type="button"><span class="ic">📦</span>الاشتراكات</button>
   <button data-action="tab" data-tab="payments" type="button"><span class="ic">💳</span>المدفوعات</button>
+  <button data-action="tab" data-tab="invoices" type="button"><span class="ic">🧾</span>الفواتير</button>
   <button data-action="tab" data-tab="reports" type="button"><span class="ic">📊</span>التقارير</button>
 </nav>
 
@@ -216,7 +268,9 @@ const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 const STATUS = { new:'جديد', in_progress:'قيد التنفيذ', done:'مكتمل', cancelled:'ملغي' };
 const SERVICES = ['غسيل خارجي','غسيل شامل','تلميع','تنظيف داخلي','غسيل VIP'];
 const METHODS = ['نقدي','كي نت','رابط دفع','تحويل'];
-const state = { user:null, profile:null, customers:[], vehicles:[], workers:[], orders:[], subscriptions:[], payments:[], reportDays:7, loadErrors:[] };
+const BOOKING_STATUS = { pending:'قيد الانتظار', confirmed:'مؤكد', completed:'مكتمل', cancelled:'ملغي' };
+const INVOICE_STATUS = { unpaid:'غير مدفوعة', paid:'مدفوعة', cancelled:'ملغاة' };
+const state = { user:null, profile:null, customers:[], vehicles:[], workers:[], orders:[], bookings:[], invoices:[], subscriptions:[], payments:[], reportDays:7, loadErrors:[] };
 const $ = id => document.getElementById(id);
 
 /* ---------- helpers ---------- */
@@ -281,6 +335,31 @@ function vehicleLabel(v){
 }
 function orderVehicle(o){
   return state.vehicles.find(v => v.id === o.vehicle_id) || null;
+}
+function bookingNet(b){ return Math.max((Number(b.total_amount)||0) - (Number(b.discount)||0), 0); }
+function bookingBadge(s){
+  const key = BOOKING_STATUS[s] ? s : 'pending';
+  return '<span class="badge b-' + key + '">' + esc(BOOKING_STATUS[key]) + '</span>';
+}
+function invoiceBadge(s){
+  const key = INVOICE_STATUS[s] ? s : 'unpaid';
+  return '<span class="badge b-' + key + '">' + esc(INVOICE_STATUS[key]) + '</span>';
+}
+function toLocalInput(v){
+  if(!v) return '';
+  const d = new Date(v); if(isNaN(d)) return '';
+  const pad = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function todayLocal(){
+  const d = new Date(), pad = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+}
+function waNumber(phone){
+  let d = String(phone || '').replace(/\D/g,'');
+  if(d.startsWith('00')) d = d.slice(2);
+  if(d.length === 8) d = '965' + d;
+  return d;
 }
 
 /* ---------- modal form ---------- */
@@ -350,18 +429,23 @@ const numOrNull = v => (v === '' || v === null || v === undefined) ? null : Numb
 const strOrNull = v => (v === '' || v === null || v === undefined) ? null : v;
 
 /* ---------- data loading ---------- */
-async function fetchTable(table, orderCol){
-  const { data, error } = await db.from(table).select('*').order(orderCol || 'created_at', { ascending:false }).limit(1000);
+async function fetchTable(table, orderCol, ascending){
+  const { data, error } = await db.from(table).select('*').order(orderCol || 'created_at', { ascending: !!ascending }).limit(1000);
   if(error){ state.loadErrors.push(table); return []; }
   return data || [];
 }
 async function loadAll(){
   state.loadErrors = [];
-  const [customers, vehicles, workers, orders, subscriptions, payments] = await Promise.all([
+  const [customers, vehicles, workers, orders, bookings, invoices, subscriptions, payments] = await Promise.all([
     fetchTable('customers'), fetchTable('vehicles'), fetchTable('workers'), fetchTable('wash_orders'),
+    fetchTable('bookings', 'scheduled_at', true), fetchTable('invoices', 'issue_date'),
     fetchTable('subscriptions', 'start_date'), fetchTable('payments', 'paid_at')
   ]);
   state.customers = customers; state.vehicles = vehicles; state.workers = workers; state.orders = orders;
+  state.bookings = bookings;
+  state.invoices = invoices.slice().sort((a,b) =>
+    String(b.issue_date||'').localeCompare(String(a.issue_date||'')) ||
+    (Number(b.invoice_number)||0) - (Number(a.invoice_number)||0));
   state.subscriptions = subscriptions; state.payments = payments;
   $('loadingBox').classList.add('hidden');
   const banner = $('schemaBanner');
@@ -374,7 +458,7 @@ async function loadAll(){
 }
 function renderAll(){
   renderDashboard(); renderOrders(); renderCustomers();
-  renderWorkers(); renderSubs(); renderPayments(); renderReports();
+  renderBookings(); renderWorkers(); renderSubs(); renderPayments(); renderInvoices(); renderReports();
 }
 function switchTab(tab){
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
@@ -418,7 +502,9 @@ function renderDashboard(){
     ['إجمالي الإيرادات', money(totalRevenue), ''],
     ['اشتراكات نشطة', activeSubs, 'white'],
     ['طلبات قيد التنفيذ', state.orders.filter(o=>o.status==='in_progress').length, 'white'],
-    ['طلبات جديدة', state.orders.filter(o=>o.status==='new').length, 'white']
+    ['طلبات جديدة', state.orders.filter(o=>o.status==='new').length, 'white'],
+    ['حجوزات اليوم', state.bookings.filter(b=>isToday(b.scheduled_at) && b.status!=='cancelled').length, 'white'],
+    ['فواتير غير مدفوعة', state.invoices.filter(i=>i.status==='unpaid').length, 'white']
   ];
   $('dashStats').innerHTML = stats.map(s =>
     '<div class="card"><div class="lbl">' + esc(s[0]) + '</div><div class="num ' + s[2] + '">' + esc(s[1]) + '</div></div>').join('');
@@ -726,6 +812,287 @@ function paymentForm(){
   });
 }
 
+
+/* ---------- bookings ---------- */
+function bookingCard(b){
+  const c = state.customers.find(x => x.id === b.customer_id);
+  const veh = state.vehicles.find(v => v.id === b.vehicle_id);
+  const net = bookingNet(b);
+  const actions = '<div class="actions">' +
+    (b.status === 'pending' ? '<button class="btn-sm btn-info" data-action="booking-status" data-id="' + esc(b.id) + '" data-status="confirmed" type="button">✔ تأكيد الحجز</button>' : '') +
+    (b.status === 'confirmed' ? '<button class="btn-sm btn-ok" data-action="booking-status" data-id="' + esc(b.id) + '" data-status="completed" type="button">✔ إكمال</button>' : '') +
+    '<button class="btn-sm btn-ghost" data-action="booking-invoice" data-id="' + esc(b.id) + '" type="button">🧾 إنشاء فاتورة</button>' +
+    '<button class="btn-sm btn-ghost" data-action="pay-booking" data-id="' + esc(b.id) + '" type="button">💳 تسجيل دفعة</button>' +
+    '<button class="btn-sm btn-ghost" data-action="booking-to-order" data-id="' + esc(b.id) + '" type="button">🚘 تحويل لطلب غسيل</button>' +
+    '<button class="btn-sm btn-ghost" data-action="edit-booking" data-id="' + esc(b.id) + '" type="button">✏️ تعديل</button>' +
+    '<button class="btn-sm btn-danger" data-action="delete-booking" data-id="' + esc(b.id) + '" type="button">حذف</button></div>';
+  return '<div class="item"><div class="title">' + esc(c ? (c.full_name || 'عميل') : 'عميل غير معروف') + ' ' + bookingBadge(b.status) + '</div>' +
+    '<div class="meta">' + (b.booking_number ? 'حجز #' + esc(b.booking_number) + ' • ' : '') +
+    'الموعد: ' + fmtDate(b.scheduled_at) +
+    (c && c.phone ? '<br>📞 <span dir="ltr">' + esc(c.phone) + '</span>' : '') +
+    (veh ? '<br>🚗 ' + esc(vehicleLabel(veh)) : '') +
+    '<br>الإجمالي: ' + money(b.total_amount) +
+    (Number(b.discount) ? ' • الخصم: ' + money(b.discount) : '') +
+    ' • <span class="price">الصافي: ' + money(net) + '</span>' +
+    (b.notes ? '<br>ملاحظات: ' + esc(b.notes) : '') + '</div>' + actions + '</div>';
+}
+function renderBookings(){
+  const q = ($('bookingSearch').value || '').trim().toLowerCase();
+  const st = $('bookingStatusFilter').value;
+  const list = state.bookings.filter(b => {
+    if(st && b.status !== st) return false;
+    if(!q) return true;
+    const c = state.customers.find(x => x.id === b.customer_id);
+    return [c && c.full_name, c && c.phone, b.booking_number, b.notes, BOOKING_STATUS[b.status]]
+      .join(' ').toLowerCase().includes(q);
+  });
+  if(!list.length){
+    $('bookingsList').innerHTML = emptyBox(state.bookings.length
+      ? 'لا توجد حجوزات مطابقة للبحث أو الفلتر.'
+      : 'لا توجد حجوزات بعد. اضغط «حجز جديد» لإضافة أول حجز.');
+    return;
+  }
+  const startToday = new Date(); startToday.setHours(0,0,0,0);
+  const endToday = new Date(startToday); endToday.setDate(endToday.getDate() + 1);
+  const byTime = (a,b) => new Date(a.scheduled_at || 0) - new Date(b.scheduled_at || 0);
+  const groups = [
+    ['حجوزات اليوم', list.filter(b => { const t = new Date(b.scheduled_at); return t >= startToday && t < endToday; }).sort(byTime)],
+    ['حجوزات قادمة', list.filter(b => new Date(b.scheduled_at) >= endToday).sort(byTime)],
+    ['حجوزات سابقة', list.filter(b => new Date(b.scheduled_at) < startToday).sort((a,b) => byTime(b,a))]
+  ];
+  $('bookingsList').innerHTML = groups.filter(g => g[1].length).map(g =>
+    '<h3 class="group-title">' + esc(g[0]) + ' (' + g[1].length + ')</h3>' +
+    g[1].map(bookingCard).join('')).join('');
+}
+function bookingForm(booking){
+  const b = booking || {};
+  const custOpts = [{value:'',label:'— اختر عميلاً —'}].concat(
+    state.customers.map(c => ({ value:c.id, label:(c.full_name||'عميل') + (c.phone ? ' ('+c.phone+')' : '') })));
+  const vehicleOpts = [{value:'',label:'— بدون سيارة محددة —'}].concat(
+    state.vehicles.map(v => ({ value:v.id, label:vehicleLabel(v) + ' — ' + customerName(v.customer_id) })));
+  openForm(booking ? 'تعديل الحجز' : 'حجز جديد', [
+    { name:'customer_id', label:'العميل', type:'select', value:b.customer_id || '', options:custOpts },
+    { name:'quick_name', label:'أو عميل جديد سريع: الاسم', placeholder:'اتركه فارغاً إذا اخترت عميلاً أعلاه' },
+    { name:'quick_phone', label:'رقم هاتف العميل الجديد', type:'tel', placeholder:'اختياري' },
+    { name:'vehicle_id', label:'السيارة', type:'select', value:b.vehicle_id || '', options:vehicleOpts },
+    { name:'scheduled_at', label:'موعد الحجز', type:'datetime-local', value:toLocalInput(b.scheduled_at), required:true },
+    { name:'total_amount', label:'الإجمالي قبل الخصم (د.ك)', type:'number', step:'0.001', min:'0', value:b.total_amount ?? '', required:true },
+    { name:'discount', label:'الخصم (د.ك)', type:'number', step:'0.001', min:'0', value:b.discount ?? 0 },
+    { name:'notes', label:'ملاحظات (العنوان، نوع الخدمة…)', type:'textarea', value:b.notes || '', placeholder:'مثال: السالمية، قطعة ٥ — غسيل شامل' },
+    { name:'status', label:'الحالة', type:'select', value:b.status || 'pending',
+      options:Object.keys(BOOKING_STATUS).map(k => ({ value:k, label:BOOKING_STATUS[k] })) }
+  ], booking ? 'حفظ التعديلات' : 'إضافة الحجز', async v => {
+    let customerId = v.customer_id || null;
+    if(v.quick_name){
+      const { data, error } = await db.from('customers')
+        .insert({ full_name:v.quick_name, phone:strOrNull(v.quick_phone) }).select('id').single();
+      if(error) throw error;
+      customerId = data.id;
+    }
+    if(!customerId) throw new Error('اختر عميلاً من القائمة أو أدخل اسم عميل جديد.');
+    if(v.vehicle_id){
+      const veh = state.vehicles.find(x => x.id === v.vehicle_id);
+      if(veh && veh.customer_id !== customerId)
+        throw new Error('السيارة المختارة لا تخص هذا العميل. اختر سيارة العميل أو اتركها فارغة.');
+    }
+    if(!v.scheduled_at) throw new Error('حدد موعد الحجز.');
+    await saveRow('bookings', booking ? booking.id : null, {
+      customer_id: customerId,
+      vehicle_id: v.vehicle_id || null,
+      scheduled_at: new Date(v.scheduled_at).toISOString(),
+      total_amount: numOrNull(v.total_amount) ?? 0,
+      discount: numOrNull(v.discount) ?? 0,
+      notes: strOrNull(v.notes),
+      status: v.status
+    }, booking ? 'تم حفظ تعديلات الحجز.' : 'تمت إضافة الحجز بنجاح.');
+  });
+}
+async function setBookingStatus(id, status){
+  const { error } = await db.from('bookings').update({ status }).eq('id', id);
+  if(error){ toast(friendlyError(error), 'err'); return; }
+  toast('تم تحديث حالة الحجز إلى: ' + BOOKING_STATUS[status], 'ok');
+  await loadAll();
+}
+async function invoiceFromBooking(booking){
+  const existing = state.invoices.find(i => i.booking_id === booking.id && i.status !== 'cancelled');
+  if(existing){
+    toast('توجد فاتورة لهذا الحجز بالفعل' + (existing.invoice_number ? ' (#' + existing.invoice_number + ')' : '') + '.', 'err');
+    switchTab('invoices');
+    return;
+  }
+  if(!confirm('إنشاء فاتورة لهذا الحجز بمبلغ ' + money(bookingNet(booking)) + '؟')) return;
+  const net = bookingNet(booking);
+  const { error } = await db.from('invoices').insert({
+    booking_id: booking.id, customer_id: booking.customer_id || null,
+    amount: net, tax_amount: 0, total_amount: net,
+    issue_date: todayLocal(), status: 'unpaid'
+  });
+  if(error){ toast(friendlyError(error), 'err'); return; }
+  toast('تم إنشاء الفاتورة بنجاح.', 'ok');
+  await loadAll();
+  switchTab('invoices');
+}
+function payBookingForm(booking){
+  openForm('تسجيل دفعة للحجز', [
+    { name:'amount', label:'المبلغ (د.ك)', type:'number', step:'0.001', min:'0', value:bookingNet(booking), required:true },
+    { name:'payment_method', label:'طريقة الدفع', type:'select', value:METHODS[0], options:METHODS.map(m=>({value:m,label:m})) },
+    { name:'transaction_reference', label:'مرجع العملية (اختياري)', value:'', placeholder:'رقم الإيصال أو مرجع التحويل' }
+  ], 'تسجيل الدفعة', async v => {
+    await saveRow('payments', null, {
+      booking_id: booking.id, customer_id: booking.customer_id || null,
+      amount: numOrNull(v.amount) ?? 0, payment_method: v.payment_method,
+      status: 'paid', paid_at: new Date().toISOString(),
+      transaction_reference: strOrNull(v.transaction_reference)
+    }, 'تم تسجيل الدفعة بنجاح.');
+  });
+}
+function bookingToOrderForm(booking){
+  const workerOpts = [{value:'',label:'— بدون إسناد —'}].concat(
+    state.workers.filter(w => w.is_active).map(w => ({ value:w.id, label:w.name || 'موظف' })));
+  openForm('تحويل الحجز لطلب غسيل', [
+    { name:'wash_type', label:'نوع الخدمة', type:'select', value:'غسيل شامل', options:SERVICES.map(s=>({value:s,label:s})) },
+    { name:'custom_service', label:'أو خدمة مخصصة', value:'', placeholder:'اتركها فارغة لاستخدام الاختيار أعلاه' },
+    { name:'worker_id', label:'الموظف المسؤول', type:'select', value:'', options:workerOpts },
+    { name:'price', label:'السعر (د.ك)', type:'number', step:'0.001', min:'0', value:bookingNet(booking), required:true }
+  ], 'إنشاء طلب الغسيل', async v => {
+    await saveRow('wash_orders', null, {
+      customer_id: booking.customer_id || null,
+      vehicle_id: booking.vehicle_id || null,
+      worker_id: v.worker_id || null,
+      wash_type: v.custom_service || v.wash_type,
+      price: numOrNull(v.price) ?? 0,
+      scheduled_at: booking.scheduled_at || null,
+      status: 'new'
+    }, 'تم إنشاء طلب الغسيل من الحجز. حالة الحجز لم تتغير.');
+    switchTab('orders');
+  });
+}
+
+/* ---------- invoices ---------- */
+function renderInvoices(){
+  const unpaid = state.invoices.filter(i => i.status === 'unpaid')
+    .reduce((s,i)=>s+(Number(i.total_amount)||0),0);
+  const paid = state.invoices.filter(i => i.status === 'paid')
+    .reduce((s,i)=>s+(Number(i.total_amount)||0),0);
+  $('invoiceTotals').innerHTML = '<div class="panel" style="margin-top:12px">' +
+    '<div class="kv"><span>إجمالي غير المدفوعة</span><b class="price">' + money(unpaid) + '</b></div>' +
+    '<div class="kv"><span>إجمالي المدفوعة</span><b>' + money(paid) + '</b></div></div>';
+  const q = ($('invoiceSearch').value || '').trim().toLowerCase();
+  const st = $('invoiceStatusFilter').value;
+  const list = state.invoices.filter(i => {
+    if(st && i.status !== st) return false;
+    if(!q) return true;
+    const c = state.customers.find(x => x.id === i.customer_id);
+    return [c && c.full_name, c && c.phone, i.invoice_number, INVOICE_STATUS[i.status]]
+      .join(' ').toLowerCase().includes(q);
+  });
+  $('invoicesList').innerHTML = list.length ? list.map(i => {
+    const c = state.customers.find(x => x.id === i.customer_id);
+    const bk = state.bookings.find(b => b.id === i.booking_id);
+    const wa = c && c.phone ? waNumber(c.phone) : '';
+    const waText = encodeURIComponent('مرحباً ' + (c && c.full_name ? c.full_name : '') +
+      '، فاتورتك من Magic Bubbles' + (i.invoice_number ? ' رقم #' + i.invoice_number : '') +
+      ' بمبلغ ' + money(i.total_amount) + ' (' + (INVOICE_STATUS[i.status] || i.status) + '). شكراً لك!');
+    return '<div class="item"><div class="title">' + esc(customerName(i.customer_id)) + ' ' + invoiceBadge(i.status) + '</div>' +
+      '<div class="meta">' + (i.invoice_number ? 'فاتورة #' + esc(i.invoice_number) + ' • ' : '') +
+      'تاريخ الإصدار: ' + fmtDay(i.issue_date) +
+      (bk && bk.booking_number ? ' • حجز #' + esc(bk.booking_number) : '') +
+      '<br>المبلغ: ' + money(i.amount) +
+      (Number(i.tax_amount) ? ' • الضريبة: ' + money(i.tax_amount) : '') +
+      ' • <span class="price">الإجمالي: ' + money(i.total_amount) + '</span></div>' +
+      '<div class="actions">' +
+      '<button class="btn-sm btn-ghost" data-action="view-invoice" data-id="' + esc(i.id) + '" type="button">👁 عرض / طباعة</button>' +
+      (i.status === 'unpaid' ? '<button class="btn-sm btn-ok" data-action="pay-invoice" data-id="' + esc(i.id) + '" type="button">💳 تسجيل دفعة</button>' : '') +
+      (wa ? '<a class="btn-sm btn-ghost" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '?text=' + waText + '">واتساب</a>' : '') +
+      '<button class="btn-sm btn-ghost" data-action="edit-invoice" data-id="' + esc(i.id) + '" type="button">✏️ تعديل</button>' +
+      '<button class="btn-sm btn-danger" data-action="delete-invoice" data-id="' + esc(i.id) + '" type="button">حذف</button>' +
+      '</div></div>';
+  }).join('')
+    : emptyBox(state.invoices.length ? 'لا توجد فواتير مطابقة للبحث أو الفلتر.' : 'لا توجد فواتير بعد. اضغط «فاتورة جديدة» أو أنشئ فاتورة من حجز.');
+}
+function invoiceForm(invoice){
+  const i = invoice || {};
+  const custOpts = [{value:'',label:'— اختر عميلاً —'}].concat(
+    state.customers.map(c => ({ value:c.id, label:(c.full_name||'عميل') + (c.phone ? ' ('+c.phone+')' : '') })));
+  const bookingOpts = [{value:'',label:'— بدون حجز مرتبط —'}].concat(
+    state.bookings.map(b => ({ value:b.id,
+      label:(b.booking_number ? 'حجز #' + b.booking_number : 'حجز') + ' — ' + customerName(b.customer_id) + ' — ' + fmtDate(b.scheduled_at) })));
+  openForm(invoice ? 'تعديل الفاتورة' : 'فاتورة جديدة', [
+    { name:'customer_id', label:'العميل', type:'select', value:i.customer_id || '', options:custOpts, required:true },
+    { name:'booking_id', label:'الحجز المرتبط (اختياري)', type:'select', value:i.booking_id || '', options:bookingOpts },
+    { name:'amount', label:'المبلغ قبل الضريبة (د.ك)', type:'number', step:'0.001', min:'0', value:i.amount ?? '', required:true },
+    { name:'tax_amount', label:'الضريبة (د.ك)', type:'number', step:'0.001', min:'0', value:i.tax_amount ?? 0 },
+    { name:'total_amount', label:'الإجمالي (د.ك) — اتركه فارغاً للحساب التلقائي', type:'number', step:'0.001', min:'0', value:i.total_amount ?? '' },
+    { name:'issue_date', label:'تاريخ الإصدار', type:'date', value:i.issue_date || todayLocal(), required:true },
+    { name:'status', label:'الحالة', type:'select', value:i.status || 'unpaid',
+      options:Object.keys(INVOICE_STATUS).map(k => ({ value:k, label:INVOICE_STATUS[k] })) }
+  ], invoice ? 'حفظ التعديلات' : 'إضافة الفاتورة', async v => {
+    if(!v.customer_id) throw new Error('اختر العميل أولاً.');
+    if(v.booking_id){
+      const bk = state.bookings.find(b => b.id === v.booking_id);
+      if(bk && bk.customer_id !== v.customer_id)
+        throw new Error('الحجز المختار لا يخص هذا العميل. اختر حجز العميل أو اتركه فارغاً.');
+    }
+    const amount = numOrNull(v.amount) ?? 0;
+    const tax = numOrNull(v.tax_amount) ?? 0;
+    const total = v.total_amount === '' ? amount + tax : (numOrNull(v.total_amount) ?? 0);
+    await saveRow('invoices', invoice ? invoice.id : null, {
+      customer_id: v.customer_id, booking_id: v.booking_id || null,
+      amount, tax_amount: tax, total_amount: total,
+      issue_date: v.issue_date || todayLocal(), status: v.status
+    }, invoice ? 'تم حفظ تعديلات الفاتورة.' : 'تمت إضافة الفاتورة بنجاح.');
+  });
+}
+function payInvoiceForm(invoice){
+  openForm('تسجيل دفعة للفاتورة', [
+    { name:'amount', label:'المبلغ (د.ك)', type:'number', step:'0.001', min:'0', value:invoice.total_amount ?? '', required:true },
+    { name:'payment_method', label:'طريقة الدفع', type:'select', value:METHODS[0], options:METHODS.map(m=>({value:m,label:m})) },
+    { name:'transaction_reference', label:'مرجع العملية (اختياري)', value:'', placeholder:'رقم الإيصال أو مرجع التحويل' }
+  ], 'تسجيل الدفعة', async v => {
+    const { error } = await db.from('payments').insert({
+      booking_id: invoice.booking_id || null, customer_id: invoice.customer_id || null,
+      amount: numOrNull(v.amount) ?? 0, payment_method: v.payment_method,
+      status: 'paid', paid_at: new Date().toISOString(),
+      transaction_reference: strOrNull(v.transaction_reference)
+    });
+    if(error) throw error;
+    const upd = await db.from('invoices').update({ status:'paid' }).eq('id', invoice.id);
+    if(upd.error) throw new Error('تم تسجيل الدفعة، لكن تعذّر تحديث حالة الفاتورة إلى مدفوعة: ' + friendlyError(upd.error));
+    toast('تم تسجيل الدفعة وأصبحت الفاتورة مدفوعة.', 'ok');
+    await loadAll();
+  });
+}
+function invoiceView(invoice){
+  const c = state.customers.find(x => x.id === invoice.customer_id);
+  const bk = state.bookings.find(b => b.id === invoice.booking_id);
+  const root = $('modalRoot');
+  root.innerHTML =
+    '<div class="modal-bg" id="modalBg"><div class="modal">' +
+    '<div class="invoice-box" id="printInvoice">' +
+      '<div class="inv-head"><div class="inv-logo">MAGIC BUBBLES</div>' +
+      '<div class="muted small">CAR WASH MANAGEMENT SYSTEM</div>' +
+      '<div style="font-weight:800;font-size:19px;margin-top:8px">فاتورة' +
+      (invoice.invoice_number ? ' #' + esc(invoice.invoice_number) : '') + '</div></div>' +
+      '<div class="kv"><span class="muted">العميل</span><b>' + esc(customerName(invoice.customer_id)) + '</b></div>' +
+      (c && c.phone ? '<div class="kv"><span class="muted">الهاتف</span><span dir="ltr">' + esc(c.phone) + '</span></div>' : '') +
+      '<div class="kv"><span class="muted">تاريخ الإصدار</span><span>' + fmtDay(invoice.issue_date) + '</span></div>' +
+      (bk && bk.booking_number ? '<div class="kv"><span class="muted">رقم الحجز</span><span>#' + esc(bk.booking_number) + '</span></div>' : '') +
+      '<div class="kv"><span class="muted">الحالة</span><b>' + esc(INVOICE_STATUS[invoice.status] || invoice.status || '—') + '</b></div>' +
+      '<div class="kv"><span class="muted">المبلغ</span><span>' + money(invoice.amount) + '</span></div>' +
+      '<div class="kv"><span class="muted">الضريبة</span><span>' + money(invoice.tax_amount) + '</span></div>' +
+      '<div class="kv"><span><b>الإجمالي</b></span><b style="color:#e06f00;font-size:19px">' + money(invoice.total_amount) + '</b></div>' +
+      '<p class="muted small" style="text-align:center;margin:16px 0 0">شكراً لاختياركم Magic Bubbles 🫧</p>' +
+    '</div>' +
+    '<div class="row no-print" style="margin-top:14px">' +
+      '<button class="btn" id="printInvoiceBtn" type="button" style="flex:2">🖨 طباعة / حفظ PDF</button>' +
+      '<button class="btn-sm btn-ghost" id="modalClose" type="button" style="flex:1;min-height:48px">إغلاق</button>' +
+    '</div></div></div>';
+  const close = () => { root.innerHTML = ''; };
+  $('modalClose').addEventListener('click', close);
+  $('modalBg').addEventListener('click', e => { if(e.target.id === 'modalBg') close(); });
+  $('printInvoiceBtn').addEventListener('click', () => window.print());
+}
+
 /* ---------- reports ---------- */
 function renderReports(){
   const days = state.reportDays;
@@ -871,15 +1238,30 @@ document.addEventListener('click', async e => {
     case 'edit-sub': subForm(find(state.subscriptions)); break;
     case 'delete-sub': deleteRow('subscriptions', id, 'حذف هذا الاشتراك نهائياً؟', 'تم حذف الاشتراك.'); break;
     case 'use-wash': useWash(id); break;
+    case 'add-booking': bookingForm(null); break;
+    case 'edit-booking': bookingForm(find(state.bookings)); break;
+    case 'delete-booking': deleteRow('bookings', id, 'حذف هذا الحجز نهائياً؟ قد يفشل الحذف إذا كانت له فواتير أو مدفوعات مرتبطة.', 'تم حذف الحجز.'); break;
+    case 'booking-status': setBookingStatus(id, el.dataset.status); break;
+    case 'booking-invoice': { const b = find(state.bookings); if(b) invoiceFromBooking(b); break; }
+    case 'pay-booking': { const b = find(state.bookings); if(b) payBookingForm(b); break; }
+    case 'booking-to-order': { const b = find(state.bookings); if(b) bookingToOrderForm(b); break; }
+    case 'add-invoice': invoiceForm(null); break;
+    case 'edit-invoice': invoiceForm(find(state.invoices)); break;
+    case 'delete-invoice': deleteRow('invoices', id, 'حذف هذه الفاتورة نهائياً؟', 'تم حذف الفاتورة.'); break;
+    case 'pay-invoice': { const i = find(state.invoices); if(i) payInvoiceForm(i); break; }
+    case 'view-invoice': { const i = find(state.invoices); if(i) invoiceView(i); break; }
     case 'add-payment': paymentForm(); break;
     case 'delete-payment': deleteRow('payments', id, 'حذف هذه الدفعة نهائياً؟', 'تم حذف الدفعة.'); break;
   }
 });
 [['orderSearch', renderOrders], ['customerSearch', renderCustomers], ['workerSearch', renderWorkers],
- ['subSearch', renderSubs], ['paymentSearch', renderPayments]].forEach(([id, fn]) => {
+ ['subSearch', renderSubs], ['paymentSearch', renderPayments],
+ ['bookingSearch', renderBookings], ['invoiceSearch', renderInvoices]].forEach(([id, fn]) => {
   $(id).addEventListener('input', fn);
 });
 $('orderStatusFilter').addEventListener('change', renderOrders);
+$('bookingStatusFilter').addEventListener('change', renderBookings);
+$('invoiceStatusFilter').addEventListener('change', renderInvoices);
 
 /* ---------- init: restore session ---------- */
 (async () => {
