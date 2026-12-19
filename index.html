@@ -1163,8 +1163,8 @@ async function enterApp(user){
     $('tabbar').classList.add('hidden');
     $('logoutBtn').classList.add('hidden');
     $('loginMsg').textContent = error
-      ? 'تعذّر التحقق من صلاحيات المدير. تأكد أن هذا الحساب مسجل كمدير (admin) في جدول admin_profiles.'
-      : 'هذا الحساب غير مسجل كمدير.';
+      ? 'تعذّر التحقق من صلاحيات المدير. تأكد أن هذا الحساب مسجل كمدير (admin) في جدول admin_profiles. (' + (error.message || error.code || 'خطأ غير معروف') + ')'
+      : 'هذا الحساب غير مسجل كمدير. سجّل دخولك ببريد المدير.';
     return false;
   }
   state.user = user; state.profile = profile;
