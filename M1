@@ -67,6 +67,7 @@ footer{text-align:center;color:#777;padding:30px;font-size:12px}
  </div>
  <h2>إدارة النظام</h2>
  <nav>
+ 
   <div>🚘 إدارة الطلبات</div>
   <div>👥 إدارة العملاء</div>
   <div>🧑‍🔧 إدارة الموظفين</div>
