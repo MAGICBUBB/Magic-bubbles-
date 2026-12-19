@@ -107,6 +107,14 @@ nav#tabbar button.active{color:var(--accent)}
 .loading{text-align:center;color:var(--muted);padding:36px 0}
 .price{color:var(--accent);font-weight:800}
 .expiring{border-color:var(--danger)}
+.badge-dot{display:inline-block;min-width:19px;padding:0 5px;border-radius:999px;background:var(--danger);color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;vertical-align:middle}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.more-grid button{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:16px 6px;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:86px}
+.more-grid button .ic{font-size:26px}
+.more-grid button.active{border-color:var(--accent);color:var(--accent)}
+.subitem{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+.subitem .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.unread{border-inline-start:5px solid var(--accent)}
 </style>
 </head>
 <body>
@@ -188,10 +196,10 @@ nav#tabbar button.active{color:var(--accent)}
     </div>
 
     <div id="page-workers" class="page hidden">
-      <h2>🧑‍🔧 الموظفون</h2>
+      <h2>🧑‍🔧 العمال</h2>
       <div class="toolbar">
         <input type="search" id="workerSearch" placeholder="ابحث بالاسم أو الهاتف…">
-        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-worker" type="button">+ موظف جديد</button>
+        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-worker" type="button">+ عامل جديد</button>
       </div>
       <div id="workersList"></div>
     </div>
@@ -231,6 +239,78 @@ nav#tabbar button.active{color:var(--accent)}
       <div id="invoicesList"></div>
     </div>
 
+
+    <div id="page-services" class="page hidden">
+      <h2>🧽 الخدمات والأسعار</h2>
+      <div class="toolbar">
+        <input type="search" id="serviceSearch" placeholder="ابحث باسم الخدمة…">
+        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-service" type="button">+ خدمة جديدة</button>
+        <button class="btn-sm btn-ghost" data-action="seed-services" type="button">إضافة الخدمات الافتراضية</button>
+      </div>
+      <div id="servicesList"></div>
+    </div>
+
+    <div id="page-employees" class="page hidden">
+      <h2>👔 الموظفون</h2>
+      <div class="toolbar">
+        <input type="search" id="employeeSearch" placeholder="ابحث بالاسم أو الهاتف…">
+        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-employee" type="button">+ موظف جديد</button>
+      </div>
+      <div id="employeesList"></div>
+      <h3>🕐 الورديات</h3>
+      <div class="toolbar"><button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-shift" type="button">+ وردية جديدة</button></div>
+      <div id="shiftsList"></div>
+      <h3>🎁 المكافآت</h3>
+      <div class="toolbar"><button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-bonus" type="button">+ مكافأة جديدة</button></div>
+      <div id="bonusesList"></div>
+      <h3>💼 الرواتب</h3>
+      <div class="toolbar">
+        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-payroll" type="button">+ راتب جديد</button>
+        <button class="btn-sm btn-ghost" data-action="generate-payroll" type="button">توليد رواتب الشهر</button>
+      </div>
+      <div id="payrollTotals"></div>
+      <div id="payrollList"></div>
+    </div>
+
+    <div id="page-expenses" class="page hidden">
+      <h2>🧾 المصروفات</h2>
+      <div class="toolbar">
+        <input type="search" id="expenseSearch" placeholder="ابحث بالوصف أو التصنيف…">
+        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-expense" type="button">+ مصروف جديد</button>
+      </div>
+      <div id="expenseTotals"></div>
+      <div id="expensesList"></div>
+    </div>
+
+    <div id="page-partners" class="page hidden">
+      <h2>🤝 الشركاء والعمولات</h2>
+      <div class="toolbar">
+        <input type="search" id="partnerSearch" placeholder="ابحث باسم الشركة أو جهة الاتصال…">
+        <button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-partner" type="button">+ شريك جديد</button>
+      </div>
+      <div id="partnersList"></div>
+      <h3>💸 العمولات</h3>
+      <div class="toolbar"><button class="btn-sm" style="background:var(--accent);color:var(--accent-text)" data-action="add-commission" type="button">+ عمولة جديدة</button></div>
+      <div id="commissionTotals"></div>
+      <div id="commissionsList"></div>
+    </div>
+
+    <div id="page-notifications" class="page hidden">
+      <h2>🔔 الإشعارات</h2>
+      <div class="toolbar">
+        <button class="btn-sm btn-ghost" data-action="mark-all-notif" type="button">تعليم الكل كمقروء</button>
+      </div>
+      <div id="notificationsList"></div>
+    </div>
+
+    <div id="page-audit" class="page hidden">
+      <h2>📜 سجل النشاط</h2>
+      <div class="toolbar">
+        <input type="search" id="auditSearch" placeholder="ابحث بالإجراء أو الجدول…">
+      </div>
+      <div id="auditList"></div>
+    </div>
+
     <div id="page-reports" class="page hidden">
       <h2>📊 التقارير</h2>
       <div class="row" style="max-width:340px">
@@ -247,11 +327,7 @@ nav#tabbar button.active{color:var(--accent)}
   <button data-action="tab" data-tab="orders" type="button"><span class="ic">🚘</span>الطلبات</button>
   <button data-action="tab" data-tab="bookings" type="button"><span class="ic">📅</span>الحجوزات</button>
   <button data-action="tab" data-tab="customers" type="button"><span class="ic">👥</span>العملاء</button>
-  <button data-action="tab" data-tab="workers" type="button"><span class="ic">🧑‍🔧</span>الموظفون</button>
-  <button data-action="tab" data-tab="subscriptions" type="button"><span class="ic">📦</span>الاشتراكات</button>
-  <button data-action="tab" data-tab="payments" type="button"><span class="ic">💳</span>المدفوعات</button>
-  <button data-action="tab" data-tab="invoices" type="button"><span class="ic">🧾</span>الفواتير</button>
-  <button data-action="tab" data-tab="reports" type="button"><span class="ic">📊</span>التقارير</button>
+  <button data-action="more" id="moreBtn" type="button"><span class="ic">☰</span>المزيد <span id="notifBadge" class="badge-dot hidden">0</span></button>
 </nav>
 
 <div id="modalRoot"></div>
@@ -270,7 +346,15 @@ const SERVICES = ['غسيل خارجي','غسيل شامل','تلميع','تنظ
 const METHODS = ['نقدي','كي نت','رابط دفع','تحويل'];
 const BOOKING_STATUS = { pending:'قيد الانتظار', confirmed:'مؤكد', completed:'مكتمل', cancelled:'ملغي' };
 const INVOICE_STATUS = { unpaid:'غير مدفوعة', paid:'مدفوعة', cancelled:'ملغاة' };
-const state = { user:null, profile:null, customers:[], vehicles:[], workers:[], orders:[], bookings:[], invoices:[], subscriptions:[], payments:[], reportDays:7, loadErrors:[] };
+const VEHICLE_TYPES = ['صغيرة','متوسطة','كبيرة','دفع رباعي'];
+const EXPENSE_CATS = ['مواد تنظيف','رواتب','إيجار','كهرباء وماء','صيانة','تسويق','أخرى'];
+const GOVERNORATES = ['العاصمة','حولي','الفروانية','الأحمدي','الجهراء','مبارك الكبير'];
+const ASSIGN_STATUS = { assigned:'مُسند', in_progress:'قيد التنفيذ', completed:'مكتمل', cancelled:'ملغي' };
+const MORE_TABS = ['workers','employees','subscriptions','payments','invoices','services','expenses','partners','notifications','audit','reports'];
+const state = { user:null, profile:null, customers:[], vehicles:[], workers:[], orders:[], bookings:[], invoices:[],
+  subscriptions:[], payments:[], services:[], servicePrices:[], employees:[], shifts:[], bonuses:[], payroll:[],
+  expenses:[], partners:[], commissions:[], addresses:[], assignments:[], notifications:[], auditLogs:[],
+  bookingItems:[], profiles:[], reportDays:7, loadErrors:[], currentTab:'dashboard' };
 const $ = id => document.getElementById(id);
 
 /* ---------- helpers ---------- */
@@ -308,6 +392,14 @@ function friendlyError(error){
     return 'تعذّر الوصول إلى بنية قاعدة البيانات كما هو متوقع. تحقق من الاتصال ومن إعدادات مشروع Supabase ثم حدّث الصفحة.';
   if(/row-level security|permission denied|violates row-level/i.test(m))
     return 'لا توجد صلاحية كافية في قاعدة البيانات (RLS). تأكد أن الحساب المسجل دخوله مسجل كمدير (admin) في جدول admin_profiles.';
+  if(/null value in column/i.test(m)){
+    const col = (m.match(/column "([^"]+)"/) || [])[1] || '';
+    const names = { phone:'رقم الهاتف', full_name:'الاسم الكامل', name:'الاسم', plate_number:'رقم اللوحة',
+      name_ar:'اسم الخدمة', price:'السعر', amount:'المبلغ', plan_name:'اسم الخطة', total_washes:'عدد الغسلات',
+      description:'الوصف', company_name:'اسم الشركة', payroll_month:'شهر الراتب', base_salary:'الراتب الأساسي',
+      shift_date:'تاريخ الوردية', order_number:'رقم الطلب', booking_number:'رقم الحجز', invoice_number:'رقم الفاتورة' };
+    return 'حقل مطلوب ناقص: ' + (names[col] || col) + '. أكمل الحقول المطلوبة ثم حاول مرة أخرى.';
+  }
   if(/foreign key/i.test(m))
     return 'لا يمكن إتمام العملية لأن هذا السجل مرتبط بسجلات أخرى (مثل طلبات أو مدفوعات).';
   if(/Invalid login credentials/i.test(m)) return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
@@ -319,7 +411,7 @@ function customerName(id){
 }
 function workerName(id){
   const w = state.workers.find(x => x.id === id);
-  return w ? (w.name || 'موظف بدون اسم') : 'غير مُسند';
+  return w ? (w.name || 'عامل بدون اسم') : 'غير مُسند';
 }
 function emptyBox(text){ return '<div class="empty">' + esc(text) + '</div>'; }
 function statusBadge(s){
@@ -360,6 +452,56 @@ function waNumber(phone){
   if(d.startsWith('00')) d = d.slice(2);
   if(d.length === 8) d = '965' + d;
   return d;
+}
+
+function nextNumber(rows, field){
+  const max = (rows || []).reduce((m,r) => Math.max(m, Number(r[field]) || 0), 0);
+  return Math.max(max + 1, 1001);
+}
+function employeeName(id){
+  const e = state.employees.find(x => x.id === id);
+  return e ? (e.full_name || 'موظف') : '—';
+}
+function partnerName(id){
+  const p = state.partners.find(x => x.id === id);
+  return p ? (p.company_name || 'شريك') : '—';
+}
+function serviceName(id){
+  const s = state.services.find(x => x.id === id);
+  return s ? (s.name_ar || s.name_en || 'خدمة') : 'خدمة';
+}
+function serviceOptions(current){
+  const active = state.services.filter(s => s.active !== false || s.name_ar === current);
+  if(active.length) return active.map(s => ({ value:s.name_ar, label:s.name_ar + (s.name_en ? ' (' + s.name_en + ')' : '') }));
+  return SERVICES.map(s => ({ value:s, label:s }));
+}
+function priceForService(serviceNameAr, vehicleId){
+  const svc = state.services.find(s => s.name_ar === serviceNameAr || s.id === serviceNameAr);
+  if(!svc) return null;
+  const veh = state.vehicles.find(v => v.id === vehicleId);
+  const prices = state.servicePrices.filter(p => p.service_id === svc.id && p.active !== false);
+  if(!prices.length) return null;
+  const match = veh && veh.vehicle_type ? prices.find(p => p.vehicle_type === veh.vehicle_type) : null;
+  return Number((match || prices[0]).price) || null;
+}
+function addressLabel(a){
+  if(!a) return '';
+  return [a.governorate, a.area, a.block ? 'قطعة ' + a.block : '', a.street, a.building ? 'مبنى ' + a.building : '']
+    .filter(Boolean).join('، ') || 'عنوان';
+}
+async function logAudit(action, table, recordId){
+  try{
+    const base = { action, table_name: table, record_id: recordId || null };
+    let res = await db.from('audit_logs').insert({ ...base, profile_id: state.user ? state.user.id : null });
+    if(res.error) res = await db.from('audit_logs').insert(base);
+  }catch(e){ /* audit must never block */ }
+}
+async function notify(title, message){
+  try{
+    const base = { title, message, is_read:false };
+    let res = await db.from('notifications').insert({ ...base, profile_id: state.user ? state.user.id : null });
+    if(res.error) res = await db.from('notifications').insert(base);
+  }catch(e){ /* notifications must never block */ }
 }
 
 /* ---------- modal form ---------- */
@@ -408,21 +550,44 @@ function openForm(title, fields, submitLabel, onSubmit){
       btn.disabled = false; btn.textContent = submitLabel;
     }
   });
+  // auto-fill price from services/service_prices when service or vehicle changes
+  const svcSel = root.querySelector('[name="wash_type"]');
+  const priceInp = root.querySelector('[name="price"]');
+  const vehSel = root.querySelector('[name="vehicle_id"]');
+  const fillPrice = () => {
+    if(!svcSel || !priceInp) return;
+    const p = priceForService(svcSel.value, vehSel ? vehSel.value : '');
+    if(p !== null) priceInp.value = p;
+  };
+  if(svcSel) svcSel.addEventListener('change', fillPrice);
+  if(vehSel) vehSel.addEventListener('change', fillPrice);
+  [1,2,3].forEach(n => {
+    const sel = root.querySelector('[name="item_service_' + n + '"]');
+    const inp = root.querySelector('[name="item_price_' + n + '"]');
+    if(sel && inp) sel.addEventListener('change', () => {
+      const p = priceForService(sel.value, vehSel ? vehSel.value : '');
+      if(p !== null) inp.value = p;
+    });
+  });
   const first = root.querySelector('input,select,textarea');
   if(first) first.focus();
 }
 async function saveRow(table, id, payload, successMsg){
-  let q = id ? db.from(table).update(payload).eq('id', id) : db.from(table).insert(payload);
-  const { error } = await q;
+  let q = id ? db.from(table).update(payload).eq('id', id).select('id').single()
+             : db.from(table).insert(payload).select('id').single();
+  const { data, error } = await q;
   if(error) throw error;
   toast(successMsg, 'ok');
+  logAudit(id ? 'تعديل سجل' : 'إضافة سجل', table, data ? data.id : id);
   await loadAll();
+  return data;
 }
 async function deleteRow(table, id, confirmMsg, successMsg){
   if(!confirm(confirmMsg)) return;
   const { error } = await db.from(table).delete().eq('id', id);
   if(error){ toast(friendlyError(error), 'err'); return; }
   toast(successMsg, 'ok');
+  logAudit('حذف سجل', table, id);
   await loadAll();
 }
 const numOrNull = v => (v === '' || v === null || v === undefined) ? null : Number(v);
@@ -430,16 +595,27 @@ const strOrNull = v => (v === '' || v === null || v === undefined) ? null : v;
 
 /* ---------- data loading ---------- */
 async function fetchTable(table, orderCol, ascending){
-  const { data, error } = await db.from(table).select('*').order(orderCol || 'created_at', { ascending: !!ascending }).limit(1000);
+  let q = db.from(table).select('*');
+  if(orderCol) q = q.order(orderCol, { ascending: !!ascending });
+  const { data, error } = await q.limit(1000);
   if(error){ state.loadErrors.push(table); return []; }
   return data || [];
 }
 async function loadAll(){
   state.loadErrors = [];
-  const [customers, vehicles, workers, orders, bookings, invoices, subscriptions, payments] = await Promise.all([
+  const [customers, vehicles, workers, orders, bookings, invoices, subscriptions, payments,
+    services, servicePrices, employees, shifts, bonuses, payroll, expenses, partners, commissions,
+    addresses, assignments, notifications, auditLogs, bookingItems, profiles] = await Promise.all([
     fetchTable('customers'), fetchTable('vehicles'), fetchTable('workers'), fetchTable('wash_orders'),
     fetchTable('bookings', 'scheduled_at', true), fetchTable('invoices', 'issue_date'),
-    fetchTable('subscriptions', 'start_date'), fetchTable('payments', 'paid_at')
+    fetchTable('subscriptions', 'start_date'), fetchTable('payments', 'paid_at'),
+    fetchTable('services', null), fetchTable('service_prices', null),
+    fetchTable('employees'), fetchTable('employee_shifts', 'shift_date'),
+    fetchTable('employee_bonuses'), fetchTable('payroll', 'payroll_month'),
+    fetchTable('expenses', 'expense_date'), fetchTable('partners', null),
+    fetchTable('partner_commissions'), fetchTable('addresses', null),
+    fetchTable('assignments', 'assigned_at'), fetchTable('notifications'),
+    fetchTable('audit_logs'), fetchTable('booking_items', null), fetchTable('profiles')
   ]);
   state.customers = customers; state.vehicles = vehicles; state.workers = workers; state.orders = orders;
   state.bookings = bookings;
@@ -447,6 +623,11 @@ async function loadAll(){
     String(b.issue_date||'').localeCompare(String(a.issue_date||'')) ||
     (Number(b.invoice_number)||0) - (Number(a.invoice_number)||0));
   state.subscriptions = subscriptions; state.payments = payments;
+  state.services = services; state.servicePrices = servicePrices; state.employees = employees;
+  state.shifts = shifts; state.bonuses = bonuses; state.payroll = payroll; state.expenses = expenses;
+  state.partners = partners; state.commissions = commissions; state.addresses = addresses;
+  state.assignments = assignments; state.notifications = notifications; state.auditLogs = auditLogs;
+  state.bookingItems = bookingItems; state.profiles = profiles;
   $('loadingBox').classList.add('hidden');
   const banner = $('schemaBanner');
   if(state.loadErrors.length){
@@ -459,12 +640,41 @@ async function loadAll(){
 function renderAll(){
   renderDashboard(); renderOrders(); renderCustomers();
   renderBookings(); renderWorkers(); renderSubs(); renderPayments(); renderInvoices(); renderReports();
+  renderServices(); renderEmployees(); renderExpenses(); renderPartners(); renderNotifications(); renderAudit();
+  const unread = state.notifications.filter(n => !n.is_read).length;
+  const badge = $('notifBadge');
+  if(badge){ badge.textContent = unread; badge.classList.toggle('hidden', !unread); }
 }
 function switchTab(tab){
+  state.currentTab = tab;
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
-  $('page-' + tab).classList.remove('hidden');
-  document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const page = $('page-' + tab);
+  if(page) page.classList.remove('hidden');
+  document.querySelectorAll('#tabbar button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const moreBtn = $('moreBtn');
+  if(moreBtn) moreBtn.classList.toggle('active', MORE_TABS.includes(tab));
   window.scrollTo({ top:0 });
+}
+function openMore(){
+  const items = [
+    ['workers','🧑‍🔧','العمال'], ['employees','👔','الموظفون'], ['subscriptions','📦','الاشتراكات'],
+    ['payments','💳','المدفوعات'], ['invoices','🧾','الفواتير'], ['services','🧽','الخدمات والأسعار'],
+    ['expenses','🧾','المصروفات'], ['partners','🤝','الشركاء والعمولات'],
+    ['notifications','🔔','الإشعارات'], ['audit','📜','سجل النشاط'], ['reports','📊','التقارير']
+  ];
+  const unread = state.notifications.filter(n => !n.is_read).length;
+  $('modalRoot').innerHTML =
+    '<div class="modal-bg" id="modalBg"><div class="modal"><h3>كل الأقسام</h3><div class="more-grid">' +
+    items.map(it => '<button data-action="more-tab" data-tab="' + it[0] + '" type="button" class="' +
+      (state.currentTab === it[0] ? 'active' : '') + '"><span class="ic">' + it[1] + '</span>' + esc(it[2]) +
+      (it[0] === 'notifications' && unread ? ' <span class="badge-dot">' + unread + '</span>' : '') +
+      '</button>').join('') +
+    '</div><div style="height:14px"></div>' +
+    '<button class="btn-sm btn-ghost" id="modalClose" type="button" style="width:100%;min-height:48px">إغلاق</button>' +
+    '</div></div>';
+  const close = () => { $('modalRoot').innerHTML = ''; };
+  $('modalClose').addEventListener('click', close);
+  $('modalBg').addEventListener('click', e => { if(e.target.id === 'modalBg') close(); });
 }
 
 
@@ -485,7 +695,7 @@ function orderCard(o, compact){
     '<div class="meta">' + (o.order_number ? 'طلب #' + esc(o.order_number) + ' • ' : '') +
     esc(o.wash_type || 'خدمة') + ' • <span class="price">' + money(o.price) + '</span>' +
     (veh && veh.plate_number ? ' • اللوحة: ' + esc(veh.plate_number) : '') +
-    '<br>الموظف: ' + esc(workerName(o.worker_id)) + ' • ' + fmtDate(o.created_at) +
+    '<br>العامل: ' + esc(workerName(o.worker_id)) + ' • ' + fmtDate(o.created_at) +
     (o.scheduled_at ? '<br>الموعد: ' + fmtDate(o.scheduled_at) : '') + '</div>' + actions + '</div>';
 }
 function renderDashboard(){
@@ -493,18 +703,26 @@ function renderDashboard(){
   const todayRevenue = state.payments.filter(p => isToday(p.paid_at)).reduce((s,p)=>s+(Number(p.amount)||0),0);
   const totalRevenue = state.payments.reduce((s,p)=>s+(Number(p.amount)||0),0);
   const activeSubs = state.subscriptions.filter(s => subState(s).active).length;
+  const now = new Date();
+  const inMonth = v => { const d = new Date(v); return !isNaN(d) && d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth(); };
+  const monthRevenue = state.payments.filter(p=>inMonth(p.paid_at)).reduce((s,p)=>s+(Number(p.amount)||0),0);
+  const monthExpenses = state.expenses.filter(x=>inMonth(x.expense_date)).reduce((s,x)=>s+(Number(x.amount)||0),0);
   const stats = [
     ['طلبات اليوم', todayOrders.length, 'white'],
-    ['إجمالي الطلبات', state.orders.length, 'white'],
-    ['العملاء', state.customers.length, 'white'],
-    ['الموظفون النشطون', state.workers.filter(w=>w.is_active).length, 'white'],
+    ['حجوزات اليوم', state.bookings.filter(b=>isToday(b.scheduled_at) && b.status!=='cancelled').length, 'white'],
     ['إيرادات اليوم', money(todayRevenue), ''],
-    ['إجمالي الإيرادات', money(totalRevenue), ''],
+    ['إيرادات الشهر', money(monthRevenue), ''],
+    ['مصروفات الشهر', money(monthExpenses), 'white'],
+    ['صافي ربح الشهر', money(monthRevenue - monthExpenses), ''],
+    ['العملاء', state.customers.length, 'white'],
+    ['العمال النشطون', state.workers.filter(w=>w.is_active).length, 'white'],
+    ['الموظفون النشطون', state.employees.filter(e=>e.active !== false).length, 'white'],
     ['اشتراكات نشطة', activeSubs, 'white'],
     ['طلبات قيد التنفيذ', state.orders.filter(o=>o.status==='in_progress').length, 'white'],
-    ['طلبات جديدة', state.orders.filter(o=>o.status==='new').length, 'white'],
-    ['حجوزات اليوم', state.bookings.filter(b=>isToday(b.scheduled_at) && b.status!=='cancelled').length, 'white'],
-    ['فواتير غير مدفوعة', state.invoices.filter(i=>i.status==='unpaid').length, 'white']
+    ['فواتير غير مدفوعة', state.invoices.filter(i=>i.status==='unpaid').length, 'white'],
+    ['عمولات معلّقة', money(state.commissions.filter(c=>c.status!=='paid').reduce((s,c)=>s+(Number(c.amount)||0),0)), 'white'],
+    ['إشعارات غير مقروءة', state.notifications.filter(n=>!n.is_read).length, 'white'],
+    ['إجمالي الإيرادات', money(totalRevenue), '']
   ];
   $('dashStats').innerHTML = stats.map(s =>
     '<div class="card"><div class="lbl">' + esc(s[0]) + '</div><div class="num ' + s[2] + '">' + esc(s[1]) + '</div></div>').join('');
@@ -535,9 +753,9 @@ function orderForm(order){
     state.customers.map(c => ({ value:c.id, label:(c.full_name||'عميل') + (c.phone ? ' ('+c.phone+')' : '') })));
   const workerOpts = [{value:'',label:'— بدون إسناد —'}].concat(
     state.workers.filter(w => w.is_active || w.id === o.worker_id)
-      .map(w => ({ value:w.id, label:w.name || 'موظف' })));
-  const svcOpts = SERVICES.map(s => ({ value:s, label:s }));
-  const presetSvc = SERVICES.includes(o.wash_type) ? o.wash_type : SERVICES[0];
+      .map(w => ({ value:w.id, label:w.name || 'عامل' })));
+  const svcOpts = serviceOptions(o.wash_type);
+  const presetSvc = svcOpts.some(x => x.value === o.wash_type) ? o.wash_type : (svcOpts[0] ? svcOpts[0].value : SERVICES[0]);
   const vehicleOpts = [{value:'',label:'— بدون سيارة محددة —'}].concat(
     state.vehicles.map(v => ({ value:v.id, label:vehicleLabel(v) + ' — ' + customerName(v.customer_id) })));
   openForm(order ? 'تعديل الطلب' : 'طلب جديد', [
@@ -545,7 +763,7 @@ function orderForm(order){
     { name:'quick_name', label:'أو عميل جديد سريع: الاسم', placeholder:'اتركه فارغاً إذا اخترت عميلاً أعلاه' },
     { name:'quick_phone', label:'رقم هاتف العميل الجديد (مطلوب لعميل جديد)', type:'tel', placeholder:'مثال: 99887766' },
     { name:'vehicle_id', label:'السيارة', type:'select', value:o.vehicle_id || '', options:vehicleOpts },
-    { name:'worker_id', label:'الموظف المسؤول', type:'select', value:o.worker_id || '', options:workerOpts },
+    { name:'worker_id', label:'العامل المسؤول', type:'select', value:o.worker_id || '', options:workerOpts },
     { name:'wash_type', label:'نوع الخدمة', type:'select', value:presetSvc, options:svcOpts },
     { name:'custom_service', label:'أو خدمة مخصصة', value:(o.wash_type && !SERVICES.includes(o.wash_type)) ? o.wash_type : '', placeholder:'اتركها فارغة لاستخدام الاختيار أعلاه' },
     { name:'price', label:'السعر (د.ك)', type:'number', step:'0.001', min:'0', value:o.price ?? '', required:true },
@@ -571,6 +789,7 @@ function orderForm(order){
       scheduled_at: v.scheduled_at ? new Date(v.scheduled_at).toISOString() : null,
       status: v.status
     };
+    if(!order) payload.order_number = nextNumber(state.orders, 'order_number');
     await saveRow('wash_orders', order ? order.id : null, payload, order ? 'تم حفظ تعديلات الطلب.' : 'تمت إضافة الطلب بنجاح.');
   });
 }
@@ -612,9 +831,16 @@ function renderCustomers(){
     (c.email ? '✉️ <span dir="ltr">' + esc(c.email) + '</span><br>' : '') +
     (customerVehicles(c.id).length
       ? customerVehicles(c.id).map(v => '🚗 ' + esc(vehicleLabel(v))).join('<br>') : '') +
+    (state.addresses.filter(a => a.customer_id === c.id).length
+      ? '<br>' + state.addresses.filter(a => a.customer_id === c.id).map(a =>
+          '📍 ' + esc(addressLabel(a)) +
+          ' <button class="btn-sm btn-ghost" data-action="edit-address" data-id="' + esc(a.id) + '" type="button" style="min-height:30px;padding:3px 9px">تعديل</button>' +
+          ' <button class="btn-sm btn-danger" data-action="delete-address" data-id="' + esc(a.id) + '" type="button" style="min-height:30px;padding:3px 9px">حذف</button>'
+        ).join('<br>') : '') +
     '<br>عدد الطلبات: ' + (counts[c.id] || 0) +
     (c.notes ? '<br>ملاحظات: ' + esc(c.notes) : '') + '</div>' +
     '<div class="actions">' +
+    '<button class="btn-sm btn-ghost" data-action="add-address" data-id="' + esc(c.id) + '" type="button">📍 إضافة عنوان</button>' +
     '<button class="btn-sm btn-ghost" data-action="edit-customer" data-id="' + esc(c.id) + '" type="button">✏️ تعديل</button>' +
     '<button class="btn-sm btn-danger" data-action="delete-customer" data-id="' + esc(c.id) + '" type="button">حذف</button>' +
     '</div></div>').join('')
@@ -632,6 +858,10 @@ function customerForm(customer){
     { name:'model', label:'موديل السيارة (اختياري)', value:veh.model || '' },
     { name:'notes', label:'ملاحظات', type:'textarea', value:c.notes || '' }
   ], customer ? 'حفظ التعديلات' : 'إضافة العميل', async v => {
+    if(!v.full_name) throw new Error('اسم العميل مطلوب.');
+    if(!v.phone) throw new Error('رقم هاتف العميل مطلوب.');
+    if((v.brand || v.model) && !v.plate_number)
+      throw new Error('رقم لوحة السيارة مطلوب إذا أدخلت ماركة أو موديل السيارة.');
     const payload = {
       full_name:v.full_name, phone:strOrNull(v.phone), email:strOrNull(v.email),
       notes:strOrNull(v.notes)
@@ -645,6 +875,8 @@ function customerForm(customer){
       if(error) throw error;
       customerId = data.id;
     }
+    if((v.brand || v.model) && !v.plate_number)
+      throw new Error('رقم لوحة السيارة مطلوب إذا أدخلت ماركة أو موديل السيارة.');
     // optional vehicle, stored in the separate vehicles table
     let vehicleWarning = '';
     if(v.plate_number || v.brand || v.model){
@@ -669,7 +901,7 @@ function renderWorkers(){
   const list = state.workers.filter(w => !q ||
     [w.name, w.phone].join(' ').toLowerCase().includes(q));
   $('workersList').innerHTML = list.length ? list.map(w =>
-    '<div class="item"><div class="title">' + esc(w.name || 'موظف بدون اسم') + ' ' +
+    '<div class="item"><div class="title">' + esc(w.name || 'عامل بدون اسم') + ' ' +
     (w.is_active ? '<span class="badge b-done">نشط</span>' : '<span class="badge b-off">غير نشط</span>') + '</div>' +
     '<div class="meta">' +
     (w.phone ? '📞 <span dir="ltr">' + esc(w.phone) + '</span>' : 'بدون رقم هاتف') + '</div>' +
@@ -678,18 +910,18 @@ function renderWorkers(){
     '<button class="btn-sm btn-ghost" data-action="edit-worker" data-id="' + esc(w.id) + '" type="button">✏️ تعديل</button>' +
     '<button class="btn-sm btn-danger" data-action="delete-worker" data-id="' + esc(w.id) + '" type="button">حذف</button>' +
     '</div></div>').join('')
-    : emptyBox(state.workers.length ? 'لا يوجد موظفون مطابقون للبحث.' : 'لا يوجد موظفون بعد. اضغط «موظف جديد» للإضافة.');
+    : emptyBox(state.workers.length ? 'لا يوجد عمال مطابقون للبحث.' : 'لا يوجد عمال بعد. اضغط «عامل جديد» للإضافة.');
 }
 function workerForm(worker){
   const w = worker || {};
-  openForm(worker ? 'تعديل الموظف' : 'موظف جديد', [
-    { name:'name', label:'الاسم الكامل', value:w.name || '', required:true },
+  openForm(worker ? 'تعديل العامل' : 'عامل جديد', [
+    { name:'name', label:'اسم العامل (مطلوب)', value:w.name || '', required:true },
     { name:'phone', label:'رقم الهاتف', type:'tel', value:w.phone || '' },
-    { name:'is_active', label:'موظف نشط', type:'checkbox', value:worker ? !!w.is_active : true }
-  ], worker ? 'حفظ التعديلات' : 'إضافة الموظف', async v => {
+    { name:'is_active', label:'عامل نشط', type:'checkbox', value:worker ? !!w.is_active : true }
+  ], worker ? 'حفظ التعديلات' : 'إضافة العامل', async v => {
     await saveRow('workers', worker ? worker.id : null, {
       name:v.name, phone:strOrNull(v.phone), is_active:!!v.is_active
-    }, worker ? 'تم حفظ تعديلات الموظف.' : 'تمت إضافة الموظف بنجاح.');
+    }, worker ? 'تم حفظ تعديلات العامل.' : 'تمت إضافة العامل بنجاح.');
   });
 }
 
@@ -740,7 +972,7 @@ function subForm(sub){
     { name:'plan_name', label:'اسم الخطة', value:s.plan_name || '', placeholder:'مثال: اشتراك شهري ٨ غسلات', required:true },
     { name:'total_washes', label:'عدد الغسلات الكلي', type:'number', min:'1', step:'1', value:s.total_washes ?? 8, required:true },
     { name:'used_washes', label:'الغسلات المستخدمة', type:'number', min:'0', step:'1', value:s.used_washes ?? 0 },
-    { name:'amount', label:'قيمة الاشتراك (د.ك)', type:'number', step:'0.001', min:'0', value:s.amount ?? '' },
+    { name:'amount', label:'قيمة الاشتراك (د.ك) (مطلوبة)', type:'number', step:'0.001', min:'0', value:s.amount ?? '', required:true },
     { name:'start_date', label:'تاريخ البداية', type:'date', value:s.start_date || todayIso },
     { name:'end_date', label:'تاريخ الانتهاء', type:'date', value:s.end_date || '' },
     { name:'status', label:'حالة الاشتراك', type:'select', value:s.status || 'active', options:[
@@ -751,7 +983,7 @@ function subForm(sub){
     const used = Math.min(parseInt(v.used_washes, 10) || 0, total);
     await saveRow('subscriptions', sub ? sub.id : null, {
       customer_id:v.customer_id, plan_name:v.plan_name, total_washes:total, used_washes:used,
-      amount:numOrNull(v.amount), start_date:strOrNull(v.start_date), end_date:strOrNull(v.end_date),
+      amount:numOrNull(v.amount) ?? 0, start_date:strOrNull(v.start_date), end_date:strOrNull(v.end_date),
       status: used >= total ? 'expired' : v.status
     }, sub ? 'تم حفظ تعديلات الاشتراك.' : 'تمت إضافة الاشتراك بنجاح.');
   });
@@ -815,6 +1047,29 @@ function paymentForm(){
 
 
 /* ---------- bookings ---------- */
+function bookingItemsHtml(b){
+  const items = state.bookingItems.filter(i => i.booking_id === b.id);
+  if(!items.length) return '';
+  return '<div class="subitem"><b>بنود الحجز:</b><br>' + items.map(i =>
+    '• ' + esc(serviceName(i.service_id)) + ' × ' + esc(i.quantity || 1) +
+    ' — ' + money(i.unit_price) + ' = <b>' + money(i.total_price) + '</b>').join('<br>') + '</div>';
+}
+function bookingAssignmentsHtml(b){
+  const list = state.assignments.filter(a => a.booking_id === b.id);
+  if(!list.length) return '';
+  return list.map(a => {
+    const next = a.status === 'assigned' ? 'in_progress' : (a.status === 'in_progress' ? 'completed' : null);
+    return '<div class="subitem">👔 ' + esc(employeeName(a.employee_id)) +
+      ' <span class="badge b-' + (ASSIGN_STATUS[a.status] ? a.status : 'pending') + '">' +
+      esc(ASSIGN_STATUS[a.status] || a.status || 'مُسند') + '</span>' +
+      (a.assigned_at ? '<br><span class="muted small">أُسند: ' + fmtDate(a.assigned_at) + '</span>' : '') +
+      '<div class="actions">' +
+      (next ? '<button class="btn-sm btn-ok" data-action="assignment-status" data-id="' + esc(a.id) + '" data-status="' + next + '" type="button">' +
+        (next === 'in_progress' ? '▶ بدء التنفيذ' : '✔ إكمال') + '</button>' : '') +
+      '<button class="btn-sm btn-danger" data-action="delete-assignment" data-id="' + esc(a.id) + '" type="button">حذف الإسناد</button>' +
+      '</div></div>';
+  }).join('');
+}
 function bookingCard(b){
   const c = state.customers.find(x => x.id === b.customer_id);
   const veh = state.vehicles.find(v => v.id === b.vehicle_id);
@@ -825,6 +1080,7 @@ function bookingCard(b){
     '<button class="btn-sm btn-ghost" data-action="booking-invoice" data-id="' + esc(b.id) + '" type="button">🧾 إنشاء فاتورة</button>' +
     '<button class="btn-sm btn-ghost" data-action="pay-booking" data-id="' + esc(b.id) + '" type="button">💳 تسجيل دفعة</button>' +
     '<button class="btn-sm btn-ghost" data-action="booking-to-order" data-id="' + esc(b.id) + '" type="button">🚘 تحويل لطلب غسيل</button>' +
+    '<button class="btn-sm btn-ghost" data-action="assign-booking" data-id="' + esc(b.id) + '" type="button">👔 إسناد لموظف</button>' +
     '<button class="btn-sm btn-ghost" data-action="edit-booking" data-id="' + esc(b.id) + '" type="button">✏️ تعديل</button>' +
     '<button class="btn-sm btn-danger" data-action="delete-booking" data-id="' + esc(b.id) + '" type="button">حذف</button></div>';
   return '<div class="item"><div class="title">' + esc(c ? (c.full_name || 'عميل') : 'عميل غير معروف') + ' ' + bookingBadge(b.status) + '</div>' +
@@ -835,7 +1091,8 @@ function bookingCard(b){
     '<br>الإجمالي: ' + money(b.total_amount) +
     (Number(b.discount) ? ' • الخصم: ' + money(b.discount) : '') +
     ' • <span class="price">الصافي: ' + money(net) + '</span>' +
-    (b.notes ? '<br>ملاحظات: ' + esc(b.notes) : '') + '</div>' + actions + '</div>';
+    (b.notes ? '<br>ملاحظات: ' + esc(b.notes) : '') + '</div>' +
+    bookingItemsHtml(b) + bookingAssignmentsHtml(b) + actions + '</div>';
 }
 function renderBookings(){
   const q = ($('bookingSearch').value || '').trim().toLowerCase();
@@ -871,17 +1128,32 @@ function bookingForm(booking){
     state.customers.map(c => ({ value:c.id, label:(c.full_name||'عميل') + (c.phone ? ' ('+c.phone+')' : '') })));
   const vehicleOpts = [{value:'',label:'— بدون سيارة محددة —'}].concat(
     state.vehicles.map(v => ({ value:v.id, label:vehicleLabel(v) + ' — ' + customerName(v.customer_id) })));
+  const addressOpts = [{value:'',label:'— بدون عنوان محدد —'}].concat(
+    state.addresses.map(a => ({ value:a.id, label:addressLabel(a) + ' — ' + customerName(a.customer_id) })));
+  const existingItems = booking ? state.bookingItems.filter(i => i.booking_id === booking.id) : [];
+  const svcItemOpts = [{value:'',label:'— بدون بند —'}].concat(
+    state.services.filter(x => x.active !== false).map(x => ({ value:x.id, label:x.name_ar })));
+  const itemFields = [0,1,2].flatMap(n => {
+    const it = existingItems[n] || {};
+    return [
+      { name:'item_service_' + (n+1), label:'بند الحجز ' + (n+1) + ': الخدمة', type:'select', value:it.service_id || '', options:svcItemOpts },
+      { name:'item_qty_' + (n+1), label:'الكمية', type:'number', min:'1', step:'1', value:it.quantity ?? 1 },
+      { name:'item_price_' + (n+1), label:'سعر الوحدة (د.ك)', type:'number', step:'0.001', min:'0', value:it.unit_price ?? '' }
+    ];
+  });
   openForm(booking ? 'تعديل الحجز' : 'حجز جديد', [
     { name:'customer_id', label:'العميل', type:'select', value:b.customer_id || '', options:custOpts },
     { name:'quick_name', label:'أو عميل جديد سريع: الاسم', placeholder:'اتركه فارغاً إذا اخترت عميلاً أعلاه' },
     { name:'quick_phone', label:'رقم هاتف العميل الجديد (مطلوب لعميل جديد)', type:'tel', placeholder:'مثال: 99887766' },
     { name:'vehicle_id', label:'السيارة', type:'select', value:b.vehicle_id || '', options:vehicleOpts },
+    { name:'address_id', label:'عنوان العميل (اختياري)', type:'select', value:b.address_id || '', options:addressOpts },
     { name:'scheduled_at', label:'موعد الحجز', type:'datetime-local', value:toLocalInput(b.scheduled_at), required:true },
-    { name:'total_amount', label:'الإجمالي قبل الخصم (د.ك)', type:'number', step:'0.001', min:'0', value:b.total_amount ?? '', required:true },
+    { name:'total_amount', label:'الإجمالي قبل الخصم (د.ك) — يُحسب من البنود إن وُجدت', type:'number', step:'0.001', min:'0', value:b.total_amount ?? '' },
     { name:'discount', label:'الخصم (د.ك)', type:'number', step:'0.001', min:'0', value:b.discount ?? 0 },
     { name:'notes', label:'ملاحظات (العنوان، نوع الخدمة…)', type:'textarea', value:b.notes || '', placeholder:'مثال: السالمية، قطعة ٥ — غسيل شامل' },
     { name:'status', label:'الحالة', type:'select', value:b.status || 'pending',
-      options:Object.keys(BOOKING_STATUS).map(k => ({ value:k, label:BOOKING_STATUS[k] })) }
+      options:Object.keys(BOOKING_STATUS).map(k => ({ value:k, label:BOOKING_STATUS[k] })) },
+    ...itemFields
   ], booking ? 'حفظ التعديلات' : 'إضافة الحجز', async v => {
     let customerId = v.customer_id || null;
     if(v.quick_name){
@@ -898,15 +1170,45 @@ function bookingForm(booking){
         throw new Error('السيارة المختارة لا تخص هذا العميل. اختر سيارة العميل أو اتركها فارغة.');
     }
     if(!v.scheduled_at) throw new Error('حدد موعد الحجز.');
-    await saveRow('bookings', booking ? booking.id : null, {
+    if(v.address_id){
+      const addr = state.addresses.find(x => x.id === v.address_id);
+      if(addr && addr.customer_id !== customerId)
+        throw new Error('العنوان المختار لا يخص هذا العميل. اختر عنوان العميل أو اتركه فارغاً.');
+    }
+    const items = [1,2,3].map(n => ({
+      service_id: v['item_service_' + n] || null,
+      quantity: Math.max(parseInt(v['item_qty_' + n], 10) || 1, 1),
+      unit_price: numOrNull(v['item_price_' + n])
+    })).filter(i => i.service_id);
+    items.forEach(i => {
+      if(i.unit_price === null) throw new Error('سعر وحدة بند الحجز مطلوب لكل بند مختار.');
+      i.total_price = i.quantity * i.unit_price;
+    });
+    const itemsTotal = items.reduce((sum,i) => sum + i.total_price, 0);
+    if(!items.length && v.total_amount === '') throw new Error('أدخل إجمالي الحجز أو أضف بنوداً لحسابه تلقائياً.');
+    const payload = {
       customer_id: customerId,
       vehicle_id: v.vehicle_id || null,
+      address_id: v.address_id || null,
       scheduled_at: new Date(v.scheduled_at).toISOString(),
-      total_amount: numOrNull(v.total_amount) ?? 0,
+      total_amount: items.length ? itemsTotal : (numOrNull(v.total_amount) ?? 0),
       discount: numOrNull(v.discount) ?? 0,
       notes: strOrNull(v.notes),
       status: v.status
-    }, booking ? 'تم حفظ تعديلات الحجز.' : 'تمت إضافة الحجز بنجاح.');
+    };
+    if(!booking) payload.booking_number = nextNumber(state.bookings, 'booking_number');
+    const saved = await saveRow('bookings', booking ? booking.id : null, payload,
+      booking ? 'تم حفظ تعديلات الحجز.' : 'تمت إضافة الحجز بنجاح.');
+    const bookingId = booking ? booking.id : (saved && saved.id);
+    if(bookingId){
+      await db.from('booking_items').delete().eq('booking_id', bookingId);
+      if(items.length){
+        const ins = await db.from('booking_items').insert(items.map(i => ({ ...i, booking_id: bookingId })));
+        if(ins.error) toast('تم حفظ الحجز، لكن تعذّر حفظ بنوده: ' + friendlyError(ins.error), 'err');
+      }
+      if(!booking) await notify('حجز جديد', 'تم إنشاء حجز جديد للعميل ' + customerName(customerId) + ' بتاريخ ' + fmtDate(payload.scheduled_at));
+      await loadAll();
+    }
   });
 }
 async function setBookingStatus(id, status){
@@ -925,12 +1227,15 @@ async function invoiceFromBooking(booking){
   if(!confirm('إنشاء فاتورة لهذا الحجز بمبلغ ' + money(bookingNet(booking)) + '؟')) return;
   const net = bookingNet(booking);
   const { error } = await db.from('invoices').insert({
+    invoice_number: nextNumber(state.invoices, 'invoice_number'),
     booking_id: booking.id, customer_id: booking.customer_id || null,
     amount: net, tax_amount: 0, total_amount: net,
     issue_date: todayLocal(), status: 'unpaid'
   });
   if(error){ toast(friendlyError(error), 'err'); return; }
   toast('تم إنشاء الفاتورة بنجاح.', 'ok');
+  logAudit('إضافة سجل', 'invoices', null);
+  await notify('فاتورة غير مدفوعة', 'تم إنشاء فاتورة بمبلغ ' + money(net) + ' للعميل ' + customerName(booking.customer_id));
   await loadAll();
   switchTab('invoices');
 }
@@ -950,14 +1255,15 @@ function payBookingForm(booking){
 }
 function bookingToOrderForm(booking){
   const workerOpts = [{value:'',label:'— بدون إسناد —'}].concat(
-    state.workers.filter(w => w.is_active).map(w => ({ value:w.id, label:w.name || 'موظف' })));
+    state.workers.filter(w => w.is_active).map(w => ({ value:w.id, label:w.name || 'عامل' })));
   openForm('تحويل الحجز لطلب غسيل', [
-    { name:'wash_type', label:'نوع الخدمة', type:'select', value:'غسيل شامل', options:SERVICES.map(s=>({value:s,label:s})) },
+    { name:'wash_type', label:'نوع الخدمة', type:'select', value:'غسيل شامل', options:serviceOptions('غسيل شامل') },
     { name:'custom_service', label:'أو خدمة مخصصة', value:'', placeholder:'اتركها فارغة لاستخدام الاختيار أعلاه' },
-    { name:'worker_id', label:'الموظف المسؤول', type:'select', value:'', options:workerOpts },
+    { name:'worker_id', label:'العامل المسؤول', type:'select', value:'', options:workerOpts },
     { name:'price', label:'السعر (د.ك)', type:'number', step:'0.001', min:'0', value:bookingNet(booking), required:true }
   ], 'إنشاء طلب الغسيل', async v => {
     await saveRow('wash_orders', null, {
+      order_number: nextNumber(state.orders, 'order_number'),
       customer_id: booking.customer_id || null,
       vehicle_id: booking.vehicle_id || null,
       worker_id: v.worker_id || null,
@@ -1038,11 +1344,16 @@ function invoiceForm(invoice){
     const amount = numOrNull(v.amount) ?? 0;
     const tax = numOrNull(v.tax_amount) ?? 0;
     const total = v.total_amount === '' ? amount + tax : (numOrNull(v.total_amount) ?? 0);
-    await saveRow('invoices', invoice ? invoice.id : null, {
+    const invPayload = {
       customer_id: v.customer_id, booking_id: v.booking_id || null,
       amount, tax_amount: tax, total_amount: total,
       issue_date: v.issue_date || todayLocal(), status: v.status
-    }, invoice ? 'تم حفظ تعديلات الفاتورة.' : 'تمت إضافة الفاتورة بنجاح.');
+    };
+    if(!invoice) invPayload.invoice_number = nextNumber(state.invoices, 'invoice_number');
+    await saveRow('invoices', invoice ? invoice.id : null, invPayload,
+      invoice ? 'تم حفظ تعديلات الفاتورة.' : 'تمت إضافة الفاتورة بنجاح.');
+    if(!invoice && v.status === 'unpaid')
+      await notify('فاتورة غير مدفوعة', 'تم إنشاء فاتورة بمبلغ ' + money(total) + ' للعميل ' + customerName(v.customer_id));
   });
 }
 function payInvoiceForm(invoice){
@@ -1095,6 +1406,507 @@ function invoiceView(invoice){
   $('printInvoiceBtn').addEventListener('click', () => window.print());
 }
 
+
+/* ---------- services & prices ---------- */
+function renderServices(){
+  const q = ($('serviceSearch').value || '').trim().toLowerCase();
+  const list = state.services.filter(s => !q ||
+    [s.name_ar, s.name_en, s.description_ar].join(' ').toLowerCase().includes(q));
+  $('servicesList').innerHTML = list.length ? list.map(s => {
+    const prices = state.servicePrices.filter(p => p.service_id === s.id);
+    return '<div class="item"><div class="title">' + esc(s.name_ar || 'خدمة') + ' ' +
+      (s.active !== false ? '<span class="badge b-done">مفعّلة</span>' : '<span class="badge b-off">موقوفة</span>') + '</div>' +
+      '<div class="meta">' + (s.name_en ? esc(s.name_en) + '<br>' : '') +
+      (s.description_ar ? esc(s.description_ar) + '<br>' : '') +
+      (prices.length ? prices.map(p =>
+        '💰 ' + esc(p.vehicle_type || 'كل السيارات') + ': <b>' + money(p.price) + '</b>' +
+        (p.active === false ? ' (موقوف)' : '') +
+        ' <button class="btn-sm btn-ghost" data-action="edit-price" data-id="' + esc(p.id) + '" type="button" style="min-height:30px;padding:3px 9px">تعديل السعر</button>' +
+        ' <button class="btn-sm btn-danger" data-action="delete-price" data-id="' + esc(p.id) + '" type="button" style="min-height:30px;padding:3px 9px">حذف</button>'
+      ).join('<br>') : 'لا توجد أسعار بعد لهذه الخدمة.') + '</div>' +
+      '<div class="actions">' +
+      '<button class="btn-sm btn-ghost" data-action="add-price" data-id="' + esc(s.id) + '" type="button">💰 إضافة سعر</button>' +
+      '<button class="btn-sm btn-ghost" data-action="toggle-service" data-id="' + esc(s.id) + '" type="button">' + (s.active !== false ? 'إيقاف' : 'تفعيل') + '</button>' +
+      '<button class="btn-sm btn-ghost" data-action="edit-service" data-id="' + esc(s.id) + '" type="button">✏️ تعديل</button>' +
+      '<button class="btn-sm btn-danger" data-action="delete-service" data-id="' + esc(s.id) + '" type="button">حذف</button>' +
+      '</div></div>';
+  }).join('')
+    : emptyBox(state.services.length ? 'لا توجد خدمات مطابقة للبحث.'
+      : 'لا توجد خدمات بعد. اضغط «إضافة الخدمات الافتراضية» للبدء بسرعة أو أضف خدمة جديدة.');
+}
+function serviceForm(service){
+  const s = service || {};
+  openForm(service ? 'تعديل الخدمة' : 'خدمة جديدة', [
+    { name:'name_ar', label:'اسم الخدمة بالعربي (مطلوب)', value:s.name_ar || '', required:true },
+    { name:'name_en', label:'اسم الخدمة بالإنجليزي', value:s.name_en || '' },
+    { name:'description_ar', label:'الوصف بالعربي', type:'textarea', value:s.description_ar || '' },
+    { name:'description_en', label:'الوصف بالإنجليزي', type:'textarea', value:s.description_en || '' },
+    { name:'active', label:'خدمة مفعّلة', type:'checkbox', value:service ? s.active !== false : true }
+  ], service ? 'حفظ التعديلات' : 'إضافة الخدمة', async v => {
+    if(!v.name_ar) throw new Error('اسم الخدمة بالعربي مطلوب.');
+    await saveRow('services', service ? service.id : null, {
+      name_ar:v.name_ar, name_en:strOrNull(v.name_en),
+      description_ar:strOrNull(v.description_ar), description_en:strOrNull(v.description_en),
+      active:!!v.active
+    }, service ? 'تم حفظ تعديلات الخدمة.' : 'تمت إضافة الخدمة بنجاح.');
+  });
+}
+function priceForm(price, serviceId){
+  const p = price || {};
+  const svcOpts = state.services.map(s => ({ value:s.id, label:s.name_ar || 'خدمة' }));
+  openForm(price ? 'تعديل السعر' : 'سعر جديد', [
+    { name:'service_id', label:'الخدمة', type:'select', value:p.service_id || serviceId || '', options:svcOpts, required:true },
+    { name:'vehicle_type', label:'نوع السيارة', type:'select', value:p.vehicle_type || VEHICLE_TYPES[1],
+      options:VEHICLE_TYPES.map(t => ({ value:t, label:t })) },
+    { name:'price', label:'السعر (د.ك) (مطلوب)', type:'number', step:'0.001', min:'0', value:p.price ?? '', required:true },
+    { name:'currency', label:'العملة', value:p.currency || 'KWD' },
+    { name:'active', label:'سعر مفعّل', type:'checkbox', value:price ? p.active !== false : true }
+  ], price ? 'حفظ التعديلات' : 'إضافة السعر', async v => {
+    if(!v.service_id) throw new Error('اختر الخدمة أولاً.');
+    if(v.price === '') throw new Error('السعر مطلوب.');
+    await saveRow('service_prices', price ? price.id : null, {
+      service_id:v.service_id, vehicle_type:v.vehicle_type,
+      price:numOrNull(v.price) ?? 0, currency:strOrNull(v.currency) || 'KWD', active:!!v.active
+    }, price ? 'تم حفظ تعديلات السعر.' : 'تمت إضافة السعر بنجاح.');
+  });
+}
+async function seedServices(){
+  if(state.services.length){ toast('توجد خدمات بالفعل، لن تتم إضافة الافتراضية حتى لا تتكرر.', 'err'); return; }
+  if(!confirm('إضافة الخدمات الافتراضية الخمس؟ يمكنك تعديل أسعارها بعد ذلك.')) return;
+  const rows = SERVICES.map(name => ({ name_ar:name, active:true }));
+  const { error } = await db.from('services').insert(rows);
+  if(error){ toast(friendlyError(error), 'err'); return; }
+  toast('تمت إضافة الخدمات الافتراضية. أضف أسعارها من زر «إضافة سعر».', 'ok');
+  logAudit('إضافة الخدمات الافتراضية', 'services', null);
+  await loadAll();
+}
+
+/* ---------- employees, shifts, bonuses, payroll ---------- */
+function employeeOpts(selected, activeOnly){
+  return [{value:'',label:'— اختر موظفاً —'}].concat(
+    state.employees.filter(e => !activeOnly || e.active !== false || e.id === selected)
+      .map(e => ({ value:e.id, label:e.full_name || 'موظف' })));
+}
+function renderEmployees(){
+  const q = ($('employeeSearch').value || '').trim().toLowerCase();
+  const list = state.employees.filter(e => !q ||
+    [e.full_name, e.phone].join(' ').toLowerCase().includes(q));
+  $('employeesList').innerHTML = list.length ? list.map(e =>
+    '<div class="item"><div class="title">' + esc(e.full_name || 'موظف بدون اسم') + ' ' +
+    (e.active !== false ? '<span class="badge b-done">نشط</span>' : '<span class="badge b-off">غير نشط</span>') + '</div>' +
+    '<div class="meta">' +
+    (e.phone ? '📞 <span dir="ltr">' + esc(e.phone) + '</span><br>' : '') +
+    'الراتب الشهري: <b>' + money(e.monthly_salary) + '</b>' +
+    (Number(e.bonus_per_wash) ? ' • مكافأة الغسلة: ' + money(e.bonus_per_wash) : '') +
+    (e.hire_date ? '<br>تاريخ التعيين: ' + fmtDay(e.hire_date) : '') + '</div>' +
+    '<div class="actions">' +
+    '<button class="btn-sm btn-ghost" data-action="toggle-employee" data-id="' + esc(e.id) + '" type="button">' + (e.active !== false ? 'إيقاف' : 'تفعيل') + '</button>' +
+    '<button class="btn-sm btn-ghost" data-action="edit-employee" data-id="' + esc(e.id) + '" type="button">✏️ تعديل</button>' +
+    '<button class="btn-sm btn-danger" data-action="delete-employee" data-id="' + esc(e.id) + '" type="button">حذف</button>' +
+    '</div></div>').join('')
+    : emptyBox(state.employees.length ? 'لا يوجد موظفون مطابقون للبحث.' : 'لا يوجد موظفون بعد. اضغط «موظف جديد» للإضافة.');
+
+  $('shiftsList').innerHTML = state.shifts.length ? state.shifts.slice(0,50).map(sh =>
+    '<div class="item"><div class="title">' + esc(employeeName(sh.employee_id)) + '</div>' +
+    '<div class="meta">📅 ' + fmtDay(sh.shift_date) +
+    (sh.start_time ? ' • من ' + esc(String(sh.start_time).slice(0,5)) : '') +
+    (sh.end_time ? ' إلى ' + esc(String(sh.end_time).slice(0,5)) : '') +
+    (sh.status ? ' • ' + esc(sh.status) : '') + '</div>' +
+    '<div class="actions">' +
+    '<button class="btn-sm btn-ghost" data-action="edit-shift" data-id="' + esc(sh.id) + '" type="button">✏️ تعديل</button>' +
+    '<button class="btn-sm btn-danger" data-action="delete-shift" data-id="' + esc(sh.id) + '" type="button">حذف</button>' +
+    '</div></div>').join('')
+    : emptyBox('لا توجد ورديات بعد.');
+
+  $('bonusesList').innerHTML = state.bonuses.length ? state.bonuses.slice(0,50).map(b => {
+    const bk = state.bookings.find(x => x.id === b.booking_id);
+    return '<div class="item"><div class="title">' + esc(employeeName(b.employee_id)) +
+      ' <span class="price">' + money(b.amount) + '</span> ' +
+      (b.approved ? '<span class="badge b-done">معتمدة</span>' : '<span class="badge b-pending">بانتظار الاعتماد</span>') + '</div>' +
+      '<div class="meta">' + fmtDate(b.created_at) +
+      (bk && bk.booking_number ? ' • حجز #' + esc(bk.booking_number) : '') + '</div>' +
+      '<div class="actions">' +
+      (!b.approved ? '<button class="btn-sm btn-ok" data-action="approve-bonus" data-id="' + esc(b.id) + '" type="button">✔ اعتماد</button>' : '') +
+      '<button class="btn-sm btn-ghost" data-action="edit-bonus" data-id="' + esc(b.id) + '" type="button">✏️ تعديل</button>' +
+      '<button class="btn-sm btn-danger" data-action="delete-bonus" data-id="' + esc(b.id) + '" type="button">حذف</button>' +
+      '</div></div>';
+  }).join('') : emptyBox('لا توجد مكافآت بعد.');
+
+  const paidTotal = state.payroll.filter(p => p.status === 'paid')
+    .reduce((s,p)=>s+(Number(p.net_salary)||0),0);
+  const unpaidTotal = state.payroll.filter(p => p.status !== 'paid')
+    .reduce((s,p)=>s+(Number(p.net_salary)||0),0);
+  $('payrollTotals').innerHTML = '<div class="panel" style="margin-top:12px">' +
+    '<div class="kv"><span>رواتب مدفوعة (الإجمالي)</span><b>' + money(paidTotal) + '</b></div>' +
+    '<div class="kv"><span>رواتب غير مدفوعة</span><b class="price">' + money(unpaidTotal) + '</b></div></div>';
+  $('payrollList').innerHTML = state.payroll.length ? state.payroll.slice(0,50).map(p =>
+    '<div class="item"><div class="title">' + esc(employeeName(p.employee_id)) + ' ' +
+    (p.status === 'paid' ? '<span class="badge b-paid">مدفوع</span>' : '<span class="badge b-unpaid">غير مدفوع</span>') + '</div>' +
+    '<div class="meta">شهر: ' + fmtDay(p.payroll_month) +
+    '<br>الأساسي: ' + money(p.base_salary) +
+    (Number(p.bonuses) ? ' • مكافآت: ' + money(p.bonuses) : '') +
+    (Number(p.deductions) ? ' • خصومات: ' + money(p.deductions) : '') +
+    ' • <span class="price">الصافي: ' + money(p.net_salary) + '</span>' +
+    (p.paid_at ? '<br>دُفع: ' + fmtDate(p.paid_at) : '') + '</div>' +
+    '<div class="actions">' +
+    (p.status !== 'paid' ? '<button class="btn-sm btn-ok" data-action="pay-payroll" data-id="' + esc(p.id) + '" type="button">💳 تسجيل الدفع</button>' : '') +
+    '<button class="btn-sm btn-ghost" data-action="edit-payroll" data-id="' + esc(p.id) + '" type="button">✏️ تعديل</button>' +
+    '<button class="btn-sm btn-danger" data-action="delete-payroll" data-id="' + esc(p.id) + '" type="button">حذف</button>' +
+    '</div></div>').join('')
+    : emptyBox('لا توجد رواتب بعد. اضغط «توليد رواتب الشهر» أو أضف راتباً يدوياً.');
+}
+function employeeForm(employee){
+  const e = employee || {};
+  openForm(employee ? 'تعديل الموظف' : 'موظف جديد', [
+    { name:'full_name', label:'الاسم الكامل (مطلوب)', value:e.full_name || '', required:true },
+    { name:'phone', label:'رقم الهاتف', type:'tel', value:e.phone || '' },
+    { name:'monthly_salary', label:'الراتب الشهري (د.ك)', type:'number', step:'0.001', min:'0', value:e.monthly_salary ?? '' },
+    { name:'bonus_per_wash', label:'مكافأة كل غسلة (د.ك)', type:'number', step:'0.001', min:'0', value:e.bonus_per_wash ?? '' },
+    { name:'hire_date', label:'تاريخ التعيين', type:'date', value:e.hire_date || '' },
+    { name:'active', label:'موظف نشط', type:'checkbox', value:employee ? e.active !== false : true }
+  ], employee ? 'حفظ التعديلات' : 'إضافة الموظف', async v => {
+    if(!v.full_name) throw new Error('اسم الموظف مطلوب.');
+    await saveRow('employees', employee ? employee.id : null, {
+      full_name:v.full_name, phone:strOrNull(v.phone),
+      monthly_salary:numOrNull(v.monthly_salary), bonus_per_wash:numOrNull(v.bonus_per_wash),
+      hire_date:strOrNull(v.hire_date), active:!!v.active
+    }, employee ? 'تم حفظ تعديلات الموظف.' : 'تمت إضافة الموظف بنجاح.');
+  });
+}
+function shiftForm(shift){
+  const sh = shift || {};
+  openForm(shift ? 'تعديل الوردية' : 'وردية جديدة', [
+    { name:'employee_id', label:'الموظف', type:'select', value:sh.employee_id || '', options:employeeOpts(sh.employee_id), required:true },
+    { name:'shift_date', label:'تاريخ الوردية (مطلوب)', type:'date', value:sh.shift_date || todayLocal(), required:true },
+    { name:'start_time', label:'وقت البداية', type:'time', value:sh.start_time ? String(sh.start_time).slice(0,5) : '' },
+    { name:'end_time', label:'وقت النهاية', type:'time', value:sh.end_time ? String(sh.end_time).slice(0,5) : '' },
+    { name:'status', label:'الحالة', type:'select', value:sh.status || 'مجدولة',
+      options:['مجدولة','جارية','مكتملة','ملغاة'].map(x => ({ value:x, label:x })) }
+  ], shift ? 'حفظ التعديلات' : 'إضافة الوردية', async v => {
+    if(!v.employee_id) throw new Error('اختر الموظف أولاً.');
+    if(!v.shift_date) throw new Error('تاريخ الوردية مطلوب.');
+    await saveRow('employee_shifts', shift ? shift.id : null, {
+      employee_id:v.employee_id, shift_date:v.shift_date,
+      start_time:strOrNull(v.start_time), end_time:strOrNull(v.end_time), status:v.status
+    }, shift ? 'تم حفظ تعديلات الوردية.' : 'تمت إضافة الوردية بنجاح.');
+  });
+}
+function bonusForm(bonus){
+  const b = bonus || {};
+  const bookingOpts = [{value:'',label:'— بدون حجز مرتبط —'}].concat(
+    state.bookings.map(x => ({ value:x.id,
+      label:(x.booking_number ? 'حجز #' + x.booking_number : 'حجز') + ' — ' + customerName(x.customer_id) })));
+  openForm(bonus ? 'تعديل المكافأة' : 'مكافأة جديدة', [
+    { name:'employee_id', label:'الموظف', type:'select', value:b.employee_id || '', options:employeeOpts(b.employee_id), required:true },
+    { name:'booking_id', label:'الحجز المرتبط (اختياري)', type:'select', value:b.booking_id || '', options:bookingOpts },
+    { name:'amount', label:'مبلغ المكافأة (د.ك) (مطلوب)', type:'number', step:'0.001', min:'0', value:b.amount ?? '', required:true },
+    { name:'approved', label:'مكافأة معتمدة', type:'checkbox', value:!!b.approved }
+  ], bonus ? 'حفظ التعديلات' : 'إضافة المكافأة', async v => {
+    if(!v.employee_id) throw new Error('اختر الموظف أولاً.');
+    if(v.amount === '') throw new Error('مبلغ المكافأة مطلوب.');
+    await saveRow('employee_bonuses', bonus ? bonus.id : null, {
+      employee_id:v.employee_id, booking_id:v.booking_id || null,
+      amount:numOrNull(v.amount) ?? 0, approved:!!v.approved
+    }, bonus ? 'تم حفظ تعديلات المكافأة.' : 'تمت إضافة المكافأة بنجاح.');
+  });
+}
+function payrollForm(row){
+  const p = row || {};
+  const monthVal = p.payroll_month ? String(p.payroll_month).slice(0,7) : todayLocal().slice(0,7);
+  openForm(row ? 'تعديل الراتب' : 'راتب جديد', [
+    { name:'employee_id', label:'الموظف', type:'select', value:p.employee_id || '', options:employeeOpts(p.employee_id), required:true },
+    { name:'payroll_month', label:'شهر الراتب (مطلوب)', type:'month', value:monthVal, required:true },
+    { name:'base_salary', label:'الراتب الأساسي (د.ك) (مطلوب)', type:'number', step:'0.001', min:'0', value:p.base_salary ?? '', required:true },
+    { name:'bonuses', label:'المكافآت (د.ك)', type:'number', step:'0.001', min:'0', value:p.bonuses ?? 0 },
+    { name:'deductions', label:'الخصومات (د.ك)', type:'number', step:'0.001', min:'0', value:p.deductions ?? 0 },
+    { name:'status', label:'الحالة', type:'select', value:p.status || 'unpaid',
+      options:[{value:'unpaid',label:'غير مدفوع'},{value:'paid',label:'مدفوع'}] }
+  ], row ? 'حفظ التعديلات' : 'إضافة الراتب', async v => {
+    if(!v.employee_id) throw new Error('اختر الموظف أولاً.');
+    if(!v.payroll_month) throw new Error('شهر الراتب مطلوب.');
+    if(v.base_salary === '') throw new Error('الراتب الأساسي مطلوب.');
+    const base = numOrNull(v.base_salary) ?? 0;
+    const bonuses = numOrNull(v.bonuses) ?? 0;
+    const deductions = numOrNull(v.deductions) ?? 0;
+    await saveRow('payroll', row ? row.id : null, {
+      employee_id:v.employee_id, payroll_month:v.payroll_month + '-01',
+      base_salary:base, bonuses, deductions,
+      net_salary:base + bonuses - deductions, status:v.status,
+      paid_at: v.status === 'paid' ? (p.paid_at || new Date().toISOString()) : null
+    }, row ? 'تم حفظ تعديلات الراتب.' : 'تمت إضافة الراتب بنجاح.');
+  });
+}
+function generatePayrollForm(){
+  openForm('توليد رواتب الشهر', [
+    { name:'month', label:'الشهر', type:'month', value:todayLocal().slice(0,7), required:true }
+  ], 'توليد الرواتب', async v => {
+    if(!v.month) throw new Error('اختر الشهر أولاً.');
+    const monthDate = v.month + '-01';
+    const active = state.employees.filter(e => e.active !== false);
+    if(!active.length) throw new Error('لا يوجد موظفون نشطون لتوليد رواتبهم.');
+    const rows = active.filter(e =>
+      !state.payroll.some(p => p.employee_id === e.id && String(p.payroll_month).slice(0,7) === v.month)
+    ).map(e => {
+      const base = Number(e.monthly_salary) || 0;
+      const approvedBonuses = state.bonuses
+        .filter(b => b.employee_id === e.id && b.approved &&
+          String(b.created_at || '').slice(0,7) === v.month)
+        .reduce((s,b)=>s+(Number(b.amount)||0),0);
+      return { employee_id:e.id, payroll_month:monthDate, base_salary:base,
+        bonuses:approvedBonuses, deductions:0, net_salary:base + approvedBonuses, status:'unpaid' };
+    });
+    if(!rows.length) throw new Error('رواتب هذا الشهر مولّدة بالفعل لكل الموظفين النشطين.');
+    const { error } = await db.from('payroll').insert(rows);
+    if(error) throw error;
+    toast('تم توليد رواتب ' + rows.length + ' موظف لشهر ' + v.month + '.', 'ok');
+    logAudit('توليد رواتب الشهر', 'payroll', null);
+    await loadAll();
+  });
+}
+
+/* ---------- expenses ---------- */
+function renderExpenses(){
+  const now = new Date();
+  const monthTotal = state.expenses.filter(x => {
+    const d = new Date(x.expense_date);
+    return !isNaN(d) && d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
+  }).reduce((s,x)=>s+(Number(x.amount)||0),0);
+  const byCat = {};
+  state.expenses.forEach(x => {
+    const c = x.category || 'أخرى';
+    byCat[c] = (byCat[c] || 0) + (Number(x.amount) || 0);
+  });
+  $('expenseTotals').innerHTML = '<div class="panel" style="margin-top:12px">' +
+    '<div class="kv"><span><b>مصروفات هذا الشهر</b></span><b class="price">' + money(monthTotal) + '</b></div>' +
+    Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,v]) =>
+      '<div class="kv"><span>' + esc(c) + '</span><b>' + money(v) + '</b></div>').join('') + '</div>';
+  const q = ($('expenseSearch').value || '').trim().toLowerCase();
+  const list = state.expenses.filter(x => !q ||
+    [x.description, x.category].join(' ').toLowerCase().includes(q));
+  $('expensesList').innerHTML = list.length ? list.map(x =>
+    '<div class="item"><div class="title">' + esc(x.description || 'مصروف') +
+    ' <span class="price">' + money(x.amount) + '</span></div>' +
+    '<div class="meta">' + esc(x.category || 'أخرى') + ' • ' + fmtDay(x.expense_date) + '</div>' +
+    '<div class="actions">' +
+    '<button class="btn-sm btn-ghost" data-action="edit-expense" data-id="' + esc(x.id) + '" type="button">✏️ تعديل</button>' +
+    '<button class="btn-sm btn-danger" data-action="delete-expense" data-id="' + esc(x.id) + '" type="button">حذف</button>' +
+    '</div></div>').join('')
+    : emptyBox(state.expenses.length ? 'لا توجد مصروفات مطابقة للبحث.' : 'لا توجد مصروفات بعد. اضغط «مصروف جديد» للإضافة.');
+}
+function expenseForm(expense){
+  const x = expense || {};
+  openForm(expense ? 'تعديل المصروف' : 'مصروف جديد', [
+    { name:'description', label:'وصف المصروف (مطلوب)', value:x.description || '', required:true },
+    { name:'category', label:'التصنيف', type:'select',
+      value:EXPENSE_CATS.includes(x.category) ? x.category : 'أخرى',
+      options:EXPENSE_CATS.map(c => ({ value:c, label:c })) },
+    { name:'custom_category', label:'أو تصنيف مخصص', value:(x.category && !EXPENSE_CATS.includes(x.category)) ? x.category : '',
+      placeholder:'اتركه فارغاً لاستخدام الاختيار أعلاه' },
+    { name:'amount', label:'المبلغ (د.ك) (مطلوب)', type:'number', step:'0.001', min:'0', value:x.amount ?? '', required:true },
+    { name:'expense_date', label:'تاريخ المصروف', type:'date', value:x.expense_date || todayLocal() }
+  ], expense ? 'حفظ التعديلات' : 'إضافة المصروف', async v => {
+    if(!v.description) throw new Error('وصف المصروف مطلوب.');
+    if(v.amount === '') throw new Error('مبلغ المصروف مطلوب.');
+    const payload = {
+      description:v.description, category:v.custom_category || v.category,
+      amount:numOrNull(v.amount) ?? 0, expense_date:strOrNull(v.expense_date) || todayLocal()
+    };
+    if(!expense && state.user) payload.created_by = state.user.id;
+    try{
+      await saveRow('expenses', expense ? expense.id : null, payload,
+        expense ? 'تم حفظ تعديلات المصروف.' : 'تمت إضافة المصروف بنجاح.');
+    }catch(err){
+      if(payload.created_by && /foreign key/i.test(err.message || '')){
+        delete payload.created_by;
+        await saveRow('expenses', expense ? expense.id : null, payload,
+          expense ? 'تم حفظ تعديلات المصروف.' : 'تمت إضافة المصروف بنجاح.');
+      } else throw err;
+    }
+  });
+}
+
+/* ---------- partners & commissions ---------- */
+function renderPartners(){
+  const q = ($('partnerSearch').value || '').trim().toLowerCase();
+  const list = state.partners.filter(p => !q ||
+    [p.company_name, p.contact_name, p.phone].join(' ').toLowerCase().includes(q));
+  $('partnersList').innerHTML = list.length ? list.map(p =>
+    '<div class="item"><div class="title">' + esc(p.company_name || 'شريك') + ' ' +
+    (p.active !== false ? '<span class="badge b-done">نشط</span>' : '<span class="badge b-off">غير نشط</span>') + '</div>' +
+    '<div class="meta">' +
+    (p.contact_name ? 'جهة الاتصال: ' + esc(p.contact_name) + '<br>' : '') +
+    (p.phone ? '📞 <span dir="ltr">' + esc(p.phone) + '</span><br>' : '') +
+    'نسبة العمولة: <b>' + esc(p.commission_percent ?? 0) + '%</b></div>' +
+    '<div class="actions">' +
+    '<button class="btn-sm btn-ghost" data-action="toggle-partner" data-id="' + esc(p.id) + '" type="button">' + (p.active !== false ? 'إيقاف' : 'تفعيل') + '</button>' +
+    '<button class="btn-sm btn-ghost" data-action="edit-partner" data-id="' + esc(p.id) + '" type="button">✏️ تعديل</button>' +
+    '<button class="btn-sm btn-danger" data-action="delete-partner" data-id="' + esc(p.id) + '" type="button">حذف</button>' +
+    '</div></div>').join('')
+    : emptyBox(state.partners.length ? 'لا يوجد شركاء مطابقون للبحث.' : 'لا يوجد شركاء بعد. اضغط «شريك جديد» للإضافة.');
+
+  const pending = state.commissions.filter(c => c.status !== 'paid')
+    .reduce((s,c)=>s+(Number(c.amount)||0),0);
+  const paid = state.commissions.filter(c => c.status === 'paid')
+    .reduce((s,c)=>s+(Number(c.amount)||0),0);
+  $('commissionTotals').innerHTML = '<div class="panel" style="margin-top:12px">' +
+    '<div class="kv"><span>عمولات معلّقة</span><b class="price">' + money(pending) + '</b></div>' +
+    '<div class="kv"><span>عمولات مدفوعة</span><b>' + money(paid) + '</b></div></div>';
+  $('commissionsList').innerHTML = state.commissions.length ? state.commissions.slice(0,50).map(c => {
+    const bk = state.bookings.find(x => x.id === c.booking_id);
+    return '<div class="item"><div class="title">' + esc(partnerName(c.partner_id)) +
+      ' <span class="price">' + money(c.amount) + '</span> ' +
+      (c.status === 'paid' ? '<span class="badge b-paid">مدفوعة</span>' : '<span class="badge b-pending">معلّقة</span>') + '</div>' +
+      '<div class="meta">النسبة: ' + esc(c.commission_percent ?? 0) + '%' +
+      (bk && bk.booking_number ? ' • حجز #' + esc(bk.booking_number) : '') +
+      ' • ' + fmtDate(c.created_at) + '</div>' +
+      '<div class="actions">' +
+      (c.status !== 'paid' ? '<button class="btn-sm btn-ok" data-action="pay-commission" data-id="' + esc(c.id) + '" type="button">💳 تسجيل الدفع</button>' : '') +
+      '<button class="btn-sm btn-ghost" data-action="edit-commission" data-id="' + esc(c.id) + '" type="button">✏️ تعديل</button>' +
+      '<button class="btn-sm btn-danger" data-action="delete-commission" data-id="' + esc(c.id) + '" type="button">حذف</button>' +
+      '</div></div>';
+  }).join('') : emptyBox('لا توجد عمولات بعد.');
+}
+function partnerForm(partner){
+  const p = partner || {};
+  openForm(partner ? 'تعديل الشريك' : 'شريك جديد', [
+    { name:'company_name', label:'اسم الشركة (مطلوب)', value:p.company_name || '', required:true },
+    { name:'contact_name', label:'اسم جهة الاتصال', value:p.contact_name || '' },
+    { name:'phone', label:'رقم الهاتف', type:'tel', value:p.phone || '' },
+    { name:'commission_percent', label:'نسبة العمولة (%)', type:'number', step:'0.01', min:'0', value:p.commission_percent ?? '' },
+    { name:'active', label:'شريك نشط', type:'checkbox', value:partner ? p.active !== false : true }
+  ], partner ? 'حفظ التعديلات' : 'إضافة الشريك', async v => {
+    if(!v.company_name) throw new Error('اسم الشركة مطلوب.');
+    await saveRow('partners', partner ? partner.id : null, {
+      company_name:v.company_name, contact_name:strOrNull(v.contact_name),
+      phone:strOrNull(v.phone), commission_percent:numOrNull(v.commission_percent),
+      active:!!v.active
+    }, partner ? 'تم حفظ تعديلات الشريك.' : 'تمت إضافة الشريك بنجاح.');
+  });
+}
+function commissionForm(commission){
+  const c = commission || {};
+  const partnerOpts = [{value:'',label:'— اختر شريكاً —'}].concat(
+    state.partners.map(p => ({ value:p.id, label:p.company_name || 'شريك' })));
+  const bookingOpts = [{value:'',label:'— بدون حجز مرتبط —'}].concat(
+    state.bookings.map(b => ({ value:b.id,
+      label:(b.booking_number ? 'حجز #' + b.booking_number : 'حجز') + ' — ' + customerName(b.customer_id) +
+        ' — ' + money(bookingNet(b)) })));
+  openForm(commission ? 'تعديل العمولة' : 'عمولة جديدة', [
+    { name:'partner_id', label:'الشريك', type:'select', value:c.partner_id || '', options:partnerOpts, required:true },
+    { name:'booking_id', label:'الحجز المرتبط (اختياري)', type:'select', value:c.booking_id || '', options:bookingOpts },
+    { name:'commission_percent', label:'نسبة العمولة (%) — اتركها فارغة لاستخدام نسبة الشريك', type:'number', step:'0.01', min:'0', value:c.commission_percent ?? '' },
+    { name:'amount', label:'مبلغ العمولة (د.ك) — اتركه فارغاً للحساب من الحجز', type:'number', step:'0.001', min:'0', value:c.amount ?? '' },
+    { name:'status', label:'الحالة', type:'select', value:c.status || 'pending',
+      options:[{value:'pending',label:'معلّقة'},{value:'paid',label:'مدفوعة'}] }
+  ], commission ? 'حفظ التعديلات' : 'إضافة العمولة', async v => {
+    if(!v.partner_id) throw new Error('اختر الشريك أولاً.');
+    const partner = state.partners.find(p => p.id === v.partner_id);
+    const percent = v.commission_percent === ''
+      ? (Number(partner && partner.commission_percent) || 0)
+      : (numOrNull(v.commission_percent) ?? 0);
+    let amount = numOrNull(v.amount);
+    if(amount === null){
+      const bk = state.bookings.find(b => b.id === v.booking_id);
+      if(!bk) throw new Error('أدخل مبلغ العمولة أو اختر حجزاً لحسابها تلقائياً.');
+      amount = bookingNet(bk) * percent / 100;
+    }
+    await saveRow('partner_commissions', commission ? commission.id : null, {
+      partner_id:v.partner_id, booking_id:v.booking_id || null,
+      commission_percent:percent, amount, status:v.status
+    }, commission ? 'تم حفظ تعديلات العمولة.' : 'تمت إضافة العمولة بنجاح.');
+  });
+}
+
+/* ---------- addresses ---------- */
+function addressForm(address, customerId){
+  const a = address || {};
+  const custId = customerId || a.customer_id || '';
+  openForm(address ? 'تعديل العنوان' : 'عنوان جديد للعميل', [
+    { name:'governorate', label:'المحافظة', type:'select', value:a.governorate || GOVERNORATES[0],
+      options:GOVERNORATES.map(g => ({ value:g, label:g })) },
+    { name:'area', label:'المنطقة', value:a.area || '', placeholder:'مثال: السالمية' },
+    { name:'block', label:'القطعة', value:a.block || '' },
+    { name:'street', label:'الشارع', value:a.street || '' },
+    { name:'building', label:'المبنى / المنزل', value:a.building || '' },
+    { name:'notes', label:'ملاحظات', type:'textarea', value:a.notes || '' }
+  ], address ? 'حفظ التعديلات' : 'إضافة العنوان', async v => {
+    if(!custId) throw new Error('العميل غير محدد.');
+    await saveRow('addresses', address ? address.id : null, {
+      customer_id:custId, governorate:v.governorate, area:strOrNull(v.area),
+      block:strOrNull(v.block), street:strOrNull(v.street),
+      building:strOrNull(v.building), notes:strOrNull(v.notes)
+    }, address ? 'تم حفظ تعديلات العنوان.' : 'تمت إضافة العنوان بنجاح.');
+  });
+}
+
+/* ---------- assignments ---------- */
+function assignBookingForm(booking){
+  openForm('إسناد الحجز لموظف', [
+    { name:'employee_id', label:'الموظف', type:'select', value:'', options:employeeOpts('', true), required:true }
+  ], 'إسناد الحجز', async v => {
+    if(!v.employee_id) throw new Error('اختر الموظف أولاً.');
+    const base = { booking_id:booking.id, employee_id:v.employee_id,
+      status:'assigned', assigned_at:new Date().toISOString() };
+    let res = await db.from('assignments').insert({ ...base, assigned_by: state.user ? state.user.id : null });
+    if(res.error && /foreign key/i.test(res.error.message || ''))
+      res = await db.from('assignments').insert(base);
+    if(res.error) throw res.error;
+    toast('تم إسناد الحجز إلى ' + employeeName(v.employee_id) + '.', 'ok');
+    logAudit('إسناد حجز لموظف', 'assignments', null);
+    await loadAll();
+  });
+}
+async function setAssignmentStatus(id, status){
+  const payload = { status };
+  if(status === 'completed') payload.completed_at = new Date().toISOString();
+  const { error } = await db.from('assignments').update(payload).eq('id', id);
+  if(error){ toast(friendlyError(error), 'err'); return; }
+  toast('تم تحديث حالة الإسناد إلى: ' + (ASSIGN_STATUS[status] || status), 'ok');
+  await loadAll();
+}
+
+/* ---------- notifications ---------- */
+function renderNotifications(){
+  const mine = state.notifications.filter(n =>
+    !n.profile_id || (state.user && n.profile_id === state.user.id));
+  $('notificationsList').innerHTML = mine.length ? mine.slice(0,100).map(n =>
+    '<div class="item' + (n.is_read ? '' : ' unread') + '"><div class="title">' +
+    esc(n.title || 'إشعار') + (n.is_read ? '' : ' <span class="badge b-new">جديد</span>') + '</div>' +
+    '<div class="meta">' + esc(n.message || '') +
+    '<br>' + fmtDate(n.created_at) + '</div>' +
+    '<div class="actions">' +
+    (!n.is_read ? '<button class="btn-sm btn-ok" data-action="read-notif" data-id="' + esc(n.id) + '" type="button">✔ تعليم كمقروء</button>' : '') +
+    '<button class="btn-sm btn-danger" data-action="delete-notif" data-id="' + esc(n.id) + '" type="button">حذف</button>' +
+    '</div></div>').join('')
+    : emptyBox('لا توجد إشعارات بعد.');
+}
+async function markNotifRead(id){
+  const { error } = await db.from('notifications').update({ is_read:true }).eq('id', id);
+  if(error){ toast(friendlyError(error), 'err'); return; }
+  await loadAll();
+}
+async function markAllNotifRead(){
+  const ids = state.notifications.filter(n => !n.is_read).map(n => n.id);
+  if(!ids.length){ toast('لا توجد إشعارات غير مقروءة.'); return; }
+  const { error } = await db.from('notifications').update({ is_read:true }).in('id', ids);
+  if(error){ toast(friendlyError(error), 'err'); return; }
+  toast('تم تعليم كل الإشعارات كمقروءة.', 'ok');
+  await loadAll();
+}
+
+/* ---------- audit log ---------- */
+function renderAudit(){
+  const q = ($('auditSearch').value || '').trim().toLowerCase();
+  const list = state.auditLogs.filter(a => !q ||
+    [a.action, a.table_name].join(' ').toLowerCase().includes(q));
+  $('auditList').innerHTML = list.length ? list.slice(0,100).map(a =>
+    '<div class="item"><div class="title">' + esc(a.action || 'نشاط') + '</div>' +
+    '<div class="meta">' + (a.table_name ? 'الجدول: ' + esc(a.table_name) + ' • ' : '') +
+    fmtDate(a.created_at) + '</div></div>').join('')
+    : emptyBox(state.auditLogs.length ? 'لا توجد سجلات مطابقة للبحث.' : 'لا يوجد سجل نشاط بعد. ستظهر هنا عمليات الإضافة والتعديل والحذف.');
+}
+
+
 /* ---------- reports ---------- */
 function renderReports(){
   const days = state.reportDays;
@@ -1146,12 +1958,53 @@ function renderReports(){
     ? Object.entries(svc).sort((a,b)=>b[1].count-a[1].count).slice(0,8).map(([name,v]) =>
         '<div class="kv"><span>' + esc(name) + ' <span class="muted small">(' + v.count + ' طلب)</span></span><b>' + money(v.revenue) + '</b></div>').join('')
     : '<p class="muted small">لا توجد طلبات بعد.</p>';
+  // expenses / profit / payroll / commissions / top customers / bookings by status (period-aware where dated)
+  const inPeriod = v => { const t = new Date(v); return !isNaN(t) && t.getTime() >= startMs; };
+  const periodExpenses = state.expenses.filter(x => inPeriod(x.expense_date))
+    .reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const expByCat = {};
+  state.expenses.filter(x => inPeriod(x.expense_date)).forEach(x => {
+    const c = x.category || 'أخرى'; expByCat[c] = (expByCat[c]||0) + (Number(x.amount)||0);
+  });
+  const expRows = Object.keys(expByCat).length
+    ? Object.entries(expByCat).sort((a,b)=>b[1]-a[1]).map(([c,v]) =>
+        '<div class="kv"><span>' + esc(c) + '</span><b>' + money(v) + '</b></div>').join('')
+    : '<p class="muted small">لا توجد مصروفات في الفترة.</p>';
+  const payrollPaid = state.payroll.filter(x => x.status === 'paid')
+    .reduce((sum,x)=>sum+(Number(x.net_salary)||0),0);
+  const commPending = state.commissions.filter(c => c.status !== 'paid')
+    .reduce((sum,c)=>sum+(Number(c.amount)||0),0);
+  const commPaid = state.commissions.filter(c => c.status === 'paid')
+    .reduce((sum,c)=>sum+(Number(c.amount)||0),0);
+  const custRev = {};
+  state.payments.forEach(pay => {
+    if(!pay.customer_id) return;
+    custRev[pay.customer_id] = (custRev[pay.customer_id]||0) + (Number(pay.amount)||0);
+  });
+  const topCustRows = Object.keys(custRev).length
+    ? Object.entries(custRev).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([id,v]) =>
+        '<div class="kv"><span>' + esc(customerName(id)) + '</span><b>' + money(v) + '</b></div>').join('')
+    : '<p class="muted small">لا توجد مدفوعات مرتبطة بعملاء بعد.</p>';
+  const bookingStatusRows = Object.keys(BOOKING_STATUS).map(k =>
+    '<div class="kv"><span>' + bookingBadge(k) + '</span><b>' +
+    state.bookings.filter(b=>b.status===k).length + '</b></div>').join('');
   $('reportsBox').innerHTML =
     '<div class="panel"><h3 style="margin-top:0">إيرادات آخر ' + days + ' يوماً</h3>' +
     '<div class="muted small">الإجمالي في الفترة: <b class="price">' + money(periodTotal) + '</b></div>' + chart + '</div>' +
     '<div class="panel"><h3 style="margin-top:0">الطلبات حسب الحالة</h3>' + byStatus + '</div>' +
     '<div class="panel"><h3 style="margin-top:0">الإيرادات حسب طريقة الدفع</h3>' + methodRows + '</div>' +
-    '<div class="panel"><h3 style="margin-top:0">أكثر الخدمات طلباً</h3>' + svcRows + '</div>';
+    '<div class="panel"><h3 style="margin-top:0">أكثر الخدمات طلباً</h3>' + svcRows + '</div>' +
+    '<div class="panel"><h3 style="margin-top:0">المصروفات وصافي الربح (الفترة)</h3>' +
+      '<div class="kv"><span>إيرادات الفترة</span><b>' + money(periodTotal) + '</b></div>' +
+      '<div class="kv"><span>مصروفات الفترة</span><b>' + money(periodExpenses) + '</b></div>' +
+      '<div class="kv"><span><b>صافي الربح</b></span><b class="price">' + money(periodTotal - periodExpenses) + '</b></div>' +
+      expRows + '</div>' +
+    '<div class="panel"><h3 style="margin-top:0">الرواتب والعمولات</h3>' +
+      '<div class="kv"><span>رواتب مدفوعة (الإجمالي)</span><b>' + money(payrollPaid) + '</b></div>' +
+      '<div class="kv"><span>عمولات معلّقة</span><b>' + money(commPending) + '</b></div>' +
+      '<div class="kv"><span>عمولات مدفوعة</span><b>' + money(commPaid) + '</b></div></div>' +
+    '<div class="panel"><h3 style="margin-top:0">أفضل العملاء بالإيرادات</h3>' + topCustRows + '</div>' +
+    '<div class="panel"><h3 style="margin-top:0">الحجوزات حسب الحالة</h3>' + bookingStatusRows + '</div>';
 }
 
 /* ---------- auth ---------- */
@@ -1228,12 +2081,12 @@ document.addEventListener('click', async e => {
     case 'delete-customer': deleteRow('customers', id, 'حذف هذا العميل نهائياً؟ قد يفشل الحذف إذا كان لديه طلبات مرتبطة.', 'تم حذف العميل.'); break;
     case 'add-worker': workerForm(null); break;
     case 'edit-worker': workerForm(find(state.workers)); break;
-    case 'delete-worker': deleteRow('workers', id, 'حذف هذا الموظف نهائياً؟', 'تم حذف الموظف.'); break;
+    case 'delete-worker': deleteRow('workers', id, 'حذف هذا العامل نهائياً؟', 'تم حذف العامل.'); break;
     case 'toggle-worker': {
       const w = find(state.workers); if(!w) break;
       const { error } = await db.from('workers').update({ is_active: !w.is_active }).eq('id', id);
       if(error) toast(friendlyError(error), 'err');
-      else { toast(w.is_active ? 'تم إيقاف الموظف.' : 'تم تفعيل الموظف.', 'ok'); await loadAll(); }
+      else { toast(w.is_active ? 'تم إيقاف العامل.' : 'تم تفعيل العامل.', 'ok'); await loadAll(); }
       break;
     }
     case 'add-sub': subForm(null); break;
@@ -1254,11 +2107,94 @@ document.addEventListener('click', async e => {
     case 'view-invoice': { const i = find(state.invoices); if(i) invoiceView(i); break; }
     case 'add-payment': paymentForm(); break;
     case 'delete-payment': deleteRow('payments', id, 'حذف هذه الدفعة نهائياً؟', 'تم حذف الدفعة.'); break;
+    case 'more': openMore(); break;
+    case 'more-tab': $('modalRoot').innerHTML = ''; switchTab(el.dataset.tab); break;
+    case 'add-service': serviceForm(null); break;
+    case 'edit-service': serviceForm(find(state.services)); break;
+    case 'delete-service': deleteRow('services', id, 'حذف هذه الخدمة وأسعارها نهائياً؟', 'تم حذف الخدمة.'); break;
+    case 'seed-services': seedServices(); break;
+    case 'toggle-service': {
+      const sv = find(state.services); if(!sv) break;
+      const { error } = await db.from('services').update({ active: sv.active === false }).eq('id', id);
+      if(error) toast(friendlyError(error), 'err');
+      else { toast(sv.active === false ? 'تم تفعيل الخدمة.' : 'تم إيقاف الخدمة.', 'ok'); await loadAll(); }
+      break;
+    }
+    case 'add-price': priceForm(null, id); break;
+    case 'edit-price': priceForm(find(state.servicePrices)); break;
+    case 'delete-price': deleteRow('service_prices', id, 'حذف هذا السعر نهائياً؟', 'تم حذف السعر.'); break;
+    case 'add-employee': employeeForm(null); break;
+    case 'edit-employee': employeeForm(find(state.employees)); break;
+    case 'delete-employee': deleteRow('employees', id, 'حذف هذا الموظف نهائياً؟ قد يفشل إذا كانت له ورديات أو رواتب مرتبطة.', 'تم حذف الموظف.'); break;
+    case 'toggle-employee': {
+      const em = find(state.employees); if(!em) break;
+      const { error } = await db.from('employees').update({ active: em.active === false }).eq('id', id);
+      if(error) toast(friendlyError(error), 'err');
+      else { toast(em.active === false ? 'تم تفعيل الموظف.' : 'تم إيقاف الموظف.', 'ok'); await loadAll(); }
+      break;
+    }
+    case 'add-shift': shiftForm(null); break;
+    case 'edit-shift': shiftForm(find(state.shifts)); break;
+    case 'delete-shift': deleteRow('employee_shifts', id, 'حذف هذه الوردية نهائياً؟', 'تم حذف الوردية.'); break;
+    case 'add-bonus': bonusForm(null); break;
+    case 'edit-bonus': bonusForm(find(state.bonuses)); break;
+    case 'delete-bonus': deleteRow('employee_bonuses', id, 'حذف هذه المكافأة نهائياً؟', 'تم حذف المكافأة.'); break;
+    case 'approve-bonus': {
+      const { error } = await db.from('employee_bonuses').update({ approved:true }).eq('id', id);
+      if(error) toast(friendlyError(error), 'err');
+      else { toast('تم اعتماد المكافأة.', 'ok'); await loadAll(); }
+      break;
+    }
+    case 'add-payroll': payrollForm(null); break;
+    case 'edit-payroll': payrollForm(find(state.payroll)); break;
+    case 'delete-payroll': deleteRow('payroll', id, 'حذف سجل الراتب هذا نهائياً؟', 'تم حذف سجل الراتب.'); break;
+    case 'generate-payroll': generatePayrollForm(); break;
+    case 'pay-payroll': {
+      const { error } = await db.from('payroll')
+        .update({ status:'paid', paid_at:new Date().toISOString() }).eq('id', id);
+      if(error) toast(friendlyError(error), 'err');
+      else { toast('تم تسجيل دفع الراتب.', 'ok'); await loadAll(); }
+      break;
+    }
+    case 'add-expense': expenseForm(null); break;
+    case 'edit-expense': expenseForm(find(state.expenses)); break;
+    case 'delete-expense': deleteRow('expenses', id, 'حذف هذا المصروف نهائياً؟', 'تم حذف المصروف.'); break;
+    case 'add-partner': partnerForm(null); break;
+    case 'edit-partner': partnerForm(find(state.partners)); break;
+    case 'delete-partner': deleteRow('partners', id, 'حذف هذا الشريك نهائياً؟ قد يفشل إذا كانت له عمولات مرتبطة.', 'تم حذف الشريك.'); break;
+    case 'toggle-partner': {
+      const pt = find(state.partners); if(!pt) break;
+      const { error } = await db.from('partners').update({ active: pt.active === false }).eq('id', id);
+      if(error) toast(friendlyError(error), 'err');
+      else { toast(pt.active === false ? 'تم تفعيل الشريك.' : 'تم إيقاف الشريك.', 'ok'); await loadAll(); }
+      break;
+    }
+    case 'add-commission': commissionForm(null); break;
+    case 'edit-commission': commissionForm(find(state.commissions)); break;
+    case 'delete-commission': deleteRow('partner_commissions', id, 'حذف هذه العمولة نهائياً؟', 'تم حذف العمولة.'); break;
+    case 'pay-commission': {
+      const { error } = await db.from('partner_commissions').update({ status:'paid' }).eq('id', id);
+      if(error) toast(friendlyError(error), 'err');
+      else { toast('تم تسجيل دفع العمولة.', 'ok'); await loadAll(); }
+      break;
+    }
+    case 'add-address': addressForm(null, id); break;
+    case 'edit-address': addressForm(find(state.addresses)); break;
+    case 'delete-address': deleteRow('addresses', id, 'حذف هذا العنوان نهائياً؟', 'تم حذف العنوان.'); break;
+    case 'assign-booking': { const b = find(state.bookings); if(b) assignBookingForm(b); break; }
+    case 'assignment-status': setAssignmentStatus(id, el.dataset.status); break;
+    case 'delete-assignment': deleteRow('assignments', id, 'حذف هذا الإسناد نهائياً؟', 'تم حذف الإسناد.'); break;
+    case 'read-notif': markNotifRead(id); break;
+    case 'delete-notif': deleteRow('notifications', id, 'حذف هذا الإشعار نهائياً؟', 'تم حذف الإشعار.'); break;
+    case 'mark-all-notif': markAllNotifRead(); break;
   }
 });
 [['orderSearch', renderOrders], ['customerSearch', renderCustomers], ['workerSearch', renderWorkers],
  ['subSearch', renderSubs], ['paymentSearch', renderPayments],
- ['bookingSearch', renderBookings], ['invoiceSearch', renderInvoices]].forEach(([id, fn]) => {
+ ['bookingSearch', renderBookings], ['invoiceSearch', renderInvoices],
+ ['serviceSearch', renderServices], ['employeeSearch', renderEmployees],
+ ['expenseSearch', renderExpenses], ['partnerSearch', renderPartners],
+ ['auditSearch', renderAudit]].forEach(([id, fn]) => {
   $(id).addEventListener('input', fn);
 });
 $('orderStatusFilter').addEventListener('change', renderOrders);
