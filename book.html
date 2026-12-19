@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magic Bubbles — احجز غسيل سيارتك</title>
+<meta name="description" content="Magic Bubbles car wash booking — احجز غسيل سيارتك في الكويت">
+<meta name="theme-color" content="#f5f7fa">
+<style>
+:root{
+  --bg:#f5f7fa; --card:#fff; --ink:#14202e; --muted:#6b7a8d; --line:#e6ebf2;
+  --orange:#f97316; --orange2:#ea580c; --blue:#0ea5e9; --blue2:#0284c7;
+  --green:#16a34a; --red:#dc2626; --radius:20px;
+  --shadow:0 6px 24px rgba(20,32,46,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Tahoma,Arial,sans-serif;
+  padding-bottom:118px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:16px}
+.app{max-width:520px;margin:0 auto;padding:0 16px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(245,247,250,.92);
+  backdrop-filter:blur(10px);padding:14px 0 10px}
+.head-row{display:flex;align-items:center;gap:10px}
+.loc-btn{display:flex;align-items:center;gap:10px;text-align:start;flex:1;min-width:0;padding:4px}
+.loc-pin{width:44px;height:44px;border-radius:14px;background:#fff7ed;display:grid;place-items:center;font-size:22px;flex:none}
+.loc-small{display:block;font-size:11px;letter-spacing:.12em;color:var(--orange2);font-weight:700;text-transform:uppercase}
+.loc-value{display:block;font-size:17px;font-weight:800;color:#9a3412;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);
+  display:grid;place-items:center;font-size:20px;flex:none;position:relative}
+.lang-btn{height:44px;padding:0 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);
+  font-weight:800;color:var(--blue2);flex:none}
+.find-row{display:flex;align-items:center;gap:8px;color:var(--blue2);font-weight:700;
+  padding:10px 4px 2px;font-size:16px}
+/* ---------- views ---------- */
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:24px;margin:18px 0 6px}
+h2{font-size:21px;margin:22px 0 12px}
+.sub{color:var(--muted);margin:0 0 14px;line-height:1.6}
+/* ---------- promo ---------- */
+.promo{position:relative;border-radius:26px;overflow:hidden;color:#fff;min-height:215px;
+  background:
+    radial-gradient(420px 200px at 85% -10%,rgba(14,165,233,.55),transparent 60%),
+    radial-gradient(300px 180px at 8% 110%,rgba(249,115,22,.5),transparent 60%),
+    linear-gradient(135deg,#0b1622 0%,#12283d 55%,#0a2e45 100%);
+  box-shadow:var(--shadow)}
+.promo-art{position:absolute;inset-inline-end:-14px;bottom:-26px;font-size:158px;opacity:.92;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));line-height:1}
+.promo-bubbles{position:absolute;inset:0;pointer-events:none}
+.promo-bubbles i{position:absolute;border:2px solid rgba(255,255,255,.35);border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.5),rgba(255,255,255,.04) 60%)}
+.promo-body{position:relative;padding:22px;max-width:78%}
+.promo-logo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.promo h2{font-size:27px;margin:14px 0 6px;line-height:1.25}
+.promo p{margin:0 0 16px;color:#cfe3f2;line-height:1.6}
+.cta{background:linear-gradient(180deg,var(--orange),var(--orange2));color:#fff;font-weight:800;
+  padding:13px 30px;border-radius:999px;font-size:16px;box-shadow:0 8px 20px rgba(249,115,22,.4)}
+.cta:active{transform:scale(.98)}
+.dots{display:flex;gap:7px;justify-content:center;padding:12px 0 2px}
+.dots button{width:9px;height:9px;border-radius:99px;background:#cbd5e1;padding:0;transition:.25s}
+.dots button.on{width:30px;background:var(--blue)}
+/* ---------- categories ---------- */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cat{background:var(--card);border-radius:26px;padding:24px 12px 18px;text-align:center;
+  box-shadow:var(--shadow);position:relative;border:2px solid transparent;transition:.2s;width:100%}
+.cat:active{transform:scale(.98)}
+.cat .art{font-size:64px;line-height:1.15;display:block;
+  filter:drop-shadow(0 10px 14px rgba(14,165,233,.25))}
+.cat .name{display:block;font-weight:800;font-size:17px;margin-top:10px}
+.cat .hint{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.badge-new{position:absolute;top:-9px;inset-inline-end:14px;background:var(--blue);color:#fff;
+  font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.06em}
+.soon{opacity:.92}
+/* ---------- services ---------- */
+.seg{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;padding:9px 16px;border-radius:999px;background:var(--card);
+  box-shadow:var(--shadow);font-weight:700;color:var(--muted);border:2px solid transparent}
+.seg button.on{color:var(--blue2);border-color:var(--blue)}
+.svc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.svc .art{font-size:40px;width:64px;height:64px;border-radius:18px;background:#eff8fe;
+  display:grid;place-items:center;flex:none}
+.svc .info{flex:1;min-width:0}
+.svc .name{font-weight:800;font-size:16.5px}
+.svc .desc{color:var(--muted);font-size:13px;line-height:1.55;margin-top:3px}
+.svc .price{color:var(--orange2);font-weight:800;margin-top:6px}
+.svc .price.tbc{color:var(--muted);font-weight:600;font-size:13px}
+.add-btn{background:var(--blue);color:#fff;font-weight:800;border-radius:14px;
+  padding:11px 16px;flex:none;box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.add-btn:active{transform:scale(.96)}
+.qty-ctl{display:flex;align-items:center;gap:4px;flex:none;background:#eff8fe;border-radius:14px;padding:4px}
+.qty-ctl button{width:34px;height:34px;border-radius:10px;background:#fff;font-size:18px;font-weight:800;color:var(--blue2)}
+.qty-ctl b{min-width:24px;text-align:center}
+.empty{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:34px 20px;text-align:center;color:var(--muted);line-height:1.7}
+.empty .art{font-size:52px;display:block;margin-bottom:8px}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:16px;
+  padding:12px 14px;line-height:1.65;font-size:14px;margin:12px 0}
+.note.blue{background:#eff8fe;border-color:#bae6fd;color:#075985}
+/* ---------- plans / rewards ---------- */
+.plan{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.plan::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;
+  background:linear-gradient(180deg,var(--blue),var(--orange))}
+.plan h3{margin:0 0 4px;font-size:19px}
+.plan .washes{font-size:30px;font-weight:900;color:var(--blue2)}
+.plan p{color:var(--muted);line-height:1.65;margin:6px 0 14px}
+.points-card{background:linear-gradient(135deg,#0b1622,#0a2e45);color:#fff;border-radius:26px;
+  padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.points-card .big{font-size:44px;font-weight:900}
+.points-card p{color:#cfe3f2;line-height:1.7}
+/* ---------- cart ---------- */
+.cart-row{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.cart-row .info{flex:1;min-width:0}
+.cart-row .name{font-weight:800}
+.cart-row .meta{color:var(--muted);font-size:13px;margin-top:3px}
+.remove-btn{color:var(--red);font-weight:700;font-size:13px;padding:6px}
+.totals{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:14px 0}
+.totals .row{display:flex;justify-content:space-between;padding:6px 0;color:var(--muted)}
+.totals .row.grand{color:var(--ink);font-weight:900;font-size:18px;border-top:1px dashed var(--line);margin-top:8px;padding-top:12px}
+.big-cta{width:100%;padding:16px;border-radius:18px;font-size:17px}
+.big-cta:disabled{opacity:.45;box-shadow:none}
+.ghost-btn{width:100%;padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);
+  font-weight:800;color:var(--blue2);margin-top:10px}
+/* ---------- forms ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:7px;font-size:14.5px}
+.field label .req{color:var(--red)}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);
+  border-radius:14px;background:var(--card);color:var(--ink);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.card h3{margin:0 0 14px;font-size:16.5px}
+.steps{display:flex;gap:8px;margin:16px 0}
+.steps div{flex:1;text-align:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+.steps i{display:block;height:5px;border-radius:99px;background:var(--line);margin-bottom:7px}
+.steps div.on{color:var(--blue2)}
+.steps div.on i{background:var(--blue)}
+.days{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:66px;padding:12px 0;border-radius:18px;background:var(--card);
+  box-shadow:var(--shadow);text-align:center;border:2px solid transparent}
+.day small{display:block;color:var(--muted);font-weight:700}
+.day b{display:block;font-size:20px;margin:3px 0}
+.day span{font-size:11.5px;color:var(--muted)}
+.day.on{border-color:var(--blue);background:#eff8fe}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.slot{padding:12px 0;border-radius:14px;background:var(--card);box-shadow:var(--shadow);
+  font-weight:800;border:2px solid transparent}
+.slot.on{border-color:var(--orange);background:#fff7ed;color:var(--orange2)}
+.slot:disabled{opacity:.35;box-shadow:none}
+.review-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.review-row:last-child{border-bottom:0}
+.review-row span{color:var(--muted)}
+.review-row b{text-align:end}
+.success-art{font-size:76px;text-align:center;display:block;margin:26px 0 6px}
+.center{text-align:center}
+/* ---------- bookings list ---------- */
+.bk{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.bk .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;background:#fff7ed;color:#9a3412}
+.pill.done{background:#dcfce7;color:#166534}
+.bk p{color:var(--muted);line-height:1.65;margin:8px 0 0;font-size:14px}
+/* ---------- bottom nav ---------- */
+nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:0;z-index:50;
+  display:flex;justify-content:center;pointer-events:none;padding:0 14px}
+.nav-bar{pointer-events:auto;display:flex;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  border-radius:999px;box-shadow:0 14px 38px rgba(20,32,46,.18);padding:8px;max-width:500px;width:100%}
+.nav-bar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 2px;border-radius:999px;color:var(--ink);font-size:11.5px;font-weight:700;position:relative}
+.nav-bar button .ic{font-size:21px;line-height:1}
+.nav-bar button.on{background:#eff8fe;color:var(--blue2)}
+.nav-badge{position:absolute;top:2px;inset-inline-end:calc(50% - 22px);background:var(--orange);
+  color:#fff;font-size:10.5px;font-weight:800;min-width:19px;height:19px;border-radius:99px;
+  display:grid;place-items:center;padding:0 5px}
+.nav-badge[hidden]{display:none}
+/* ---------- sheet / toast ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:80;background:rgba(10,20,32,.45);
+  display:none;align-items:flex-end;justify-content:center}
+.sheet-wrap.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:28px 28px 0 0;
+  padding:12px 20px calc(24px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;
+  animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:4px auto 16px}
+.sheet h3{margin:0 0 14px;font-size:19px}
+.gov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.gov{padding:14px;border-radius:16px;background:var(--bg);font-weight:800;border:2px solid transparent;text-align:center}
+.gov.on{border-color:var(--blue);background:#eff8fe;color:var(--blue2)}
+#toast{position:fixed;bottom:112px;inset-inline:0;z-index:90;display:flex;justify-content:center;
+  pointer-events:none;padding:0 18px}
+#toast div{background:#14202e;color:#fff;padding:13px 20px;border-radius:16px;font-weight:700;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);transition:.3s;
+  max-width:480px;text-align:center;line-height:1.55}
+#toast.show div{opacity:1;transform:none}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;padding:26px 10px 6px}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);
+  border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:360px){.promo-body{max-width:86%}.cat .art{font-size:52px}.slots{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="head-row">
+      <button class="loc-btn" data-action="open-location" aria-label="location">
+        <span class="loc-pin">📍</span>
+        <span style="min-width:0">
+          <span class="loc-small" data-i18n="location">الموقع</span>
+          <span class="loc-value" id="locValue">اختر منطقتك</span>
+        </span>
+        <span aria-hidden="true">⌄</span>
+      </button>
+      <button class="lang-btn" data-action="toggle-lang" id="langBtn">EN</button>
+      <button class="icon-btn" data-action="bell" aria-label="notifications">🔔</button>
+    </div>
+    <button class="find-row" data-action="go-services">🔍 <span data-i18n="findService">ابحث عن خدمة</span></button>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <main class="view" id="view-home">
+    <section class="promo" id="promo">
+      <div class="promo-bubbles" aria-hidden="true">
+        <i style="width:26px;height:26px;top:18px;inset-inline-start:44%"></i>
+        <i style="width:16px;height:16px;top:64px;inset-inline-start:56%"></i>
+        <i style="width:34px;height:34px;top:110px;inset-inline-start:40%"></i>
+        <i style="width:13px;height:13px;top:36px;inset-inline-start:66%"></i>
+        <i style="width:20px;height:20px;top:150px;inset-inline-start:60%"></i>
+      </div>
+      <div class="promo-art" aria-hidden="true">🚙</div>
+      <div class="promo-body">
+        <span class="promo-logo">🫧 Magic Bubbles</span>
+        <h2 id="promoTitle"></h2>
+        <p id="promoText"></p>
+        <button class="cta" id="promoBtn" data-action="promo-cta"></button>
+      </div>
+    </section>
+    <div class="dots" id="promoDots">
+      <button data-action="promo-slide" data-slide="0" aria-label="1"></button>
+      <button data-action="promo-slide" data-slide="1" aria-label="2"></button>
+    </div>
+
+    <h2 data-i18n="chooseService">اختر خدمتك</h2>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <h2 data-i18n="whyUs">لماذا Magic Bubbles؟</h2>
+    <div class="card" id="whyCard"></div>
+    <footer>
+      <div data-i18n="payNote">الدفع عند الاستلام أو رابط دفع بعد التأكيد</div>
+      <div>Magic Bubbles © <span id="year"></span></div>
+    </footer>
+  </main>
+
+  <!-- ============ SERVICES ============ -->
+  <main class="view" id="view-services">
+    <h1 data-i18n="carWashServices">خدمات غسيل السيارات</h1>
+    <p class="sub" data-i18n="servicesSub">اختر نوع سيارتك ثم أضف الخدمات إلى السلة.</p>
+    <div class="seg" id="vehicleSeg"></div>
+    <div id="servicesList"></div>
+    <button class="cta big-cta" data-action="nav" data-view="cart" id="toCartBtn"></button>
+  </main>
+
+  <!-- ============ SUBSCRIPTIONS ============ -->
+  <main class="view" id="view-subs">
+    <h1 data-i18n="subsTitle">الاشتراكات الشهرية</h1>
+    <p class="sub" data-i18n="subsSub">وفّر مع باقات الغسيل الشهري. اطلب الاشتراك وسيؤكده فريقنا معك.</p>
+    <div id="plansList"></div>
+  </main>
+
+  <!-- ============ CART ============ -->
+  <main class="view" id="view-cart">
+    <h1 data-i18n="cartTitle">سلة الحجز</h1>
+    <div id="cartList"></div>
+    <div id="cartFooter"></div>
+  </main>
+
+  <!-- ============ REWARDS ============ -->
+  <main class="view" id="view-rewards">
+    <h1 data-i18n="rewardsTitle">المكافآت</h1>
+    <div class="points-card">
+      <div data-i18n="yourPoints">نقاطك على هذا الجهاز</div>
+      <div class="big" id="pointsBig">0 ⭐</div>
+      <p id="pointsText"></p>
+    </div>
+    <div class="note blue" id="rewardsNote"></div>
+  </main>
+
+  <!-- ============ PROFILE ============ -->
+  <main class="view" id="view-profile">
+    <h1 data-i18n="profileTitle">حسابي</h1>
+    <p class="sub" data-i18n="profileSub">بياناتك محفوظة على جهازك فقط، وتُعبّأ تلقائياً عند الحجز.</p>
+    <form class="card" id="profileForm">
+      <h3 data-i18n="myDetails">بياناتي</h3>
+      <div class="field"><label data-i18n="fullName">الاسم الكامل</label>
+        <input id="pfName" autocomplete="name"></div>
+      <div class="field"><label data-i18n="phone">رقم الهاتف</label>
+        <input id="pfPhone" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:end"></div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="governorate">المحافظة</label>
+          <select id="pfGov"></select></div>
+        <div class="field"><label data-i18n="area">المنطقة</label>
+          <input id="pfArea"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="block">قطعة</label><input id="pfBlock"></div>
+        <div class="field"><label data-i18n="street">شارع</label><input id="pfStreet"></div>
+      </div>
+      <div class="field"><label data-i18n="building">مبنى / منزل</label><input id="pfBuilding"></div>
+      <h3 data-i18n="myCar">سيارتي</h3>
+      <div class="grid2">
+        <div class="field"><label data-i18n="plate">رقم اللوحة</label><input id="pfPlate"></div>
+        <div class="field"><label data-i18n="brand">الماركة</label><input id="pfBrand"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="model">الموديل</label><input id="pfModel"></div>
+        <div class="field"><label data-i18n="color">اللون</label><input id="pfColor"></div>
+      </div>
+      <button class="cta big-cta" type="submit" data-i18n="saveProfile">حفظ بياناتي</button>
+    </form>
+    <h2 data-i18n="myBookings">حجوزاتي</h2>
+    <div id="myBookings"></div>
+  </main>
+
+  <!-- ============ CHECKOUT ============ -->
+  <main class="view" id="view-checkout">
+    <h1 data-i18n="checkoutTitle">إتمام الحجز</h1>
+    <div class="steps" id="stepsBar">
+      <div data-step="1"><i></i><span data-i18n="stepTime">الموعد</span></div>
+      <div data-step="2"><i></i><span data-i18n="stepDetails">البيانات</span></div>
+      <div data-step="3"><i></i><span data-i18n="stepReview">التأكيد</span></div>
+    </div>
+
+    <section id="coStep1">
+      <h2 data-i18n="pickDay">اختر اليوم</h2>
+      <div class="days" id="daysRow"></div>
+      <h2 data-i18n="pickTime">اختر الوقت</h2>
+      <div class="slots" id="slotsGrid"></div>
+      <div class="note blue" data-i18n="confirmNote">سيتم تأكيد الموعد من فريقنا بعد استلام طلبك.</div>
+      <button class="cta big-cta" data-action="co-next" data-to="2" data-i18n="continueBtn">متابعة</button>
+      <button class="ghost-btn" data-action="nav" data-view="cart" data-i18n="backCart">عودة إلى السلة</button>
+    </section>
+
+    <section id="coStep2" hidden>
+      <form class="card" id="detailsForm">
+        <h3 data-i18n="yourDetails">بياناتك</h3>
+        <div class="field"><label><span data-i18n="fullName">الاسم الكامل</span> <span class="req">*</span></label>
+          <input id="coName" autocomplete="name"></div>
+        <div class="field"><label><span data-i18n="phone">رقم الهاتف</span> <span class="req">*</span></label>
+          <input id="coPhone" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:end" placeholder="5xxxxxxx"></div>
+        <h3 data-i18n="addressTitle">عنوان الغسيل</h3>
+        <div class="grid2">
+          <div class="field"><label data-i18n="governorate">المحافظة</label><select id="coGov"></select></div>
+          <div class="field"><label data-i18n="area">المنطقة</label><input id="coArea"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label data-i18n="block">قطعة</label><input id="coBlock"></div>
+          <div class="field"><label data-i18n="street">شارع</label><input id="coStreet"></div>
+        </div>
+        <div class="field"><label data-i18n="building">مبنى / منزل</label><input id="coBuilding"></div>
+        <h3 data-i18n="carTitle">بيانات السيارة</h3>
+        <div class="grid2">
+          <div class="field"><label data-i18n="plate">رقم اللوحة</label><input id="coPlate"></div>
+          <div class="field"><label data-i18n="brand">الماركة</label><input id="coBrand"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label data-i18n="model">الموديل</label><input id="coModel"></div>
+          <div class="field"><label data-i18n="color">اللون</label><input id="coColor"></div>
+        </div>
+        <div class="field"><label data-i18n="notes">ملاحظات (اختياري)</label>
+          <textarea id="coNotes" rows="2"></textarea></div>
+        <button class="cta big-cta" type="submit" data-i18n="reviewBtn">مراجعة الحجز</button>
+      </form>
+      <button class="ghost-btn" data-action="co-next" data-to="1" data-i18n="backBtn">رجوع</button>
+    </section>
+
+    <section id="coStep3" hidden>
+      <div class="card" id="reviewCard"></div>
+      <div class="note" data-i18n="payNote2">الدفع عند الاستلام أو رابط دفع بعد تأكيد الحجز من فريقنا.</div>
+      <button class="cta big-cta" id="confirmBtn" data-action="confirm-booking"></button>
+      <button class="ghost-btn" data-action="co-next" data-to="2" data-i18n="backBtn">رجوع</button>
+      <div id="bookingError"></div>
+    </section>
+  </main>
+
+  <!-- ============ SUCCESS ============ -->
+  <main class="view" id="view-success">
+    <span class="success-art">🎉</span>
+    <h1 class="center" data-i18n="successTitle">تم استلام حجزك!</h1>
+    <p class="sub center" data-i18n="successSub">حجزك الآن قيد التأكيد، وسيتواصل معك فريق Magic Bubbles لتأكيد الموعد.</p>
+    <div class="card" id="successCard"></div>
+    <button class="cta big-cta" data-action="nav" data-view="profile" data-i18n="viewMyBookings">عرض حجوزاتي</button>
+    <button class="ghost-btn" data-action="nav" data-view="home" data-i18n="backHome">عودة إلى الرئيسية</button>
+  </main>
+</div>
+
+<!-- bottom nav -->
+<nav><div class="nav-bar" id="navBar">
+  <button data-action="nav" data-view="home"><span class="ic">🏠</span><span data-i18n="navHome">الرئيسية</span></button>
+  <button data-action="nav" data-view="subs"><span class="ic">🔁</span><span data-i18n="navSubs">الاشتراكات</span></button>
+  <button data-action="nav" data-view="cart"><span class="ic">🛒</span><span data-i18n="navCart">السلة</span>
+    <span class="nav-badge" id="cartBadge" hidden>0</span></button>
+  <button data-action="nav" data-view="rewards"><span class="ic">🎁</span><span data-i18n="navRewards">المكافآت</span></button>
+  <button data-action="nav" data-view="profile"><span class="ic">👤</span><span data-i18n="navProfile">حسابي</span></button>
+</div></nav>
+
+<!-- location sheet -->
+<div class="sheet-wrap" id="locationSheet">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 data-i18n="chooseLocation">اختر موقعك</h3>
+    <div class="gov-grid" id="govGrid"></div>
+    <div class="field"><label data-i18n="area">المنطقة</label>
+      <input id="locArea" data-i18n-ph="areaPh" placeholder="مثال: السالمية"></div>
+    <button class="cta big-cta" data-action="save-location" data-i18n="saveLocation">حفظ الموقع</button>
+    <button class="ghost-btn" data-action="close-sheet" data-i18n="cancelBtn">إلغاء</button>
+  </div>
+</div>
+
+<!-- coming soon sheet -->
+<div class="sheet-wrap" id="soonSheet">
+  <div class="sheet center">
+    <div class="grab"></div>
+    <span class="success-art" style="margin:6px 0" id="soonArt">🚤</span>
+    <h3 id="soonTitle"></h3>
+    <p class="sub" data-i18n="soonText">هذه الخدمة قادمة قريباً إلى Magic Bubbles. حالياً نقدّم غسيل السيارات باحتراف في جميع محافظات الكويت.</p>
+    <button class="cta big-cta" data-action="soon-carwash" data-i18n="bookCarWash">احجز غسيل سيارة</button>
+    <button class="ghost-btn" data-action="close-sheet" data-i18n="closeBtn">إغلاق</button>
+  </div>
+</div>
+
+<div id="toast"><div id="toastText"></div></div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL = 'https://ifjmkuysgegjivgrxwzd.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlmam1rdXlzZ2Vnaml2Z3J4d3pkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NTg4NzQsImV4cCI6MjExMzIzNDg3NH0.P_P6OYpdIwuOH9liXDj4LVsW5DFEnIdEZfL1mms3CCQ';
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ================= i18n ================= */
+const I18N = {
+ar:{location:'الموقع',chooseArea:'اختر منطقتك',findService:'ابحث عن خدمة',
+chooseService:'اختر خدمتك',whyUs:'لماذا Magic Bubbles؟',
+payNote:'الدفع عند الاستلام أو رابط دفع بعد التأكيد',
+promo1Title:'غسيل سيارات فاخر',promo1Text:'نأتي إليك أينما كنت في الكويت — غسيل وتلميع بعناية فائقة.',
+promo1Btn:'احجز الآن',promo2Title:'اشتراكات شهرية',promo2Text:'باقات غسيل شهرية توفّر عليك وتخلي سيارتك دائماً نظيفة.',
+promo2Btn:'اكتشف الباقات',
+catCar:'غسيل سيارات',catCarHint:'احجز موعدك الآن',catHome:'تنظيف منازل',catBoat:'غسيل قوارب',
+catLaundry:'غسيل ملابس',catTint:'تظليل',comingSoon:'قريباً',newBadge:'جديد',
+soonText:'هذه الخدمة قادمة قريباً إلى Magic Bubbles. حالياً نقدّم غسيل السيارات باحتراف في جميع محافظات الكويت.',
+bookCarWash:'احجز غسيل سيارة',closeBtn:'إغلاق',cancelBtn:'إلغاء',
+why1:'🚗 غسيل متنقل يصلك إلى باب منزلك',why2:'🫧 مواد آمنة على الطلاء والجلد',
+why3:'📅 حجز سريع وتأكيد من فريقنا',why4:'💳 الدفع عند الاستلام أو رابط دفع',
+carWashServices:'خدمات غسيل السيارات',servicesSub:'اختر نوع سيارتك ثم أضف الخدمات إلى السلة.',
+addBtn:'أضف',priceTbc:'يُحدد عند التأكيد',kwd:'د.ك',loading:'جارٍ تحميل الخدمات…',
+toCart:'إتمام الحجز من السلة',toCartEmpty:'اختر خدمة للمتابعة',
+subsTitle:'الاشتراكات الشهرية',subsSub:'وفّر مع باقات الغسيل الشهري. اطلب الاشتراك وسيؤكده فريقنا معك.',
+planWashes:'غسلة شهرياً',planBtn:'اطلب الاشتراك',
+plan1:'الباقة الأساسية',plan1d:'غسلة كل أسبوع تقريباً، مثالية للاستخدام اليومي.',
+plan2:'الباقة المميزة',plan2d:'غسلتان أسبوعياً لسيارة نظيفة دائماً.',
+plan3:'باقة VIP',plan3d:'غسيل شبه يومي مع أولوية في المواعيد.',
+planAdded:'أُضيف طلب الاشتراك إلى السلة ✅',
+cartTitle:'سلة الحجز',cartEmpty:'سلتك فارغة',cartEmptySub:'تصفح خدمات غسيل السيارات وأضف ما يناسبك.',
+browseServices:'تصفح الخدمات',removeBtn:'إزالة',subtotal:'المجموع الفرعي',
+total:'الإجمالي',totalTbc:'يُحدد عند التأكيد',checkoutBtn:'اختر الموعد وأتمم الحجز',
+perService:'للخدمة',subscriptionReq:'طلب اشتراك شهري',
+rewardsTitle:'المكافآت',yourPoints:'نقاطك على هذا الجهاز',
+pointsText:'كل حجز ترسله من هذا الجهاز يمنحك ١٠ نقاط. النقاط المحفوظة هنا تقديرية على جهازك، وتُعتمد المكافآت الفعلية من فريق Magic Bubbles عند إتمام الغسيل.',
+rewardsNote:'🎁 اجمع نقاطك مع كل غسلة، واسأل فريقنا عن عروض العملاء الدائمين عند تأكيد حجزك.',
+profileTitle:'حسابي',profileSub:'بياناتك محفوظة على جهازك فقط، وتُعبّأ تلقائياً عند الحجز.',
+myDetails:'بياناتي',myCar:'سيارتي',fullName:'الاسم الكامل',phone:'رقم الهاتف',
+governorate:'المحافظة',area:'المنطقة',block:'قطعة',street:'شارع',building:'مبنى / منزل',
+plate:'رقم اللوحة',brand:'الماركة',model:'الموديل',color:'اللون',
+saveProfile:'حفظ بياناتي',profileSaved:'تم حفظ بياناتك ✅',
+myBookings:'حجوزاتي',noBookings:'لا توجد حجوزات بعد من هذا الجهاز.',
+pendingPill:'قيد التأكيد',sentPill:'تم الإرسال',
+checkoutTitle:'إتمام الحجز',stepTime:'الموعد',stepDetails:'البيانات',stepReview:'التأكيد',
+pickDay:'اختر اليوم',pickTime:'اختر الوقت',
+confirmNote:'سيتم تأكيد الموعد من فريقنا بعد استلام طلبك.',
+continueBtn:'متابعة',backCart:'عودة إلى السلة',backBtn:'رجوع',
+yourDetails:'بياناتك',addressTitle:'عنوان الغسيل',carTitle:'بيانات السيارة',
+notes:'ملاحظات (اختياري)',reviewBtn:'مراجعة الحجز',
+payNote2:'الدفع عند الاستلام أو رابط دفع بعد تأكيد الحجز من فريقنا.',
+confirmBtn:'تأكيد الحجز',sending:'جارٍ إرسال حجزك…',
+needSlot:'اختر اليوم والوقت أولاً',needName:'أدخل اسمك الكامل',needPhone:'أدخل رقم هاتف صحيح',
+needCart:'سلتك فارغة، أضف خدمة أولاً',
+revServices:'الخدمات',revWhen:'الموعد',revName:'الاسم',revPhone:'الهاتف',
+revAddress:'العنوان',revCar:'السيارة',revTotal:'الإجمالي',revNotes:'ملاحظات',
+successTitle:'تم استلام حجزك!',
+successSub:'حجزك الآن قيد التأكيد، وسيتواصل معك فريق Magic Bubbles لتأكيد الموعد.',
+viewMyBookings:'عرض حجوزاتي',backHome:'عودة إلى الرئيسية',
+bookingNo:'رقم الطلب',
+errTitle:'تعذّر إرسال الحجز إلكترونياً',
+errText:'حدثت مشكلة أثناء إرسال طلبك. انسخ ملخص الحجز وأرسله إلى فريقنا، أو حاول مرة أخرى.',
+copySummary:'📋 نسخ ملخص الحجز',copied:'تم نسخ الملخص ✅',copyFail:'تعذّر النسخ، حدّد النص يدوياً',
+retryBtn:'حاول الإرسال مرة أخرى',
+chooseLocation:'اختر موقعك',saveLocation:'حفظ الموقع',areaPh:'مثال: السالمية',
+locationSaved:'تم حفظ موقعك ✅',bellToast:'🔔 سنعلمك هنا عند تأكيد حجزك من فريقنا.',
+addedToast:'أُضيفت إلى السلة 🛒',
+navHome:'الرئيسية',navSubs:'الاشتراكات',navCart:'السلة',navRewards:'المكافآت',navProfile:'حسابي',
+vehSmall:'صغيرة',vehMedium:'متوسطة',vehLarge:'كبيرة',vehSuv:'دفع رباعي',
+govCapital:'العاصمة',govHawalli:'حولي',govFarwaniya:'الفروانية',govAhmadi:'الأحمدي',
+govJahra:'الجهراء',govMubarak:'مبارك الكبير',
+svcExt:'غسيل خارجي',svcExtD:'غسيل خارجي كامل مع تجفيف وتلميع الإطارات.',
+svcFull:'غسيل شامل',svcFullD:'غسيل خارجي وداخلي شامل للسيارة بالكامل.',
+svcInt:'تنظيف داخلي',svcIntD:'تنظيف عميق للمقاعد والسجاد والأسطح الداخلية.',
+svcPolish:'تلميع',svcPolishD:'تلميع الطلاء وإعادة اللمعان الأصلي.',
+svcVip:'غسيل VIP',svcVipD:'عناية فاخرة شاملة من الداخل والخارج بأفضل المواد.'},
+en:{location:'LOCATION',chooseArea:'Select location',findService:'Find a service',
+chooseService:'Choose your service',whyUs:'Why Magic Bubbles?',
+payNote:'Pay on delivery or via payment link after confirmation',
+promo1Title:'Premium Car Wash',promo1Text:'We come to you anywhere in Kuwait — careful wash & shine.',
+promo1Btn:'Book now',promo2Title:'Monthly Subscriptions',promo2Text:'Monthly wash plans that save you money and keep your car spotless.',
+promo2Btn:'Explore plans',
+catCar:'Car Wash',catCarHint:'Book your slot now',catHome:'Home Cleaning',catBoat:'Boat Wash',
+catLaundry:'Laundry',catTint:'Tinting',comingSoon:'Coming soon',newBadge:'NEW',
+soonText:'This service is coming soon to Magic Bubbles. For now we offer professional car wash across Kuwait.',
+bookCarWash:'Book a car wash',closeBtn:'Close',cancelBtn:'Cancel',
+why1:'🚗 Mobile wash at your doorstep',why2:'🫧 Paint- and leather-safe products',
+why3:'📅 Fast booking, confirmed by our team',why4:'💳 Pay on delivery or payment link',
+carWashServices:'Car Wash Services',servicesSub:'Pick your car size, then add services to your cart.',
+addBtn:'Add',priceTbc:'Confirmed on booking',kwd:'KWD',loading:'Loading services…',
+toCart:'Continue to cart',toCartEmpty:'Choose a service to continue',
+subsTitle:'Monthly Subscriptions',subsSub:'Save with monthly wash plans. Request a plan and our team will confirm it with you.',
+planWashes:'washes / month',planBtn:'Request plan',
+plan1:'Basic Plan',plan1d:'About one wash a week, perfect for daily use.',
+plan2:'Premium Plan',plan2d:'Two washes a week for an always-clean car.',
+plan3:'VIP Plan',plan3d:'Near-daily washes with priority scheduling.',
+planAdded:'Subscription request added to cart ✅',
+cartTitle:'Booking Cart',cartEmpty:'Your cart is empty',cartEmptySub:'Browse car wash services and add what suits you.',
+browseServices:'Browse services',removeBtn:'Remove',subtotal:'Subtotal',
+total:'Total',totalTbc:'Confirmed on booking',checkoutBtn:'Pick a time & check out',
+perService:'per service',subscriptionReq:'Monthly subscription request',
+rewardsTitle:'Rewards',yourPoints:'Your points on this device',
+pointsText:'Every booking sent from this device earns you 10 points. Points shown here are a device estimate; actual rewards are confirmed by the Magic Bubbles team after your wash.',
+rewardsNote:'🎁 Earn points with every wash, and ask our team about regular-customer offers when your booking is confirmed.',
+profileTitle:'Profile',profileSub:'Your details are saved on this device only and prefilled at booking.',
+myDetails:'My details',myCar:'My car',fullName:'Full name',phone:'Phone number',
+governorate:'Governorate',area:'Area',block:'Block',street:'Street',building:'Building / house',
+plate:'Plate number',brand:'Brand',model:'Model',color:'Color',
+saveProfile:'Save my details',profileSaved:'Details saved ✅',
+myBookings:'My bookings',noBookings:'No bookings yet from this device.',
+pendingPill:'Pending confirmation',sentPill:'Sent',
+checkoutTitle:'Checkout',stepTime:'Time',stepDetails:'Details',stepReview:'Confirm',
+pickDay:'Choose a day',pickTime:'Choose a time',
+confirmNote:'Our team will confirm your appointment after receiving your request.',
+continueBtn:'Continue',backCart:'Back to cart',backBtn:'Back',
+yourDetails:'Your details',addressTitle:'Wash address',carTitle:'Car details',
+notes:'Notes (optional)',reviewBtn:'Review booking',
+payNote2:'Pay on delivery or via payment link after our team confirms your booking.',
+confirmBtn:'Confirm booking',sending:'Sending your booking…',
+needSlot:'Choose a day and time first',needName:'Enter your full name',needPhone:'Enter a valid phone number',
+needCart:'Your cart is empty, add a service first',
+revServices:'Services',revWhen:'Appointment',revName:'Name',revPhone:'Phone',
+revAddress:'Address',revCar:'Car',revTotal:'Total',revNotes:'Notes',
+successTitle:'Booking received!',
+successSub:'Your booking is pending confirmation. The Magic Bubbles team will contact you to confirm.',
+viewMyBookings:'View my bookings',backHome:'Back to home',
+bookingNo:'Request no.',
+errTitle:'Could not send your booking online',
+errText:'Something went wrong while sending your request. Copy the booking summary and send it to our team, or try again.',
+copySummary:'📋 Copy booking summary',copied:'Summary copied ✅',copyFail:'Copy failed, please select the text manually',
+retryBtn:'Try sending again',
+chooseLocation:'Choose your location',saveLocation:'Save location',areaPh:'e.g. Salmiya',
+locationSaved:'Location saved ✅',bellToast:'🔔 We will notify you here once our team confirms your booking.',
+addedToast:'Added to cart 🛒',
+navHome:'Home',navSubs:'Subscriptions',navCart:'Cart',navRewards:'Rewards',navProfile:'Profile',
+vehSmall:'Small',vehMedium:'Medium',vehLarge:'Large',vehSuv:'SUV',
+govCapital:'Capital',govHawalli:'Hawalli',govFarwaniya:'Farwaniya',govAhmadi:'Ahmadi',
+govJahra:'Jahra',govMubarak:'Mubarak Al-Kabeer',
+svcExt:'Exterior Wash',svcExtD:'Full exterior wash with drying and tyre shine.',
+svcFull:'Full Wash',svcFullD:'Complete inside-and-out wash for your car.',
+svcInt:'Interior Cleaning',svcIntD:'Deep cleaning of seats, carpets and interior surfaces.',
+svcPolish:'Polishing',svcPolishD:'Paint polishing to restore the original shine.',
+svcVip:'VIP Wash',svcVipD:'Luxury full care, inside and out, with premium products.'}
+};
+const GOVS=['govCapital','govHawalli','govFarwaniya','govAhmadi','govJahra','govMubarak'];
+const GOV_AR={govCapital:'العاصمة',govHawalli:'حولي',govFarwaniya:'الفروانية',govAhmadi:'الأحمدي',govJahra:'الجهراء',govMubarak:'مبارك الكبير'};
+const VEHICLES=[{key:'صغيرة',label:'vehSmall'},{key:'متوسطة',label:'vehMedium'},{key:'كبيرة',label:'vehLarge'},{key:'دفع رباعي',label:'vehSuv'}];
+const CATS=[{key:'car',art:'🚗',name:'catCar',hint:'catCarHint',active:true},
+ {key:'home',art:'🏠',name:'catHome'},{key:'boat',art:'🚤',name:'catBoat'},
+ {key:'laundry',art:'🧺',name:'catLaundry',isNew:true},{key:'tint',art:'🪟',name:'catTint'}];
+const PLANS=[{id:'plan-4',washes:4,name:'plan1',desc:'plan1d'},
+ {id:'plan-8',washes:8,name:'plan2',desc:'plan2d'},{id:'plan-12',washes:12,name:'plan3',desc:'plan3d'}];
+const PRESETS=[
+ {id:'preset-ext',name_ar:'غسيل خارجي',name_en:'Exterior Wash',descKey:'svcExtD',art:'🚗'},
+ {id:'preset-full',name_ar:'غسيل شامل',name_en:'Full Wash',descKey:'svcFullD',art:'🫧'},
+ {id:'preset-int',name_ar:'تنظيف داخلي',name_en:'Interior Cleaning',descKey:'svcIntD',art:'💺'},
+ {id:'preset-polish',name_ar:'تلميع',name_en:'Polishing',descKey:'svcPolishD',art:'✨'},
+ {id:'preset-vip',name_ar:'غسيل VIP',name_en:'VIP Wash',descKey:'svcVipD',art:'👑'}];
+
+/* ================= state ================= */
+const LS={get(k,d){try{const v=localStorage.getItem('mb_book_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+          set(k,v){try{localStorage.setItem('mb_book_'+k,JSON.stringify(v))}catch(e){}}};
+const state={
+  lang:LS.get('lang','ar'), view:'home', promo:0, promoTimer:null,
+  location:LS.get('location',null), profile:LS.get('profile',{}),
+  cart:LS.get('cart',[]), myBookings:LS.get('myBookings',[]),
+  vehicle:LS.get('vehicle','متوسطة'), services:[], prices:[], servicesLoaded:false,
+  govPick:null, co:{day:null,hour:null,step:1}, sending:false, lastBooking:null
+};
+const t=k=>(I18N[state.lang]&&I18N[state.lang][k])||I18N.ar[k]||k;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toFixed(3)+' '+t('kwd');
+let toastTimer=null;
+function toast(msg){$('toastText').textContent=msg;$('toast').classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600);}
+
+/* ================= services data ================= */
+function svcName(s){return state.lang==='en'?(s.name_en||s.name_ar):(s.name_ar||s.name_en);}
+function svcDesc(s){if(s.descKey)return t(s.descKey);
+  return state.lang==='en'?(s.description_en||s.description_ar||''):(s.description_ar||s.description_en||'');}
+function svcArt(s){if(s.art)return s.art;const n=(s.name_ar||'')+(s.name_en||'');
+  if(/vip/i.test(n))return'👑';if(/تلميع|polish/i.test(n))return'✨';
+  if(/داخلي|interior/i.test(n))return'💺';if(/شامل|full/i.test(n))return'🫧';return'🚗';}
+function priceFor(s){
+  const rows=state.prices.filter(p=>p.service_id===s.id);
+  if(!rows.length)return null;
+  const m=rows.find(p=>p.vehicle_type===state.vehicle)||rows[0];
+  const v=Number(m.price);return isFinite(v)?v:null;}
+async function loadServices(){
+  try{
+    const {data:sv,error:e1}=await db.from('services').select('*').eq('active',true);
+    if(e1)throw e1;
+    if(sv&&sv.length){
+      state.services=sv;
+      const {data:pr,error:e2}=await db.from('service_prices').select('*').eq('active',true);
+      state.prices=(!e2&&pr)?pr:[];
+    }else{state.services=PRESETS;state.prices=[];}
+  }catch(e){state.services=PRESETS;state.prices=[];}
+  state.servicesLoaded=true;renderServices();
+}
+
+/* ================= cart ================= */
+function cartCount(){return state.cart.reduce((a,i)=>a+i.qty,0);}
+function cartTotal(){let sum=0,known=true;
+  for(const i of state.cart){if(i.price==null){known=false;}else sum+=i.price*i.qty;}
+  return{sum,known};}
+function saveCart(){LS.set('cart',state.cart);renderBadge();}
+function renderBadge(){const n=cartCount(),b=$('cartBadge');b.textContent=n;b.hidden=n===0;
+  const btn=$('toCartBtn');if(btn)btn.textContent=n?t('toCart')+' ('+n+')':t('toCartEmpty');}
+function addToCart(item){
+  const ex=state.cart.find(i=>i.id===item.id);
+  if(ex)ex.qty+=1;else state.cart.push({...item,qty:1});
+  saveCart();renderServices();renderCart();toast(t('addedToast'));}
+function setQty(id,delta){
+  const it=state.cart.find(i=>i.id===id);if(!it)return;
+  it.qty+=delta;if(it.qty<=0)state.cart=state.cart.filter(i=>i.id!==id);
+  saveCart();renderServices();renderCart();}
+
+/* ================= render: home ================= */
+function renderPromo(){
+  const i=state.promo;
+  $('promoTitle').textContent=t(i?'promo2Title':'promo1Title');
+  $('promoText').textContent=t(i?'promo2Text':'promo1Text');
+  $('promoBtn').textContent=t(i?'promo2Btn':'promo1Btn');
+  [...$('promoDots').children].forEach((d,idx)=>d.classList.toggle('on',idx===i));}
+function promoAuto(){clearInterval(state.promoTimer);
+  state.promoTimer=setInterval(()=>{state.promo=state.promo?0:1;renderPromo();},6000);}
+function renderCats(){
+  $('catGrid').innerHTML=CATS.map(c=>
+   `<button class="cat ${c.active?'':'soon'}" data-action="cat" data-cat="${c.key}">
+      ${c.isNew?`<span class="badge-new">${esc(t('newBadge'))}</span>`:''}
+      <span class="art">${c.art}</span><span class="name">${esc(t(c.name))}</span>
+      <span class="hint">${esc(c.active?t('catCarHint'):t('comingSoon'))}</span>
+    </button>`).join('');
+  $('whyCard').innerHTML=['why1','why2','why3','why4']
+    .map(k=>`<div style="padding:7px 0;font-weight:600">${esc(t(k))}</div>`).join('');}
+function renderLocation(){
+  const loc=state.location;
+  $('locValue').textContent=loc?((loc.gov?t(loc.gov):'')+(loc.area?' — '+loc.area:'')):t('chooseArea');}
+
+/* ================= render: services ================= */
+function renderVehicleSeg(){
+  $('vehicleSeg').innerHTML=VEHICLES.map(v=>
+   `<button class="${state.vehicle===v.key?'on':''}" data-action="vehicle" data-veh="${esc(v.key)}">🚙 ${esc(t(v.label))}</button>`).join('');}
+function renderServices(){
+  renderVehicleSeg();
+  const box=$('servicesList');
+  if(!state.servicesLoaded){box.innerHTML=`<div class="empty"><span class="art">🫧</span>${esc(t('loading'))}</div>`;renderBadge();return;}
+  box.innerHTML=state.services.map(s=>{
+    const price=priceFor(s);
+    const inCart=state.cart.find(i=>i.id===s.id);
+    const ctl=inCart
+      ?`<div class="qty-ctl"><button data-action="qty" data-id="${esc(s.id)}" data-d="-1">−</button><b>${inCart.qty}</b><button data-action="qty" data-id="${esc(s.id)}" data-d="1">+</button></div>`
+      :`<button class="add-btn" data-action="add-service" data-id="${esc(s.id)}">${esc(t('addBtn'))} +</button>`;
+    return `<div class="svc"><div class="art">${svcArt(s)}</div>
+      <div class="info"><div class="name">${esc(svcName(s))}</div>
+      ${svcDesc(s)?`<div class="desc">${esc(svcDesc(s))}</div>`:''}
+      <div class="price ${price==null?'tbc':''}">${price==null?esc(t('priceTbc')):esc(money(price))}</div></div>
+      ${ctl}</div>`;}).join('');
+  renderBadge();}
+
+/* ================= render: plans / rewards ================= */
+function renderPlans(){
+  $('plansList').innerHTML=PLANS.map(p=>
+   `<div class="plan"><h3>${esc(t(p.name))}</h3>
+     <div class="washes">${p.washes} <span style="font-size:15px;color:var(--muted)">${esc(t('planWashes'))}</span></div>
+     <p>${esc(t(p.desc))}</p>
+     <div class="price tbc" style="color:var(--muted);font-size:13px;margin-bottom:12px">${esc(t('priceTbc'))}</div>
+     <button class="cta" data-action="add-plan" data-id="${p.id}">${esc(t('planBtn'))}</button>
+    </div>`).join('');}
+function renderRewards(){
+  const pts=state.myBookings.length*10;
+  $('pointsBig').textContent=pts+' ⭐';
+  $('pointsText').textContent=t('pointsText');
+  $('rewardsNote').textContent=t('rewardsNote');}
+
+/* ================= render: cart ================= */
+function renderCart(){
+  const box=$('cartList'),foot=$('cartFooter');
+  if(!state.cart.length){
+    box.innerHTML=`<div class="empty"><span class="art">🛒</span><b>${esc(t('cartEmpty'))}</b><br>${esc(t('cartEmptySub'))}</div>`;
+    foot.innerHTML=`<button class="cta big-cta" style="margin-top:14px" data-action="go-services">${esc(t('browseServices'))}</button>`;
+    return;}
+  box.innerHTML=state.cart.map(i=>{
+    const name=state.lang==='en'?(i.name_en||i.name_ar):(i.name_ar||i.name_en);
+    return `<div class="cart-row"><div class="info">
+      <div class="name">${esc(name)}</div>
+      <div class="meta">${i.price==null?esc(t('priceTbc')):esc(money(i.price))+' '+esc(t('perService'))}</div>
+      <button class="remove-btn" data-action="remove-item" data-id="${esc(i.id)}">${esc(t('removeBtn'))}</button></div>
+      <div class="qty-ctl"><button data-action="qty" data-id="${esc(i.id)}" data-d="-1">−</button><b>${i.qty}</b><button data-action="qty" data-id="${esc(i.id)}" data-d="1">+</button></div>
+    </div>`;}).join('');
+  const tot=cartTotal();
+  foot.innerHTML=`<div class="totals">
+      <div class="row"><span>${esc(t('subtotal'))}</span><span>${tot.known?esc(money(tot.sum)):esc(t('totalTbc'))}</span></div>
+      <div class="row grand"><span>${esc(t('total'))}</span><span>${tot.known?esc(money(tot.sum)):esc(t('totalTbc'))}</span></div>
+    </div>
+    <button class="cta big-cta" data-action="start-checkout">${esc(t('checkoutBtn'))}</button>
+    <button class="ghost-btn" data-action="go-services">${esc(t('browseServices'))}</button>`;}
+
+/* ================= profile & my bookings ================= */
+function govOptions(sel){return GOVS.map(g=>
+  `<option value="${g}" ${g===sel?'selected':''}>${esc(t(g))}</option>`).join('');}
+function fillProfile(){
+  const p=state.profile;
+  $('pfGov').innerHTML=govOptions(p.gov||'govCapital');
+  $('pfName').value=p.name||'';$('pfPhone').value=p.phone||'';
+  $('pfArea').value=p.area||'';$('pfBlock').value=p.block||'';
+  $('pfStreet').value=p.street||'';$('pfBuilding').value=p.building||'';
+  $('pfPlate').value=p.plate||'';$('pfBrand').value=p.brand||'';
+  $('pfModel').value=p.model||'';$('pfColor').value=p.color||'';}
+function readProfile(prefix){
+  return{name:$(prefix+'Name').value.trim(),phone:$(prefix+'Phone').value.trim(),
+   gov:$(prefix+'Gov').value,area:$(prefix+'Area').value.trim(),
+   block:$(prefix+'Block').value.trim(),street:$(prefix+'Street').value.trim(),
+   building:$(prefix+'Building').value.trim(),plate:$(prefix+'Plate').value.trim(),
+   brand:$(prefix+'Brand').value.trim(),model:$(prefix+'Model').value.trim(),
+   color:$(prefix+'Color').value.trim()};}
+function fmtWhen(iso){
+  const d=new Date(iso);if(isNaN(d))return iso;
+  return d.toLocaleString(state.lang==='en'?'en-GB':'ar-KW',
+    {weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});}
+function renderMyBookings(){
+  const box=$('myBookings');
+  if(!state.myBookings.length){box.innerHTML=`<div class="empty"><span class="art">📅</span>${esc(t('noBookings'))}</div>`;return;}
+  box.innerHTML=[...state.myBookings].reverse().map(b=>
+   `<div class="bk"><div class="top"><b>${esc(t('bookingNo'))} ${esc(b.number)}</b>
+     <span class="pill">${esc(t('pendingPill'))}</span></div>
+     <p>📅 ${esc(fmtWhen(b.scheduled_at))}<br>🧽 ${esc(b.services)}</p></div>`).join('');}
+
+/* ================= checkout ================= */
+function coDays(){
+  const out=[],now=new Date();
+  for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);out.push(d);}
+  return out;}
+function dayKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function renderDays(){
+  const loc=state.lang==='en'?'en-GB':'ar-KW';
+  $('daysRow').innerHTML=coDays().map(d=>{
+    const k=dayKey(d);
+    return `<button class="day ${state.co.day===k?'on':''}" data-action="pick-day" data-day="${k}">
+      <small>${esc(d.toLocaleDateString(loc,{weekday:'short'}))}</small><b>${d.getDate()}</b>
+      <span>${esc(d.toLocaleDateString(loc,{month:'short'}))}</span></button>`;}).join('');
+  renderSlots();}
+function renderSlots(){
+  const now=new Date(),todayKey=dayKey(now);
+  let html='';
+  for(let h=12;h<=22;h++){
+    const past=state.co.day===todayKey&&h<=now.getHours();
+    const label=(h>12?h-12:h)+':00 '+(state.lang==='en'?(h>=12?'PM':'AM'):(h>=12?'م':'ص'));
+    html+=`<button class="slot ${state.co.hour===h?'on':''}" data-action="pick-hour" data-hour="${h}" ${past?'disabled':''}>${esc(label)}</button>`;}
+  $('slotsGrid').innerHTML=html;}
+function showStep(n){
+  state.co.step=n;
+  [1,2,3].forEach(i=>{$('coStep'+i).hidden=i!==n;});
+  [...$('stepsBar').children].forEach(el=>el.classList.toggle('on',+el.dataset.step<=n));
+  window.scrollTo({top:0,behavior:'smooth'});}
+function startCheckout(){
+  if(!state.cart.length){toast(t('needCart'));return;}
+  if(!state.co.day)state.co.day=dayKey(new Date());
+  renderDays();
+  const p=state.profile,loc=state.location||{};
+  $('coGov').innerHTML=govOptions(p.gov||loc.gov||'govCapital');
+  $('coName').value=p.name||'';$('coPhone').value=p.phone||'';
+  $('coArea').value=p.area||loc.area||'';$('coBlock').value=p.block||'';
+  $('coStreet').value=p.street||'';$('coBuilding').value=p.building||'';
+  $('coPlate').value=p.plate||'';$('coBrand').value=p.brand||'';
+  $('coModel').value=p.model||'';$('coColor').value=p.color||'';
+  $('bookingError').innerHTML='';
+  showView('checkout');showStep(1);}
+function scheduledISO(){
+  const[y,m,d]=state.co.day.split('-').map(Number);
+  return new Date(y,m-1,d,state.co.hour,0,0).toISOString();}
+function addressText(p){
+  return [p.gov?t(p.gov):'',p.area,p.block?(state.lang==='en'?'Block ':'قطعة ')+p.block:'',
+    p.street?(state.lang==='en'?'Street ':'شارع ')+p.street:'',p.building]
+    .filter(Boolean).join(state.lang==='en'?', ':'، ');}
+function carText(p){return [p.brand,p.model,p.color,p.plate?'('+p.plate+')':''].filter(Boolean).join(' ');}
+function cartSummaryText(){
+  return state.cart.map(i=>{
+    const name=state.lang==='en'?(i.name_en||i.name_ar):(i.name_ar||i.name_en);
+    return name+(i.qty>1?' ×'+i.qty:'');}).join(state.lang==='en'?', ':'، ');}
+function renderReview(){
+  const p=readProfile('co'),tot=cartTotal();
+  const rows=[[t('revServices'),cartSummaryText()],[t('revWhen'),fmtWhen(scheduledISO())],
+    [t('revName'),p.name],[t('revPhone'),p.phone]];
+  if(addressText(p))rows.push([t('revAddress'),addressText(p)]);
+  if(carText(p))rows.push([t('revCar'),carText(p)]);
+  const notes=$('coNotes').value.trim();if(notes)rows.push([t('revNotes'),notes]);
+  rows.push([t('revTotal'),tot.known?money(tot.sum):t('totalTbc')]);
+  $('reviewCard').innerHTML=rows.map(r=>
+    `<div class="review-row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('');
+  $('confirmBtn').textContent=t('confirmBtn');
+  $('bookingError').innerHTML='';}
+function validPhone(v){const d=v.replace(/[^\d]/g,'');return d.length>=8&&d.length<=15;}
+
+/* ---- submit: client UUIDs + insert-only (no .select(), return=minimal) ---- */
+async function insertRow(table,row){
+  const {error}=await db.from(table).insert(row);
+  if(error)throw error;}
+async function submitBooking(){
+  if(state.sending)return;
+  const p=readProfile('co'),notes=$('coNotes').value.trim();
+  const tot=cartTotal();
+  const bookingNumber=Number(String(Date.now()).slice(-9));
+  const summary=buildSummary(p,notes,bookingNumber,tot);
+  state.sending=true;
+  const btn=$('confirmBtn');btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span> '+esc(t('sending'));
+  $('bookingError').innerHTML='';
+  try{
+    const customerId=crypto.randomUUID();
+    await insertRow('customers',{id:customerId,full_name:p.name,phone:p.phone});
+    let vehicleId=null;
+    if(p.plate){
+      vehicleId=crypto.randomUUID();
+      await insertRow('vehicles',{id:vehicleId,customer_id:customerId,
+        plate_number:p.plate,brand:p.brand||null,model:p.model||null,
+        color:p.color||null,vehicle_type:state.vehicle});}
+    let addressId=null;
+    if(p.gov||p.area||p.block||p.street||p.building){
+      addressId=crypto.randomUUID();
+      await insertRow('addresses',{id:addressId,customer_id:customerId,
+        governorate:GOV_AR[p.gov]||p.gov||null,area:p.area||null,block:p.block||null,
+        street:p.street||null,building:p.building||null});}
+    const bookingId=crypto.randomUUID();
+    const svcNote=state.cart.map(i=>i.name_ar+(i.qty>1?' ×'+i.qty:'')).join('، ');
+    await insertRow('bookings',{id:bookingId,booking_number:bookingNumber,
+      customer_id:customerId,vehicle_id:vehicleId,address_id:addressId,
+      scheduled_at:scheduledISO(),status:'pending',
+      total_amount:tot.known?tot.sum:0,discount:0,
+      notes:(svcNote+(notes?' | '+notes:''))});
+    const items=state.cart.filter(i=>i.serviceId&&i.price!=null).map(i=>({
+      id:crypto.randomUUID(),booking_id:bookingId,service_id:i.serviceId,
+      quantity:i.qty,unit_price:i.price,total_price:i.price*i.qty}));
+    if(items.length){try{await insertRow('booking_items',items);}catch(e){/* booking itself saved */}}
+    state.profile=p;LS.set('profile',p);
+    const rec={number:bookingNumber,scheduled_at:scheduledISO(),services:cartSummaryText()};
+    state.myBookings.push(rec);LS.set('myBookings',state.myBookings);
+    state.lastBooking={...rec,summary};
+    state.cart=[];saveCart();renderCart();renderServices();renderMyBookings();renderRewards();
+    $('successCard').innerHTML=
+      `<div class="review-row"><span>${esc(t('bookingNo'))}</span><b>${esc(bookingNumber)}</b></div>
+       <div class="review-row"><span>${esc(t('revWhen'))}</span><b>${esc(fmtWhen(rec.scheduled_at))}</b></div>
+       <div class="review-row"><span>${esc(t('revServices'))}</span><b>${esc(rec.services)}</b></div>`;
+    showView('success');
+  }catch(e){
+    $('bookingError').innerHTML=`<div class="note" style="margin-top:14px">
+      <b>${esc(t('errTitle'))}</b><br>${esc(t('errText'))}
+      <textarea id="summaryText" rows="7" readonly style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff">${esc(summary)}</textarea>
+      <button class="cta big-cta" style="margin-top:10px" data-action="copy-summary">${esc(t('copySummary'))}</button>
+      <button class="ghost-btn" data-action="confirm-booking">${esc(t('retryBtn'))}</button></div>`;
+  }finally{
+    state.sending=false;btn.disabled=false;btn.textContent=t('confirmBtn');}}
+function buildSummary(p,notes,number,tot){
+  const lines=['🫧 Magic Bubbles — '+(state.lang==='en'?'Booking request':'طلب حجز')+' #'+number,
+    t('revServices')+': '+cartSummaryText(),
+    t('revWhen')+': '+fmtWhen(scheduledISO()),
+    t('revName')+': '+p.name,t('revPhone')+': '+p.phone];
+  if(addressText(p))lines.push(t('revAddress')+': '+addressText(p));
+  if(carText(p))lines.push(t('revCar')+': '+carText(p));
+  if(notes)lines.push(t('revNotes')+': '+notes);
+  lines.push(t('revTotal')+': '+(tot.known?money(tot.sum):t('totalTbc')));
+  return lines.join('\n');}
+
+/* ================= navigation & i18n apply ================= */
+const NAV_VIEWS=['home','subs','cart','rewards','profile'];
+function showView(v){
+  state.view=v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+v));
+  [...$('navBar').children].forEach(b=>b.classList.toggle('on',
+    b.dataset.view===v||(v==='services'&&b.dataset.view==='home')||
+    ((v==='checkout'||v==='success')&&b.dataset.view==='cart')));
+  window.scrollTo({top:0});
+  if(v==='cart')renderCart();
+  if(v==='profile'){fillProfile();renderMyBookings();}
+  if(v==='rewards')renderRewards();}
+function applyLang(){
+  document.documentElement.lang=state.lang;
+  document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+  $('langBtn').textContent=state.lang==='ar'?'EN':'عربي';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+  renderLocation();renderPromo();renderCats();renderServices();renderPlans();
+  renderCart();renderRewards();fillProfile();renderMyBookings();renderDays();
+  if(state.view==='checkout'&&state.co.step===3)renderReview();}
+function openSheet(id){$(id).classList.add('open');}
+function closeSheets(){document.querySelectorAll('.sheet-wrap').forEach(s=>s.classList.remove('open'));}
+function renderGovGrid(){
+  $('govGrid').innerHTML=GOVS.map(g=>
+   `<button class="gov ${state.govPick===g?'on':''}" data-action="pick-gov" data-gov="${g}">${esc(t(g))}</button>`).join('');}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]');if(!el)return;
+  const a=el.dataset.action;
+  if(a==='nav')showView(el.dataset.view);
+  else if(a==='go-services'){showView('services');}
+  else if(a==='toggle-lang'){state.lang=state.lang==='ar'?'en':'ar';LS.set('lang',state.lang);applyLang();}
+  else if(a==='bell')toast(t('bellToast'));
+  else if(a==='promo-slide'){state.promo=+el.dataset.slide;renderPromo();promoAuto();}
+  else if(a==='promo-cta'){showView(state.promo?'subs':'services');}
+  else if(a==='cat'){
+    const c=CATS.find(x=>x.key===el.dataset.cat);
+    if(c.active)showView('services');
+    else{$('soonArt').textContent=c.art;$('soonTitle').textContent=t(c.name)+' — '+t('comingSoon');openSheet('soonSheet');}}
+  else if(a==='soon-carwash'){closeSheets();showView('services');}
+  else if(a==='vehicle'){state.vehicle=el.dataset.veh;LS.set('vehicle',state.vehicle);renderServices();}
+  else if(a==='add-service'){
+    const s=state.services.find(x=>String(x.id)===el.dataset.id);if(!s)return;
+    addToCart({id:String(s.id),serviceId:String(s.id).startsWith('preset-')?null:String(s.id),
+      name_ar:s.name_ar,name_en:s.name_en||s.name_ar,price:priceFor(s)});}
+  else if(a==='add-plan'){
+    const p=PLANS.find(x=>x.id===el.dataset.id);if(!p)return;
+    const ex=state.cart.find(i=>i.id===p.id);
+    if(ex)ex.qty+=1;
+    else state.cart.push({id:p.id,serviceId:null,
+      name_ar:I18N.ar[p.name]+' ('+p.washes+' '+I18N.ar.planWashes+') — '+I18N.ar.subscriptionReq,
+      name_en:I18N.en[p.name]+' ('+p.washes+' '+I18N.en.planWashes+') — '+I18N.en.subscriptionReq,
+      price:null,qty:1});
+    saveCart();renderCart();toast(t('planAdded'));}
+  else if(a==='qty')setQty(el.dataset.id,+el.dataset.d);
+  else if(a==='remove-item'){state.cart=state.cart.filter(i=>i.id!==el.dataset.id);
+    saveCart();renderServices();renderCart();}
+  else if(a==='open-location'){
+    state.govPick=(state.location&&state.location.gov)||'govCapital';
+    $('locArea').value=(state.location&&state.location.area)||'';
+    renderGovGrid();openSheet('locationSheet');}
+  else if(a==='pick-gov'){state.govPick=el.dataset.gov;renderGovGrid();}
+  else if(a==='save-location'){
+    state.location={gov:state.govPick,area:$('locArea').value.trim()};
+    LS.set('location',state.location);renderLocation();closeSheets();toast(t('locationSaved'));}
+  else if(a==='close-sheet')closeSheets();
+  else if(a==='start-checkout')startCheckout();
+  else if(a==='pick-day'){state.co.day=el.dataset.day;renderDays();}
+  else if(a==='pick-hour'){state.co.hour=+el.dataset.hour;renderSlots();}
+  else if(a==='co-next'){
+    const to=+el.dataset.to;
+    if(to===2&&(!state.co.day||state.co.hour==null)){toast(t('needSlot'));return;}
+    showStep(to);}
+  else if(a==='confirm-booking')submitBooking();
+  else if(a==='copy-summary'){
+    const ta=$('summaryText');if(!ta)return;
+    const done=()=>toast(t('copied'));
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(ta.value).then(done).catch(()=>{ta.select();toast(t('copyFail'));});
+    else{ta.select();try{document.execCommand('copy');done();}catch(err){toast(t('copyFail'));}}}
+});
+document.querySelectorAll('.sheet-wrap').forEach(w=>
+  w.addEventListener('click',e=>{if(e.target===w)closeSheets();}));
+$('profileForm').addEventListener('submit',e=>{
+  e.preventDefault();state.profile=readProfile('pf');LS.set('profile',state.profile);
+  toast(t('profileSaved'));});
+$('detailsForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const p=readProfile('co');
+  if(!p.name){toast(t('needName'));$('coName').focus();return;}
+  if(!validPhone(p.phone)){toast(t('needPhone'));$('coPhone').focus();return;}
+  renderReview();showStep(3);});
+
+/* ================= init ================= */
+$('year').textContent=new Date().getFullYear();
+applyLang();showView('home');promoAuto();loadServices();
+</script>
+</body>
+</html>
