@@ -1,6 +1,6 @@
 /* Magic Bubbles service worker — caches only same-origin static GET assets.
    API/Supabase requests are never intercepted. */
-const CACHE = 'magic-bubbles-v1';
+const CACHE = 'magic-bubbles-v3';
 const ASSETS = [
   'book.html',
   'manifest.webmanifest',
@@ -10,11 +10,25 @@ const ASSETS = [
   'privacy.html',
   'support.html'
 ];
+/* Premium v3 imagery — cached best-effort so a missing image never
+   blocks installation of the app shell. */
+const IMAGES = [
+  'images/hero.jpg',
+  'images/service-regular.jpg',
+  'images/service-special.jpg',
+  'images/service-vip.jpg',
+  'images/cat-car.jpg',
+  'images/cat-home.jpg',
+  'images/cat-boat.jpg',
+  'images/cat-laundry.jpg',
+  'images/cat-tint.jpg'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => cache.addAll(ASSETS)
+        .then(() => Promise.allSettled(IMAGES.map((img) => cache.add(img)))))
       .then(() => self.skipWaiting())
   );
 });
