@@ -543,7 +543,7 @@ function orderForm(order){
   openForm(order ? 'تعديل الطلب' : 'طلب جديد', [
     { name:'customer_id', label:'العميل', type:'select', value:o.customer_id || '', options:custOpts },
     { name:'quick_name', label:'أو عميل جديد سريع: الاسم', placeholder:'اتركه فارغاً إذا اخترت عميلاً أعلاه' },
-    { name:'quick_phone', label:'رقم هاتف العميل الجديد', type:'tel', placeholder:'اختياري' },
+    { name:'quick_phone', label:'رقم هاتف العميل الجديد (مطلوب لعميل جديد)', type:'tel', placeholder:'مثال: 99887766' },
     { name:'vehicle_id', label:'السيارة', type:'select', value:o.vehicle_id || '', options:vehicleOpts },
     { name:'worker_id', label:'الموظف المسؤول', type:'select', value:o.worker_id || '', options:workerOpts },
     { name:'wash_type', label:'نوع الخدمة', type:'select', value:presetSvc, options:svcOpts },
@@ -555,6 +555,7 @@ function orderForm(order){
   ], order ? 'حفظ التعديلات' : 'إضافة الطلب', async v => {
     let customerId = v.customer_id || null;
     if(v.quick_name){
+      if(!v.quick_phone) throw new Error('رقم هاتف العميل الجديد مطلوب. أدخل الرقم أو اختر عميلاً موجوداً من القائمة.');
       const { data, error } = await db.from('customers')
         .insert({ full_name:v.quick_name, phone:strOrNull(v.quick_phone) }).select('id').single();
       if(error) throw error;
@@ -624,7 +625,7 @@ function customerForm(customer){
   const veh = customer ? (customerVehicles(customer.id)[0] || {}) : {};
   openForm(customer ? 'تعديل العميل' : 'عميل جديد', [
     { name:'full_name', label:'الاسم الكامل', value:c.full_name || '', required:true },
-    { name:'phone', label:'رقم الهاتف', type:'tel', value:c.phone || '' },
+    { name:'phone', label:'رقم الهاتف (مطلوب)', type:'tel', value:c.phone || '', required:true },
     { name:'email', label:'البريد الإلكتروني', type:'email', value:c.email || '' },
     { name:'plate_number', label:'رقم لوحة السيارة (اختياري)', value:veh.plate_number || '' },
     { name:'brand', label:'ماركة السيارة (اختياري)', value:veh.brand || '', placeholder:'مثال: تويوتا' },
@@ -873,7 +874,7 @@ function bookingForm(booking){
   openForm(booking ? 'تعديل الحجز' : 'حجز جديد', [
     { name:'customer_id', label:'العميل', type:'select', value:b.customer_id || '', options:custOpts },
     { name:'quick_name', label:'أو عميل جديد سريع: الاسم', placeholder:'اتركه فارغاً إذا اخترت عميلاً أعلاه' },
-    { name:'quick_phone', label:'رقم هاتف العميل الجديد', type:'tel', placeholder:'اختياري' },
+    { name:'quick_phone', label:'رقم هاتف العميل الجديد (مطلوب لعميل جديد)', type:'tel', placeholder:'مثال: 99887766' },
     { name:'vehicle_id', label:'السيارة', type:'select', value:b.vehicle_id || '', options:vehicleOpts },
     { name:'scheduled_at', label:'موعد الحجز', type:'datetime-local', value:toLocalInput(b.scheduled_at), required:true },
     { name:'total_amount', label:'الإجمالي قبل الخصم (د.ك)', type:'number', step:'0.001', min:'0', value:b.total_amount ?? '', required:true },
@@ -884,6 +885,7 @@ function bookingForm(booking){
   ], booking ? 'حفظ التعديلات' : 'إضافة الحجز', async v => {
     let customerId = v.customer_id || null;
     if(v.quick_name){
+      if(!v.quick_phone) throw new Error('رقم هاتف العميل الجديد مطلوب. أدخل الرقم أو اختر عميلاً موجوداً من القائمة.');
       const { data, error } = await db.from('customers')
         .insert({ full_name:v.quick_name, phone:strOrNull(v.quick_phone) }).select('id').single();
       if(error) throw error;
